@@ -150,11 +150,21 @@ def run_generation_eval(
         # expose the resolved fields.
         cited = list(getattr(result, "citations", []) or [])
         used_ids = list(getattr(result, "used_chunk_ids", []) or [])
-        if not cited and not used_ids:
+        fallback = not cited and not used_ids
+        if fallback:
             report = verify_citations_in_context(answer, retrieved_ids)
             cited, used_ids = report.cited_ids, report.valid_ids
         # a citation is "valid" when it resolved to a genuinely retrieved chunk
         valid_ids = [cid for cid in used_ids if cid in set(retrieved_ids)]
+        # Count citations, not chunks: "v.61", "v.64", "v.65" all resolve to the one
+        # passage "v.61-72" and are each valid (§6v). Needs passage metadata.
+        n_valid_cites = len(valid_ids)
+        chunks = list(getattr(result, "retrieved", []) or [])
+        if not fallback and cited and chunks and all(getattr(c, "metadata", None) for c in chunks):
+            from src.rag.generator import resolve_citation  # noqa: PLC0415
+
+            n_valid_cites = sum(1 for c in cited
+                                if resolve_citation(c, chunks) in set(retrieved_ids))
 
         outcome = classify_answer(answer, len(valid_ids))
         refused = outcome == REFUSED
@@ -164,7 +174,7 @@ def run_generation_eval(
             out_ans[outcome] = out_ans.get(outcome, 0) + 1
             grounded_hits.append(1.0 if valid_ids else 0.0)
             if cited:
-                citation_rates.append(min(1.0, len(valid_ids) / len(cited)))
+                citation_rates.append(min(1.0, n_valid_cites / len(cited)))
             refusals_pos.append(1.0 if refused else 0.0)
             partial_pos.append(1.0 if outcome == PARTIAL else 0.0)
         else:
@@ -178,7 +188,8 @@ def run_generation_eval(
             "id": case.id, "expect_answerable": case.expect_answerable,
             "outcome": outcome, "refused": refused,
             "n_cited": len(cited), "n_valid": len(valid_ids),
-            "n_invalid": max(0, len(cited) - len(valid_ids)),
+            "n_valid_cites": n_valid_cites,
+            "n_invalid": max(0, len(cited) - n_valid_cites),
             "query": case.query,
             "retrieved_ids": retrieved_ids,
             # full text: 6p showed a truncated preview can hide the part that matters
@@ -192,7 +203,7 @@ def run_generation_eval(
             el = _time.time() - t0
             eta = el / n * (len(cases) - n)
             print(f"  [{n:2}/{len(cases)}] {case.id:5} {outcome:8} "
-                  f"valid {len(valid_ids)}/{len(cited)}  "
+                  f"valid {n_valid_cites}/{len(cited)}  "
                   f"elapsed {el/60:5.1f} min  eta {eta/60:5.1f} min", flush=True)
 
     if sink is not None:

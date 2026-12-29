@@ -59,3 +59,41 @@ def test_the_citation_rule_tells_the_model_to_copy_the_header() -> None:
     from src.rag.generator import SYSTEM_PROMPT_V17 as p
     assert "COPY that bracketed label exactly" in p
     assert '"Source 2" is not a citation' in p
+
+
+# ------------------------------------------------------------------ #
+# §6v: the model cites one verse of a passage span ("v.61" for "v.61-72");
+# exact-string matching scored those grounded citations as invalid.
+# ------------------------------------------------------------------ #
+
+
+def _span_chunks():
+    from types import SimpleNamespace
+
+    return [
+        SimpleNamespace(chunk_id="vv", text="", metadata={
+            "source_text": "Vishvavallabha", "chapter": "8", "verse_or_section": "61-72"}),
+        SimpleNamespace(chunk_id="va", text="", metadata={
+            "source_text": "Vrikshayurveda", "chapter": "full", "verse_or_section": "1.1d"}),
+    ]
+
+
+def test_verse_inside_retrieved_span_resolves() -> None:
+    from src.rag.generator import resolve_citation
+
+    ch = _span_chunks()
+    assert resolve_citation("Vishvavallabha ch.8 v.61-72", ch) == "vv"   # exact
+    assert resolve_citation("Vishvavallabha ch.8 v.64", ch) == "vv"      # inside span
+    assert resolve_citation("Vishvavallabha ch.8 v.67-68", ch) == "vv"   # sub-span
+    assert resolve_citation("Vishvallabha ch.8 v.61", ch) == "vv"        # spelling slip
+
+
+def test_citation_outside_what_was_retrieved_does_not_resolve() -> None:
+    from src.rag.generator import resolve_citation
+
+    ch = _span_chunks()
+    assert resolve_citation("Vishvavallabha ch.8 v.73", ch) is None      # past the span
+    assert resolve_citation("Vishvavallabha ch.7 v.64", ch) is None      # wrong chapter
+    assert resolve_citation("Brihat Samhita ch.8 v.64", ch) is None      # wrong book
+    assert resolve_citation("Vrikshayurveda ch.full v.1.1", ch) is None  # non-numeric: exact only
+    assert resolve_citation("Vrikshayurveda ch.full v.1.1d", ch) == "va"

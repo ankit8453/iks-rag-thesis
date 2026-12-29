@@ -380,7 +380,7 @@ correctly). Expected: the right disease, a confidence %, a cited answer or an ho
 and three heatmap PNGs in `results/`. Takes a few minutes."""),
     code("""\
 import subprocess, sys, io, urllib.request, json, pathlib
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ultralytics"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ultralytics", "grad-cam"], check=True)
 from PIL import Image
 from app import config as C
 from src.disease import calibration as cal

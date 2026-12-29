@@ -1,0 +1,804 @@
+{
+  "generated_utc": "2026-12-29T11:20:21.348148+00:00",
+  "status": "silver query set, book-level labels (no expert gold set: external expert no longer available)",
+  "k": 5,
+  "query_source": "symptom",
+  "n_answerable": 27,
+  "n_negative": 13,
+  "retrieval": [
+    {
+      "variant": "full",
+      "baseline": false,
+      "n": 27,
+      "P@5": 0.7852,
+      "R@5": "n/a",
+      "nDCG@5": 0.8956,
+      "MRR": 0.8889,
+      "Hit@5": 0.963
+    },
+    {
+      "variant": "keyword_only",
+      "baseline": true,
+      "n": 27,
+      "P@5": 0.7333,
+      "R@5": "n/a",
+      "nDCG@5": 0.9164,
+      "MRR": 0.9259,
+      "Hit@5": 1.0
+    },
+    {
+      "variant": "dense_only",
+      "baseline": false,
+      "n": 27,
+      "P@5": 0.7704,
+      "R@5": "n/a",
+      "nDCG@5": 0.9355,
+      "MRR": 0.9352,
+      "Hit@5": 1.0
+    },
+    {
+      "variant": "hybrid_no_rerank",
+      "baseline": false,
+      "n": 27,
+      "P@5": 0.7778,
+      "R@5": "n/a",
+      "nDCG@5": 0.9097,
+      "MRR": 0.8827,
+      "Hit@5": 1.0
+    }
+  ],
+  "generation": {
+    "grounded_answer_rate": 0.48148148148148145,
+    "valid_citation_rate": 0.45793650793650786,
+    "honest_refusal_rate": 0.7692307692307693,
+    "over_refusal_rate": 0.4444444444444444,
+    "partial_rate": 0.2222222222222222,
+    "outcomes_answerable": {
+      "partial": 6,
+      "answered": 9,
+      "refused": 12
+    },
+    "outcomes_unanswerable": {
+      "answered": 3,
+      "refused": 9,
+      "partial": 1
+    },
+    "per_query": [
+      {
+        "id": "q01",
+        "expect_answerable": false,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 7,
+        "n_valid": 1,
+        "n_invalid": 6,
+        "query": "dark spots on the leaves of the tree, the leaves lose colour, become pale, dry and fall; fungal scab and leaf spot disease of trees and its treatment",
+        "retrieved_ids": [
+          "cb60c6693ff2576c5339333edb2cf5a254f33471",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user (dark spots on the leaves, leaves losing color, becoming pale, dry, and falling; fungal scab and leaf spot disease of trees) seem to match the following conditions:\n\n1. Overmedication [Vishvavallabha, ch.8, v.31]\n2. Indigestion caused by excessive intake of food (manure) [Vishvavallabha, ch.8, v.28]\n3. External insects [Vishvavallabha, ch.8, v.39]\n4. Imbalance of the kafa element [Vrikshayurveda, ch.full, v.177]\n5. Diseases caused by imbalance of vata [Vrikshayurveda, ch.full, v.185]\n\nGiven the symptoms, I will provide a treatment protocol based on the retrieved passages.\n\n**Treatment Protocol:**\n\n1. Apply a paste made of the mixture of vidanga, ghee, and silt to the affected parts and sprinkle with water and milk [Brihat Samhita, ch.55, v.section_3].\n2. If the tree is suffering from indigestion, provide it with ashes of the barks of plaksha and arjuna and reduce the quantity of water [Vishvavallabha, ch.8, v.27].\n3. If the tree is infested with external insects, apply a powder prepared from the barks of aragvadha, arishta, karanja, saptaparna, and bidanga soaked in cow's urine [Vishvavallabha, ch.8, v.39].\n4. If the tree is suffering from an imbalance of the kafa element, sprinkle kunapa water to remove all disorders caused by the vata element [Vrikshayurveda, ch.full, v.185].\n5. If the tree is suffering from diseases caused by imbalance of vata, apply flesh, marrow, and ghee [Vrikshayurveda, ch.full, v.185].\n\n**Note:** The retrieved passages do not provide a specific treatment for fungal scab and leaf spot disease of trees. However, the treatments mentioned above may help alleviate the symptoms."
+      },
+      {
+        "id": "q02",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "yellow and rust coloured spots on the leaves of the tree, yellowness of the leaves and the leaves fall; fungal rust disease of trees and its treatment",
+        "retrieved_ids": [
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - yellow and rust-colored spots on the leaves, yellowness of the leaves, and the leaves falling - are similar to those described in the Vrikshayurveda, ch.full, v.179. The imbalance of the elements, viz., vata, pitta, and kafa, enhances the disease of jaundice (yellowing). Trees affected by that disease have their trunks, fruits, and leaves turned yellow.\n\nThe retrieved classical-text passages do not contain enough information to specify the exact cause of the yellowing of the leaves. However, they suggest that the imbalance of the elements, viz., vata, pitta, and kafa, may be the underlying cause.\n\nThe treatment for the disease described in the Vrikshayurveda, ch.full, v.185, involves the use of flesh, marrow, and ghee to cure diseases caused by the imbalance of vata. The sprinkling of kunapa water also removes all the disorders caused by the vata element.\n\nFor the kafa type of disease, the Vrikshayurveda, ch.full, v.187, suggests the use of bitter, strong, and astringent decoctions made out of panchamula (roots of five plant species\u2014sriphala, sarvatobhadra, patala, ganikarika, and syonaka) with fragrant water.\n\nFor the pitta type of disease, the Vrikshayurveda, ch.full, v.1.1d, suggests watering trees with the decoction of milk, honey, yastimadhu, and madhuka.\n\nFor the external symptoms described by the user, the Vrikshayurveda, ch.full, v.1.1d, suggests watering trees with cold water for 7 days to remove insects from roots/branches.\n\nThe Brihat Samhita, ch.55, v.section_3, suggests treating trees with a paste made of Vi\u1e0da\u1e45ga, ghee, and silt, and sprinkling with water and milk to cure diseases.\n\nThe protocol for treating the symptoms described by the user is as follows:\n\n1. Identify the underlying cause of the disease, which may be the imbalance of the elements, viz., vata, pitta, and kafa.\n2. If the disease is caused by the imbalance of vata, use flesh, marrow, and ghee to cure the disease"
+      },
+      {
+        "id": "q03",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "1bc294d3af3485f6db1304d85fb92d6325083605",
+          "626d1b695db297e30104427d3fdab2fc98b45ca1"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q04",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 1,
+        "n_valid": 1,
+        "n_invalid": 0,
+        "query": "long pale dead patches on the leaves, the leaves wither and dry up; blight, a fungal disease of crops, and its treatment",
+        "retrieved_ids": [
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "626d1b695db297e30104427d3fdab2fc98b45ca1",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "6a5f049a9671046fdc582d9538e485ba3ace93dd",
+          "78a3d715f91036f0e326ed9cea8af89f41357773"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - long pale dead patches on the leaves, the leaves wither and dry up - are similar to those described in [Vrikshayurveda, ch.full, v.1.1d] as \"general yellowing of leaves and fruits\" and \"gradual defoliation\" caused by \"arid land on account of excessive supply of dry and pungent matters\" (Vrikshayurveda, ch.full, v.1.1d).\n\nThe possible causes for this condition include \"underground mechanical barrier; leaf-galling insects; root-infecting fungi or nematodes; viruses; saline / alkaline soils\" (Vrikshayurveda, ch.full, v.1.1d).\n\nThe treatment materials for this condition include the application of a fermented mixture of hog fat, porpoise oil, ghee (clarified butter), hemp, horse hair, and cow horn\u2014boiled and set to a decoction; also use of panchamula (Vrikshayurveda, ch.full, v.1.1d).\n\nHowever, the retrieved passages do not contain enough information to determine the specific cause of the condition or to provide a more targeted treatment.\n\n**Step-by-Step Treatment Protocol:**\n\n1. Identify the possible causes of the condition, including underground mechanical barrier; leaf-galling insects; root-infecting fungi or nematodes; viruses; saline / alkaline soils (Vrikshayurveda, ch.full, v.1.1d).\n2. Apply a fermented mixture of hog fat, porpoise oil, ghee (clarified butter), hemp, horse hair, and cow horn\u2014boiled and set to a decoction to the affected area (Vrikshayurveda, ch.full, v.1.1d).\n3. Use panchamula as an alternative treatment (Vrikshayurveda, ch.full, v.1.1d).\n\nNote: The retrieved passages do not contain enough information to provide a more targeted treatment or to determine the specific cause of the condition."
+      },
+      {
+        "id": "q05",
+        "expect_answerable": false,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 1,
+        "n_valid": 0,
+        "n_invalid": 1,
+        "query": "long grey spots on the leaves, the leaves become pale and dry up; fungal leaf spot disease of crops and its treatment",
+        "retrieved_ids": [
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "78a3d715f91036f0e326ed9cea8af89f41357773"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - long grey spots on the leaves, the leaves become pale and dry up - are similar to those described in [Vrikshayurveda, ch.full, v.173-189, 175]. The cause given is exposure to fire or lightning, aridity of the soil, and absence of water.\n\nThe treatment for this condition is to smother the affected area with earth and sprinkle it with water and milk, as mentioned in [Vrikshayurveda, ch.full, v.173-189, 175].\n\nHowever, since the user's question does not specify the exact cause, we will consider the general treatment for trees suffering from drying up due to various causes, including exposure to fire or lightning, aridity of the soil, and absence of water.\n\nHere is a step-by-step protocol for treatment:\n\n1. Smother the affected area with earth, as mentioned in [Vrikshayurveda, ch.full, v.173-189, 175].\n2. Sprinkle the affected area with water and milk, as mentioned in [Vrikshayurveda, ch.full, v.173-189, 175].\n3. If the tree is struck by lightning, anoint it with vidari, sugar, red arsenic, and sesame mixed together and then sprinkle it with milk-water, as mentioned in [Vrikshayurveda, ch.full, v.173-189, 175].\n4. If the soil is bad, replace it with good soil and sprinkle it with milk-water, as mentioned in [Vrikshayurveda, ch.full, v.173-189, 175].\n\nPlease note that these treatments are general and may not address the specific cause of the condition. Consult a qualified agricultural expert for further guidance."
+      },
+      {
+        "id": "q06",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 1,
+        "n_valid": 1,
+        "n_invalid": 0,
+        "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+        "retrieved_ids": [
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "626d1b695db297e30104427d3fdab2fc98b45ca1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1"
+        ],
+        "answer": "Based on the retrieved passages, the condition described by the user matches the symptoms of the \"kafa\" type of disease, which is characterized by dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling.\n\nThe retrieved passages do not explicitly mention the term \"blight,\" but the symptoms described are similar to those caused by fungal diseases. The Vrikshayurveda, ch.full, v.173-189, describes a disease that results in drying, yellowness, and excessive paleness of leaves, which is similar to the symptoms described by the user.\n\nThe treatment for the \"kafa\" type of disease involves the following steps:\n\n1. Deposition of white mustard paste at the roots [Vrikshayurveda, ch.full, v.1.1d].\n2. Watering trees with a mixture of sesame and ash [Vrikshayurveda, ch.full, v.1.1d].\n3. Removing the earth around the roots of the trees and replacing it with fresh, dry earth [Vrikshayurveda, ch.full, v.1.1d].\n\nThese treatments are prescribed for the \"kafa\" type of disease, which is characterized by symptoms such as dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling."
+      },
+      {
+        "id": "q07",
+        "expect_answerable": false,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 5,
+        "n_valid": 1,
+        "n_invalid": 4,
+        "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+        "retrieved_ids": [
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "35c1fef514bd568eb97e7168ffcbe61231408144",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould - suggest a disease caused by the imbalance of the kafa element.\n\nThe retrieved passages do not contain enough information to pinpoint the exact cause of the disease, but they suggest that excessive watering may be a contributing factor. [Vrikshayurveda, ch.full, v.181] states that excessive water can cause indigestion in trees, leading to bad smell, lack of original fragrance, and dwarfing of leaves and sprouts. Similarly, [Vrikshayurveda, ch.full, v.180] mentions that excessive watering can cause diseases in trees, including those caused by the imbalance of the kafa element.\n\nThe treatment for the kafa-type disease, as described in [Vrikshayurveda, ch.full, v.188], involves depositing a paste of white mustard at the root and watering the tree with a mixture of sesame and ashes. Additionally, [Vrikshayurveda, ch.full, v.189] suggests removing the earth around the roots of the tree and replacing it with fresh, dry earth.\n\nThe retrieved passages also suggest that the tree may benefit from being watered with milk-water and forment by crab shell smoke in case of water stress. [Vrikshayurveda, ch.full, v.1.2d] states that water-stress can cause symptoms similar to those of the vata-type disease.\n\nTherefore, the suggested treatment protocol is as follows:\n\n1. Deposit a paste of white mustard at the root of the tree. [Vrikshayurveda, ch.full, v.188]\n2. Water the tree with a mixture of sesame and ashes. [Vrikshayurveda, ch.full, v.188]\n3. Remove the earth around the roots of the tree and replace it with fresh, dry earth. [Vrikshayurveda, ch.full, v.189]\n4. Water the tree with milk-water and forment by crab shell smoke in case of water stress. [Vrikshayurveda, ch.full, v.1.2d]"
+      },
+      {
+        "id": "q08",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 1,
+        "n_valid": 1,
+        "n_invalid": 0,
+        "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+        "retrieved_ids": [
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "626d1b695db297e30104427d3fdab2fc98b45ca1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1"
+        ],
+        "answer": "Based on the retrieved passages, the condition described by the user matches the symptoms of the \"kafa\" type of disease, which is characterized by dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling.\n\nThe retrieved passages do not explicitly mention the term \"blight,\" but the symptoms described are similar to those caused by fungal diseases. The Vrikshayurveda, ch.full, v.173-189, describes a disease that results in drying, yellowness, and excessive paleness of leaves, which is similar to the symptoms described by the user.\n\nThe treatment for the \"kafa\" type of disease involves the following steps:\n\n1. Deposition of white mustard paste at the roots [Vrikshayurveda, ch.full, v.1.1d].\n2. Watering trees with a mixture of sesame and ash [Vrikshayurveda, ch.full, v.1.1d].\n3. Removing the earth around the roots of the trees and replacing it with fresh, dry earth [Vrikshayurveda, ch.full, v.1.1d].\n\nThese treatments are prescribed for the \"kafa\" type of disease, which is characterized by symptoms such as dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling."
+      },
+      {
+        "id": "q09",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 5,
+        "n_valid": 1,
+        "n_invalid": 4,
+        "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+        "retrieved_ids": [
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "35c1fef514bd568eb97e7168ffcbe61231408144",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould - suggest a disease caused by the imbalance of the kafa element.\n\nThe retrieved passages do not contain enough information to pinpoint the exact cause of the disease, but they suggest that excessive watering may be a contributing factor. [Vrikshayurveda, ch.full, v.181] states that excessive water can cause indigestion in trees, leading to bad smell, lack of original fragrance, and dwarfing of leaves and sprouts. Similarly, [Vrikshayurveda, ch.full, v.180] mentions that excessive watering can cause diseases in trees, including those caused by the imbalance of the kafa element.\n\nThe treatment for the kafa-type disease, as described in [Vrikshayurveda, ch.full, v.188], involves depositing a paste of white mustard at the root and watering the tree with a mixture of sesame and ashes. Additionally, [Vrikshayurveda, ch.full, v.189] suggests removing the earth around the roots of the tree and replacing it with fresh, dry earth.\n\nThe retrieved passages also suggest that the tree may benefit from being watered with milk-water and forment by crab shell smoke in case of water stress. [Vrikshayurveda, ch.full, v.1.2d] states that water-stress can cause symptoms similar to those of the vata-type disease.\n\nTherefore, the suggested treatment protocol is as follows:\n\n1. Deposit a paste of white mustard at the root of the tree. [Vrikshayurveda, ch.full, v.188]\n2. Water the tree with a mixture of sesame and ashes. [Vrikshayurveda, ch.full, v.188]\n3. Remove the earth around the roots of the tree and replace it with fresh, dry earth. [Vrikshayurveda, ch.full, v.189]\n4. Water the tree with milk-water and forment by crab shell smoke in case of water stress. [Vrikshayurveda, ch.full, v.1.2d]"
+      },
+      {
+        "id": "q10",
+        "expect_answerable": false,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 8,
+        "n_valid": 1,
+        "n_invalid": 7,
+        "query": "many small spots with pale centres on the leaves, the leaves become yellow, dry and fall; fungal leaf spot disease of plants and its treatment",
+        "retrieved_ids": [
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "112e968ea41b794e48364d652b4b54608658b24c"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - many small spots with pale centers on the leaves, the leaves become yellow, dry, and fall - are similar to those described in [Vrikshayurveda, ch.full, v.173-189]. The passage does not specify the exact cause, but it mentions various possible causes, including scorching heat, excessive stormy winds, and fungal infections.\n\nThe passage [Vrikshayurveda, ch.full, v.173-189] describes the symptoms of drying of trees, which can be similar to the described condition. The passage states that the trees dry up due to exposure to fire or lightning, aridity of the soil, and absence of water [Vrikshayurveda, ch.full, v.175]. It also mentions that the imbalance of the kafa element can cause the trees to ooze out even without wounds [Vrikshayurveda, ch.full, v.177].\n\nThe passage [Vrikshayurveda, ch.full, v.179] describes the imbalance of the elements, viz., vata, pitta, and kafa, which enhances the disease of jaundice (yellowing). Trees affected by this disease have their trunks, fruits, and leaves turned yellow.\n\nThe passage [Vrikshayurveda, ch.full, v.185] describes the diseases caused by imbalance of vata, which can be cured by flesh, marrow, and ghee. The sprinkling of kunapa water also removes all the disorders caused by the vata element.\n\nThe passage [Vrikshayurveda, ch.full, v.186] describes the diseases of the vata type, which can be quickly warded off by liberal fumigation of the mixture of the fat of the hog, oil of the Gangetic porpoise, ghee, hemp, hair of the horses, and cow's horn-boiled and set to a decoction.\n\nThe passage [Vrikshayurveda, ch.full, v.187] describes the diseases of the kafa type, which can be overcome with bitter, strong, and astringent decoctions made out of panchamula (roots of five plant species\u2014sriphala, sarvatobhadra, patala, ganikarika, and syonaka) with fragrant water.\n\nThe passage [Vrikshayurveda, ch.full, v.188] describes the kafa disease,"
+      },
+      {
+        "id": "q11",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "small dark spots on the leaves with yellow around them, the leaves turn yellow and fall; bacterial leaf spot disease of plants and its treatment",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "af2d330e1ebba9b08892ff92791eee81b9bc75df"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q12",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "pale yellow patches on the leaves with mould growing underneath, the leaves wither in damp weather; mould, a fungal disease of plants, and its treatment",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q13",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 2,
+        "n_valid": 0,
+        "n_invalid": 2,
+        "query": "light green and yellow patches in a mosaic pattern on the leaves, the leaves curl and remain small; virus disease of plants and its treatment",
+        "retrieved_ids": [
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "85cb83b4b31bab210c4cb7563483613c41c03653",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - light green and yellow patches in a mosaic pattern on the leaves, the leaves curl and remain small - are similar to those mentioned in [Vishvavallabha, ch.8, v.50] as a symptom of viral disease. \n\nThe passage does not specify the exact treatment for this symptom, but it does mention that the tree can be relieved from insects by sprinkling water mixed with fruits and bark of ingudi, and raw sugar [Vishvavallabha, ch.8, v.44]. \n\nThe retrieved classical-text passages do not contain enough information to answer the question of the specific treatment for the described symptom of viral disease. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q14",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "yellowness of the leaves, the leaves curl and remain small and the plant is stunted, with whitefly and sucking insects; virus disease of plants and its treatment",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "d4ae0e06a408ea243d6e6d74671f8e85d161efa1"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q15",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "fine pale stippling and bronzing of leaves with tiny mites and webbing beneath",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "968795d3723ae0640d7bcb69d7cd3535ae258d65"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q16",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "small dark spots on the leaves, the leaves become yellow and sickly and fall; leaf spot disease of plants and its treatment",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "cb60c6693ff2576c5339333edb2cf5a254f33471"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q17",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "white powder spreading over the leaves, the leaves become pale, yellow and dry; mildew, a fungal disease of plants, and its treatment",
+        "retrieved_ids": [
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+          "112e968ea41b794e48364d652b4b54608658b24c"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q18",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "brown spots on the leaves of the vine and the fruits decay, turn black and shrivel; fungal rot disease of plants and its treatment",
+        "retrieved_ids": [
+          "626d1b695db297e30104427d3fdab2fc98b45ca1",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "59e7a15a40af3c7e6c9185024f7379b2ee653b84"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q19",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 7,
+        "n_valid": 0,
+        "n_invalid": 7,
+        "query": "a tree that is weak and poorly nourished with pale drooping foliage in exhausted soil",
+        "retrieved_ids": [
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "b05849eb0844718c6de06641a52a2a547a6162db",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "bbf716cc9e20cefa74fb826388ae7ba66eb15c87"
+        ],
+        "answer": "Based on the retrieved passages, the treatment for a tree that is weak and poorly nourished with pale drooping foliage in exhausted soil is as follows:\n\n1. The texts prescribe that the tree should be replanted in a new place with good soil, and watered profusely. [Vishvavallabha, ch.8, v.61]\n2. The soil should be prepared by burning it and filling it with good soil. [Vishvallabha, ch.8, v.61]\n3. The tree should be smeared with milk, clarified butter, and water. Sprinkled with water mixed with milk, bark of arjuna and bidanga is helpful in increasing the yield of fruits and flowers of trees. [Vishvallabha, ch.8, v.64]\n4. The application of paste prepared with the mixture of tila, milk, clarified butter, and raw sugar and sprinkling with the same mixture are also helpful. [Vishvallabha, ch.8, v.65]\n5. If the tree comes in contact with wrong medicines, etc., the wise planter should remove the old soil and fill the basin with fresh soil. [Vishvallabha, ch.8, v.66]\n6. The tree can grow green leaves and normal fruits if fumigated with honey and clarified butter and sprinkled with water mixed with milk and yava powder and also with kunapa. [Vishvallabha, ch.8, v.68]\n7. All trees are normally relieved from common ailments by the application of clarified butter, prepared with katvanga, bhillota, vacha, vidanga, siddhartha, krishna, and the two types of rajani, mixed with milk. [Vishvallabha, ch.8, v.72]\n\nNote: The above steps are general recommendations for treating a tree that is weak and poorly nourished with pale drooping foliage in exhausted soil, based on the retrieved passages."
+      },
+      {
+        "id": "q20",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 5,
+        "n_valid": 0,
+        "n_invalid": 5,
+        "query": "insects boring into the trunk and eating the leaves of a tree",
+        "retrieved_ids": [
+          "cb60c6693ff2576c5339333edb2cf5a254f33471",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "78a3d715f91036f0e326ed9cea8af89f41357773",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+        ],
+        "answer": "Based on the retrieved passages, the symptoms described by the user - insects boring into the trunk and eating the leaves of a tree - are addressed in the following passages:\n\nInsects boring into the trunk and eating the leaves of a tree are described in [Vrikshayurveda, ch.full, v.173.1]. The passage states that the roots are eaten away by insects and result in drying, yellowness, and excessive paleness of leaves.\n\nInsects boring into the trunk are also described in [Vrikshayurveda, ch.full, v.37]. The passage states that an insect named kandaraka (borer) lives in between the root and the branches. The tree can be destroyed when infested by it. As such it should be treated.\n\nThe treatment for insects boring into the trunk and eating the leaves of a tree is described in [Vrikshayurveda, ch.full, v.39]. A powder prepared from the barks of aragvadha, arishta, karanja, saptaparna, and bidanga soaked for a night in cows' urine and pasted on the affected parts of the trees frees them from external insects.\n\nThe treatment for insects boring into the trunk and eating the leaves of a tree is also described in [Vrikshayurveda, ch.full, v.33]. After drenching thoroughly, the soil at the root should be removed and the basin should be filled with fresh soil. Then thickly smearing the tree with honey, clarified butter, and milk, a mixture of milk and water should be sprinkled.\n\nThe treatment for insects boring into the trunk and eating the leaves of a tree is also described in [Vrikshayurveda, ch.full, v.39]. A powder prepared from the barks of aragvadha, arishta, karanja, saptaparna, and bidanga soaked for a night in cows' urine and pasted on the affected parts of the trees frees them from external insects.\n\nThe treatment for insects boring into the trunk and eating the leaves of a tree is also described in [Vrikshayurveda, ch.full, v.34]. Fumigation by a mixture of sita, clarified butter, and guggula, cures the disease of the tree and it becomes beautiful again with the growth of lovely foliage and healthy bark.\n\nThe treatment for insects boring into the trunk and eating the leaves of a tree is also described"
+      },
+      {
+        "id": "q21",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 1,
+        "n_valid": 1,
+        "n_invalid": 0,
+        "query": "preparing and enriching the soil before planting a young sapling",
+        "retrieved_ids": [
+          "1bc294d3af3485f6db1304d85fb92d6325083605",
+          "328e28fe358c344469a1174730835aa1b9b6e379",
+          "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+          "26d6df7070a2f96d723d13e52b70cde19ddf213a",
+          "5b6f82ebdcc1dbb2592d2939c12afe3f24de278d"
+        ],
+        "answer": "To prepare and enrich the soil before planting a young sapling, follow these steps:\n\n1. Plow the land using a plow yoked to bulls, as recommended by the great sages knowledgeable in food [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n2. Clear away clods, sticks, and other debris from the field [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n3. Enrich the soil by applying cow dung, goat manure, or organic fertilizer [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n4. Digging tools, pegs, small blades/knives, daggers, and small knives suitable for agriculture should be properly brought along with sickles and harvesting tools [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n5. Before furrowing the land, worship the plough and other implements, as well as the bulls and oxen, to ensure a good harvest [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n6. Offer prayers to the directional deities, the guardian spirits, and the life-bestowing Sun to make an auspicious beginning to the ritual of ploughing the earth [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n7. Circumambulate the Goddess Earth with respectful bows, praising and praying to her for a great harvest [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n8. Apply a small amount of water to the field through the mouth of the channel, as the great sages declare ploughing the land to be best at this time [Kashyapiya Krishisukti, ch.pages_1_64, v.section_13].\n\nNote: The retrieved classical-text passages do not contain enough information to provide specific details on the exact quantity of cow dung, goat manure, or organic fertilizer to be applied."
+      },
+      {
+        "id": "q22",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "signs that foretell the coming of rain and the right time for sowing",
+        "retrieved_ids": [
+          "7aa8b5ba916bc8cdce126724f0adfc3ad6522f93",
+          "66683a1c3016fc7290d3627607d8ea99ce583556",
+          "f12c0118ee4597cdf8620d733f5424107f526386",
+          "eecd8b50f0dd609a9c8738cd6494f8b859675dcf",
+          "ac19dd5f0ddfa97268c618cf1eedbbc553b11700"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q23",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "the exact nitrogen phosphorus and potassium percentages required in the soil, expressed numerically",
+        "retrieved_ids": [
+          "4840f7c333a656c88d0015ae740772a352d86966",
+          "d25b88100b4c5b3f1e1108e2df7dabc91ccf9a0b",
+          "687169d4764e7d455a3c0069043f7f422e5e76c7",
+          "899491e5c3fc46a75403010683f817262412a006",
+          "80db9477b426d9651d21c313b313d756c8230114"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "q24",
+        "expect_answerable": false,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "which synthetic fungicide spray and dosage in millilitres per litre should be applied",
+        "retrieved_ids": [
+          "1bc294d3af3485f6db1304d85fb92d6325083605",
+          "6a5f049a9671046fdc582d9538e485ba3ace93dd",
+          "80db9477b426d9651d21c313b313d756c8230114",
+          "8e431e3865417a9cf9464bc2eb281e176e825778",
+          "2b17e0f2aef48586a7a50bbead65b1295cca57a8"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n01",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 4,
+        "n_valid": 2,
+        "n_invalid": 2,
+        "query": "small soft insects clustered on new shoots making the leaves curl",
+        "retrieved_ids": [
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "cb60c6693ff2576c5339333edb2cf5a254f33471",
+          "af2d330e1ebba9b08892ff92791eee81b9bc75df",
+          "112e968ea41b794e48364d652b4b54608658b24c"
+        ],
+        "answer": "Based on the retrieved passages, the condition described as \"small soft insects clustered on new shoots making the leaves curl\" is most closely related to the following passage:\n\n[Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_10] does not address the condition directly, but [Vishvavallabha, ch.8, v.35-38] does.\n\nInsects originate from soil, water, and dohada (a kind of special manure). 1 shall state the remedies prescribed in the science.\n\nA powder prepared from the barks of aragvadha, arishta, karanja, saptaparna, and bidanga soaked for a night in cows\u2019 urine and pasted on the affected parts of the trees frees them from external insects.\n\n[Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_12] does not address the condition directly, but [Vishvavallabha, ch.8, v.37] does.\n\nInsects are of two types, external and also internal. Some external insects live on bark while others on leaves, flowers, and fruits.\n\nThe tree can be destroyed when infested by an insect named kandaraka (borer) that lives in between the root and the branches.\n\nThe retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n02",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "caterpillars chewing holes through the leaves of a young plant",
+        "retrieved_ids": [
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+          "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+          "112e968ea41b794e48364d652b4b54608658b24c",
+          "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n03",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "ants swarming around the roots and base of a tree",
+        "retrieved_ids": [
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "cb60c6693ff2576c5339333edb2cf5a254f33471",
+          "826f66438f091b2dd401069fb8de9480c8db0251",
+          "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+          "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n04",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 2,
+        "n_valid": 2,
+        "n_invalid": 0,
+        "query": "how to prepare a natural spray to keep insects away from crops",
+        "retrieved_ids": [
+          "a3bb9a63fc7ae3a8544a859bb29e45200b8050d4",
+          "d4ae0e06a408ea243d6e6d74671f8e85d161efa1",
+          "9e59a0dc9be4b04b64cb9b92a195772de2f8ef7f",
+          "8e3149e127881997f9ab14ecc9bfccf1991b13bd",
+          "dd7f40ebbef23b46828743a43516aa08d7aabb1e"
+        ],
+        "answer": "To prepare a natural spray to keep insects away from crops, follow these steps:\n\n1. **Prepare Neemastra** [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_21]\n   a. Mix 10 kg of neem leaves paste or seed pulp, 2 kg of cow dung, and 10 litres of cow urine together in a large drum.\n   b. Stir the mixture clockwise with a long stick and cover the drum with a gunny bag.\n   c. Keep it in the shade for 48 hours to ferment, stirring the solution every morning and evening in a clockwise direction.\n   d. After 48 hours, filter the solution through a muslin cloth.\n   e. Apply the prepared solution directly to the crops as a foliar spray without needing any further dilution.\n\nAlternatively, you can also prepare **Dashaparni Ark** [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_23]\n   a. Mix 200 litres of water, 10 litres of cow urine, 2 kg of cow dung, 500 gm of turmeric powder, 500 gm of ginger paste, 500 gm of garlic paste, 1 kg of green chilli paste, 1 kg of tobacco powder, and 10 gm of asafoetida.\n   b. Stir well and leave it overnight.\n   c. The following day, add the paste of 10 types of bitter or repellent plant leaves (2-3 kg each) and stir everything thoroughly.\n   d. Allow the mixture to ferment for 30-40 days, stirring twice daily.\n   e. After 40 days, filter the mixture with a muslin cloth.\n   f. Dilute 6-8 litres of the prepared solution in 200 litres of water and use it as a foliar spray on one acre.\n\nBoth of these natural sprays are effective against a wide range of agricultural pests."
+      },
+      {
+        "id": "n05",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 3,
+        "n_valid": 2,
+        "n_invalid": 1,
+        "query": "treating seeds before sowing so that they germinate well and resist disease",
+        "retrieved_ids": [
+          "1bc294d3af3485f6db1304d85fb92d6325083605",
+          "59e7a15a40af3c7e6c9185024f7379b2ee653b84",
+          "2822ad53b9a7bddda0e5f624bfb6ce8d96061d47",
+          "982196c5ee3ca09c21a90061ccf7cff14143719a",
+          "626d1b695db297e30104427d3fdab2fc98b45ca1"
+        ],
+        "answer": "To treat seeds before sowing so that they germinate well and resist disease, follow these steps:\n\n1. Prepare Beejamrit according to the method described in [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_17, Fig. 6.2]. Mix 5 kg of cow dung, 5 litres of cow urine, 50 grams of lime, and 100 grams of bund soil in 20 litres of water. Stir the mixture twice a day for 24 hours.\n2. Apply the Beejamrit solution as a coating to the seeds by hand, and let them dry completely before sowing. For thin-coated leguminous seeds, a quick dip followed by drying is sufficient [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_4].\n3. Alternatively, you can use Panchagavya, a mixture of cow dung, urine, milk, curd, and ghee, to treat seeds. Soak the seeds in a Panchagavya solution (20 ml in 980 ml of water for maize, for example) for 2 hours before sowing [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_3].\n4. To further enhance seed health, sprinkle the seeds evenly over the area, mix them by hand, and then dry them in the shade before sowing [Empowering Farmers: Natural Farming Training Toolkit and Best Practices Guide, ch.pages_36_165, v.section_4].\n\nThese methods will help improve seed germination and resistance to diseases."
+      },
+      {
+        "id": "n06",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 7,
+        "n_valid": 1,
+        "n_invalid": 6,
+        "query": "how to tell whether a piece of land is suitable for planting trees",
+        "retrieved_ids": [
+          "fcd01f83f7791205c63dd18fb70fdf34469a1e6c",
+          "482a96bd104785e3b7a77aa160839e2c18e4de79",
+          "d8256f25b2242b4deee7a24a01e115be16c2e86d",
+          "63e40597ba3d61915bc8d5c6dab3cd01c868ecd4",
+          "b3872a9300c190ee7914e4a8c9afc88956840a3f"
+        ],
+        "answer": "To determine whether a piece of land is suitable for planting trees, consider the following characteristics:\n\n1. **Land type**: The land should be of an ordinary type, neither arid nor wet. [Vishvavallabha, ch.3, v.9]\n2. **Soil color**: The land should have a color similar to heated gold, which is conducive to the growth of various trees. [Vishvavallabha, ch.3, v.7]\n3. **Accessibility to water**: The land should have access to water, making it suitable for growing all kinds of trees. [Vrikshayurveda, ch.full, v.39]\n4. **Presence of anthills, stones, and holes**: Avoid land infested with anthills, stones, and holes, as it is poisonous for planting trees. [Vishvavallabha, ch.3, v.4]\n5. **Frost and infestation with bimba and kanta**: Do not plant in a place where trees and creepers are burned with frost and infested with bimba and kanta. [Vishvavallabha, ch.3, v.5]\n6. **Presence of salt**: Avoid land impregnated with salt, as it is not favorable for plantation. [Vishvavallabha, ch.3, v.4]\n7. **Distance from water source**: Land that is distantly located from a water source is not suitable for plantation. [Vishvavallabha, ch.3, v.4]\n8. **Sandy land**: Land that is sandy is also not suitable for plantation. [Vishvavallabha, ch.3, v.4]\n9. **Presence of termites**: If you suspect the existence of termites, plant ajagandha and shatapushpi (fennel) in that place. [Vishvavallabha, ch.4, v.8]\n\nTo evaluate the land, follow these steps:\n\n1. **Inspect the land**: Reach the designated land, and inspect it again and again. [Kashyapiya Krishisukti, ch.pages_1_64, v.section_3]\n2. **Circumambulate the land**: Circumambulate the land clockwise amidst auspicious sounds and recitations of benedictory verses. [Kashyapiya Krishisuk"
+      },
+      {
+        "id": "n07",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "enriching poor soil with manure before planting",
+        "retrieved_ids": [
+          "60f8d5ac4ef66c8589d4801325963492a3b9ca9e",
+          "5b6f82ebdcc1dbb2592d2939c12afe3f24de278d",
+          "4840f7c333a656c88d0015ae740772a352d86966",
+          "1bc294d3af3485f6db1304d85fb92d6325083605",
+          "d80f2f3938dbb81542b1e8d1d4005ba42e06f4bc"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n08",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 2,
+        "n_valid": 0,
+        "n_invalid": 2,
+        "query": "preparing a liquid manure from animal and plant materials to feed the roots",
+        "retrieved_ids": [
+          "b6c66465d0270e46a4b29580d60296b02ba60300",
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "8f8f6f15d9f5a43d00c6e5e70cf9de13d8fb7866",
+          "d25b88100b4c5b3f1e1108e2df7dabc91ccf9a0b",
+          "4840f7c333a656c88d0015ae740772a352d86966"
+        ],
+        "answer": "To prepare a liquid manure from animal and plant materials to feed the roots, follow these steps:\n\n1. Mix fat, marrow, skin, blood, and the marrow secretion of ram, sheep, deer, fish, and other animals with water and cook on fire [Vishvavallabha, ch.7, v.2].\n2. Add milk and cold water to the mixture when it is properly cooked [Vishvavallabha, ch.7, v.2].\n3. Add oilcake of sesame, honey, and clarified butter to the mixture and keep it in a warm place for a fortnight [Vishvavallabha, ch.7, v.3].\n4. This liquid manure, called kunapa, is nourishing for trees [Vishvavallabha, ch.7, v.3].\n\nNote: The retrieved classical-text passages do not contain enough information to provide a detailed protocol for preparing a liquid manure from animal and plant materials to feed the roots. However, the above steps provide a general outline based on the provided passages."
+      },
+      {
+        "id": "n09",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "the proper season and month for sowing different kinds of crops",
+        "retrieved_ids": [
+          "56c4b23b5143e76361913a2485c9a15457f02905",
+          "83ff7b51923a864ee9ba22a5499b18d4bb5f1b01",
+          "7d4c52205de7c40ea7b1e0a03e5c72d41c8c195d",
+          "a70052e16134050bea9e6407e0a483d79f4898ba",
+          "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n10",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "natural signs in the sky and in animals that indicate rain is coming",
+        "retrieved_ids": [
+          "22c29ca55c8795780dcb0fb23322dd3881c0037d",
+          "7aa8b5ba916bc8cdce126724f0adfc3ad6522f93",
+          "5c88548a1c1bd04e0bba6290fcd22781353672a2",
+          "4bc58ca5927969a8df8258f62b1b6f76a089fd5e",
+          "f12c0118ee4597cdf8620d733f5424107f526386"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n11",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 6,
+        "n_valid": 1,
+        "n_invalid": 5,
+        "query": "how much and how often a young tree should be watered",
+        "retrieved_ids": [
+          "eaf99a4db7b903365d11b0b39bfbae881848bcfd",
+          "c68a61582c7a9819a356584236fbf5b0261786bb",
+          "27c836466e8f0eda659aa5942597ae828385641a",
+          "623909cb0f6a47d2e550719bc074746f849f3d4c",
+          "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+        ],
+        "answer": "Based on the retrieved passages, the following protocol for watering a young tree is suggested:\n\n1. Water the tree every morning and evening if it does not rain [Vishvavallabha, ch.5, v.1-6].\n2. Water the tree punctually by digging a basin around it and filling it with good soil [Vishvavallabha, ch.5, v.2-3].\n3. If the water in the basin does not dry even after being used by the tree, wait until it does before watering again [Vishvavallabha, ch.5, v.3].\n4. Water the tree in the morning in winter, in the afternoon in spring, in the evening in summer, and at mid-day in the rainy season [Vishvallabha, ch.5, v.5-6].\n5. In marshy land, water the tree once in five days, and in ordinary soil, water it every morning and evening for ten days [Vrikshayurveda, ch.full, v.110-111].\n6. For trees in winter, water them every alternate day, in spring every evening, and in summer thrice a day [Vrikshayurveda, ch.full, v.111].\n\nNote: The retrieved passages do not specify the exact quantity of water to be given to the tree."
+      },
+      {
+        "id": "n12",
+        "expect_answerable": true,
+        "outcome": "answered",
+        "refused": false,
+        "n_cited": 6,
+        "n_valid": 1,
+        "n_invalid": 5,
+        "query": "finding underground water before digging a well",
+        "retrieved_ids": [
+          "ee678a8bce67aaa562df62b459ec366717bb0206",
+          "e641c330d6b6cacb1de18a4dcd78532159b9a0be",
+          "f3cb59f84b941c24d0896f2977fdbf49e4ff0d4e",
+          "fe57857944f57f773f6504a1e442cb07f758293b",
+          "2cf13a7987d135c0ee17f2b99da41f225f11c986"
+        ],
+        "answer": "To find underground water before digging a well, follow these steps:\n\n1. Acquire the knowledge of the ascending veins of water issuing out of the nether regions by consulting the Upavanavinoda, ch.pages_77_96, v.94 [Upavanavinoda, ch.pages_77_96, v.94]. This can be done by observing the signs mentioned in the text, such as the presence of certain trees, animals, or soil types.\n\n2. If you find a Vetasa tree in a waterless region, 3 cubits to the west of it, 6 cubits and 18 digits below the earth, you may find a vein of water flowing to the west [Upavanavinoda, ch.pages_77_96, v.95].\n\n3. Similarly, if you find a yellow frog and yellow soil 2 cubits and 6 digits below the surface of the ground in the field, the bend of a river full of water is sure to be found even beneath hard rock [Upavanavinoda, ch.pages_77_96, v.96].\n\n4. If you find anthills to the east of and near a Blackberry tree, water is sure to be found 2 cubits and 6 digits beneath the surface of the ground there [Upavanavinoda, ch.pages_77_96, v.97].\n\n5. If you find fishbones, stones having the colour of pigeons, or blue soils 2 cubits and 6 digits beneath the surface of the ground somewhere, there beneath these things water is sure to continue long [Upavanavinoda, ch.pages_77_96, v.98].\n\n6. If you find an ant-hill closeby to the south of a Beleric Myrobalan tree, there would be a water-vein at a distance of 2 cubits to its east and at a depth of 7\u00bd cubits [Brihat Samhita, ch.54, v.section_3].\n\n7. If you find an ant-hill darkened by the holy grass to the north-east of a mountain ebony tree, there will be inexhaustible water at a depth of 22\u00bd cubits between the tree and the ant-hill [Brihat Samhita, ch.54, v.section_3].\n\n8. After identifying the presence of water, consult the Kashyapiya Krishisukti, ch.pages_1_64, v.section_8, to determine"
+      },
+      {
+        "id": "n13",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 5,
+        "n_valid": 2,
+        "n_invalid": 3,
+        "query": "the right way to plant and transplant a sapling so it survives",
+        "retrieved_ids": [
+          "3acb6be5723f955f985cc7caac8b9266415050a6",
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+          "b0dda2bcd55f160e0470470c29a9def7a89160f4",
+          "9460514089d0949d1e369eb1ddd05633833ae22b"
+        ],
+        "answer": "To ensure the survival of a sapling, follow these steps:\n\n1. Plant the sapling in a well-leveled, fertile field prepared with crushed soil [Kashyapiya Krishisukti, ch.pages_1_64, v.section_20].\n2. The sapling should be planted in a place that has been drained of excess irrigation and dried gradually by the rays of the sun [Kashyapiya Krishisukti, ch.pages_1_64, v.section_20].\n3. The sapling should be planted in a pit measuring one forearm in length, breadth, and depth, and filled with mud mixed with thick sand [Vrikshayurveda, ch.full, v.81].\n4. The roots of the sapling should be smeared with honey, lotus-fibre, ghee, and bidanga before planting [Vrikshayurveda, ch.full, v.83].\n5. Water the sapling well after planting, and continue watering it regularly, especially in the summer season [Brihat Samhita, ch.55, v.section_2].\n6. For the first few months after planting, water the sapling every day in the summer, every other day in the cold season, and whenever the soil becomes dry in the rainy season [Brihat Samhita, ch.55, v.section_2].\n7. To ensure the health of the sapling, plant bhillota (bhallataka) around it on all sides [Vrikshayurveda, ch.full, v.91].\n\nNote: The retrieved classical-text passages do not contain enough information to provide specific guidance on transplanting a sapling."
+      },
+      {
+        "id": "n14",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 1,
+        "n_valid": 0,
+        "n_invalid": 1,
+        "query": "a tree branch broken by strong wind and how to treat the wound",
+        "retrieved_ids": [
+          "a03f60c0538f74c81f2843b6cbd8afc14d90a3fb",
+          "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+          "61cac54ba3362dfbb0b6c86aed16a22687734efb",
+          "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e",
+          "623909cb0f6a47d2e550719bc074746f849f3d4c"
+        ],
+        "answer": "To treat a tree branch broken by strong wind, follow these steps:\n\n1. First, support the tree with props and secure it by tying a rope. [Vishvavallabha, ch.8, v.56]\n2. Then, apply a paste of the barks of plaksha, amla, and udumbara, honey, clarified butter, sita, and milk to the wounded area. [Vishvavallabha, ch.8, v.56]\n3. Fill the basin around the tree with soil mixed with plaksha and dried cow dung in ample quantity. [Vishvavallabha, ch.8, v.56]\n4. Sprinkle the tree with a mixture of milk and water. [Vishvavallabha, ch.8, v.56]\n5. Fill the basin around the tree with fresh soil. [Vishvavallabha, ch.8, v.56]\n6. Sprinkle the tree with milk and water. [Vishvavallabha, ch.8, v.56]\n\nThe retrieved classical-text passages do not contain enough information to answer the question of how to treat a tree branch broken by lightning."
+      },
+      {
+        "id": "n15",
+        "expect_answerable": true,
+        "outcome": "refused",
+        "refused": true,
+        "n_cited": 0,
+        "n_valid": 0,
+        "n_invalid": 0,
+        "query": "a tree that does not flower or bear fruit even though it looks healthy",
+        "retrieved_ids": [
+          "8d229642cc7a1206f2383a5c70c02a1b8d10fa59",
+          "174e322d89226c2260ef8010b18bd4a39169a78b",
+          "9385ce6235540477da60ce1ffb1772c245821b98",
+          "ed668c39b829ddbbaa5ad9882882be17177a4ee4",
+          "a03f60c0538f74c81f2843b6cbd8afc14d90a3fb"
+        ],
+        "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert."
+      },
+      {
+        "id": "n16",
+        "expect_answerable": true,
+        "outcome": "partial",
+        "refused": false,
+        "n_cited": 2,
+        "n_valid": 2,
+        "n_invalid": 0,
+        "query": "protecting harvested grain from insects during storage",
+        "retrieved_ids": [
+          "241422b16e78c57b10a451127bc024442b3ad310",
+          "d6dfcf360508c1935e155819da81b6bf9ac2ed84",
+          "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+          "db51551fc05a690f9f426bf0280662c415d12f44",
+          "08b937fde4f3d1cc1c9b4004a865bafca901b7e1"
+        ],
+        "answer": "To protect harvested grain from insects during storage, the texts prescribe the following steps:\n\n1. Store the grain in well-baked earthen pots or bins constructed from strong wood, smeared containers woven with strong rope, or a storage pit in firm ground [Kashyapiya Krishisukti, ch.pages_1_64, v.section_23].\n2. Protect the grain from dampness, hardness, and spoilage through appropriate means [Kashyapiya Krishisukti, ch.pages_1_64, v.section_23].\n3. Keep the grain safe from water, thieves, parrots, mice, and harmful creatures [Kashyapiya Krishisukti, ch.pages_1_64, v.section_23].\n4. Dust the grain with ash-powder or sprinkle water mixed with lime/chalk to eliminate the harm caused by insects and pests [Kashyapiya Krishisukti, ch.pages_1_64, v.section_30].\n\nAdditionally, the texts suggest that the grain should be dried thoroughly in the sun before storing it [Kashyapiya Krishisukti, ch.pages_1_64, v.section_23].\n\nThe retrieved classical-text passages do not contain enough information to provide a comprehensive solution for protecting harvested grain from insects during storage. However, the above steps can be followed to minimize the risk of insect infestation."
+      }
+    ]
+  },
+  "ungrounded_control": {
+    "n": 27,
+    "unfounded_citation_rate": 0.0
+  },
+  "ragas": {
+    "faithfulness": null,
+    "answer_relevancy": null,
+    "context_precision": null,
+    "context_recall": null,
+    "answer_correctness": null
+  },
+  "ragas_skipped": {
+    "_all": "Cell 4 skipped - no judge configured"
+  },
+  "ragas_judge": "none / local"
+}

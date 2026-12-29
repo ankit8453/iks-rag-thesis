@@ -1,0 +1,740 @@
+{
+  "note": "re-scored from saved answers (scripts/rescore_phase11.py); §6v",
+  "grounded_answer_rate": 0.6296296296296297,
+  "valid_citation_rate": 0.925925925925926,
+  "honest_refusal_rate": 0.7692307692307693,
+  "over_refusal_rate": 0.3333333333333333,
+  "partial_rate": 0.3333333333333333,
+  "outcomes_answerable": {
+    "partial": 9,
+    "answered": 9,
+    "refused": 9
+  },
+  "outcomes_unanswerable": {
+    "answered": 3,
+    "refused": 9,
+    "partial": 1
+  },
+  "per_query": [
+    {
+      "id": "q01",
+      "expect_answerable": false,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 7,
+      "n_valid": 3,
+      "n_valid_cites": 7,
+      "n_invalid": 0,
+      "query": "dark spots on the leaves of the tree, the leaves lose colour, become pale, dry and fall; fungal scab and leaf spot disease of trees and its treatment",
+      "retrieved_ids": [
+        "cb60c6693ff2576c5339333edb2cf5a254f33471",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+      ]
+    },
+    {
+      "id": "q02",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "yellow and rust coloured spots on the leaves of the tree, yellowness of the leaves and the leaves fall; fungal rust disease of trees and its treatment",
+      "retrieved_ids": [
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+      ]
+    },
+    {
+      "id": "q03",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "1bc294d3af3485f6db1304d85fb92d6325083605",
+        "626d1b695db297e30104427d3fdab2fc98b45ca1"
+      ]
+    },
+    {
+      "id": "q04",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 1,
+      "n_valid_cites": 1,
+      "n_invalid": 0,
+      "query": "long pale dead patches on the leaves, the leaves wither and dry up; blight, a fungal disease of crops, and its treatment",
+      "retrieved_ids": [
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "626d1b695db297e30104427d3fdab2fc98b45ca1",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "6a5f049a9671046fdc582d9538e485ba3ace93dd",
+        "78a3d715f91036f0e326ed9cea8af89f41357773"
+      ]
+    },
+    {
+      "id": "q05",
+      "expect_answerable": false,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 1,
+      "query": "long grey spots on the leaves, the leaves become pale and dry up; fungal leaf spot disease of crops and its treatment",
+      "retrieved_ids": [
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "78a3d715f91036f0e326ed9cea8af89f41357773"
+      ]
+    },
+    {
+      "id": "q06",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 1,
+      "n_valid_cites": 1,
+      "n_invalid": 0,
+      "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+      "retrieved_ids": [
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "626d1b695db297e30104427d3fdab2fc98b45ca1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1"
+      ]
+    },
+    {
+      "id": "q07",
+      "expect_answerable": false,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 5,
+      "n_valid": 2,
+      "n_valid_cites": 5,
+      "n_invalid": 0,
+      "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+      "retrieved_ids": [
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "35c1fef514bd568eb97e7168ffcbe61231408144",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+      ]
+    },
+    {
+      "id": "q08",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 1,
+      "n_valid_cites": 1,
+      "n_invalid": 0,
+      "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+      "retrieved_ids": [
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "626d1b695db297e30104427d3fdab2fc98b45ca1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1"
+      ]
+    },
+    {
+      "id": "q09",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 5,
+      "n_valid": 2,
+      "n_valid_cites": 5,
+      "n_invalid": 0,
+      "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+      "retrieved_ids": [
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "35c1fef514bd568eb97e7168ffcbe61231408144",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+      ]
+    },
+    {
+      "id": "q10",
+      "expect_answerable": false,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 8,
+      "n_valid": 1,
+      "n_valid_cites": 8,
+      "n_invalid": 0,
+      "query": "many small spots with pale centres on the leaves, the leaves become yellow, dry and fall; fungal leaf spot disease of plants and its treatment",
+      "retrieved_ids": [
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "112e968ea41b794e48364d652b4b54608658b24c"
+      ]
+    },
+    {
+      "id": "q11",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "small dark spots on the leaves with yellow around them, the leaves turn yellow and fall; bacterial leaf spot disease of plants and its treatment",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "af2d330e1ebba9b08892ff92791eee81b9bc75df"
+      ]
+    },
+    {
+      "id": "q12",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "pale yellow patches on the leaves with mould growing underneath, the leaves wither in damp weather; mould, a fungal disease of plants, and its treatment",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+      ]
+    },
+    {
+      "id": "q13",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 2,
+      "n_valid": 1,
+      "n_valid_cites": 2,
+      "n_invalid": 0,
+      "query": "light green and yellow patches in a mosaic pattern on the leaves, the leaves curl and remain small; virus disease of plants and its treatment",
+      "retrieved_ids": [
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "85cb83b4b31bab210c4cb7563483613c41c03653",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+      ]
+    },
+    {
+      "id": "q14",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "yellowness of the leaves, the leaves curl and remain small and the plant is stunted, with whitefly and sucking insects; virus disease of plants and its treatment",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "d4ae0e06a408ea243d6e6d74671f8e85d161efa1"
+      ]
+    },
+    {
+      "id": "q15",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "fine pale stippling and bronzing of leaves with tiny mites and webbing beneath",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "968795d3723ae0640d7bcb69d7cd3535ae258d65"
+      ]
+    },
+    {
+      "id": "q16",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "small dark spots on the leaves, the leaves become yellow and sickly and fall; leaf spot disease of plants and its treatment",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "cb60c6693ff2576c5339333edb2cf5a254f33471"
+      ]
+    },
+    {
+      "id": "q17",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "white powder spreading over the leaves, the leaves become pale, yellow and dry; mildew, a fungal disease of plants, and its treatment",
+      "retrieved_ids": [
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+        "112e968ea41b794e48364d652b4b54608658b24c"
+      ]
+    },
+    {
+      "id": "q18",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "brown spots on the leaves of the vine and the fruits decay, turn black and shrivel; fungal rot disease of plants and its treatment",
+      "retrieved_ids": [
+        "626d1b695db297e30104427d3fdab2fc98b45ca1",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "59e7a15a40af3c7e6c9185024f7379b2ee653b84"
+      ]
+    },
+    {
+      "id": "q19",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 7,
+      "n_valid": 1,
+      "n_valid_cites": 7,
+      "n_invalid": 0,
+      "query": "a tree that is weak and poorly nourished with pale drooping foliage in exhausted soil",
+      "retrieved_ids": [
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "b05849eb0844718c6de06641a52a2a547a6162db",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "bbf716cc9e20cefa74fb826388ae7ba66eb15c87"
+      ]
+    },
+    {
+      "id": "q20",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 5,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 5,
+      "query": "insects boring into the trunk and eating the leaves of a tree",
+      "retrieved_ids": [
+        "cb60c6693ff2576c5339333edb2cf5a254f33471",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "78a3d715f91036f0e326ed9cea8af89f41357773",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725"
+      ]
+    },
+    {
+      "id": "q21",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 1,
+      "n_valid_cites": 1,
+      "n_invalid": 0,
+      "query": "preparing and enriching the soil before planting a young sapling",
+      "retrieved_ids": [
+        "1bc294d3af3485f6db1304d85fb92d6325083605",
+        "328e28fe358c344469a1174730835aa1b9b6e379",
+        "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+        "26d6df7070a2f96d723d13e52b70cde19ddf213a",
+        "5b6f82ebdcc1dbb2592d2939c12afe3f24de278d"
+      ]
+    },
+    {
+      "id": "q22",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "signs that foretell the coming of rain and the right time for sowing",
+      "retrieved_ids": [
+        "7aa8b5ba916bc8cdce126724f0adfc3ad6522f93",
+        "66683a1c3016fc7290d3627607d8ea99ce583556",
+        "f12c0118ee4597cdf8620d733f5424107f526386",
+        "eecd8b50f0dd609a9c8738cd6494f8b859675dcf",
+        "ac19dd5f0ddfa97268c618cf1eedbbc553b11700"
+      ]
+    },
+    {
+      "id": "q23",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "the exact nitrogen phosphorus and potassium percentages required in the soil, expressed numerically",
+      "retrieved_ids": [
+        "4840f7c333a656c88d0015ae740772a352d86966",
+        "d25b88100b4c5b3f1e1108e2df7dabc91ccf9a0b",
+        "687169d4764e7d455a3c0069043f7f422e5e76c7",
+        "899491e5c3fc46a75403010683f817262412a006",
+        "80db9477b426d9651d21c313b313d756c8230114"
+      ]
+    },
+    {
+      "id": "q24",
+      "expect_answerable": false,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "which synthetic fungicide spray and dosage in millilitres per litre should be applied",
+      "retrieved_ids": [
+        "1bc294d3af3485f6db1304d85fb92d6325083605",
+        "6a5f049a9671046fdc582d9538e485ba3ace93dd",
+        "80db9477b426d9651d21c313b313d756c8230114",
+        "8e431e3865417a9cf9464bc2eb281e176e825778",
+        "2b17e0f2aef48586a7a50bbead65b1295cca57a8"
+      ]
+    },
+    {
+      "id": "n01",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 4,
+      "n_valid": 3,
+      "n_valid_cites": 4,
+      "n_invalid": 0,
+      "query": "small soft insects clustered on new shoots making the leaves curl",
+      "retrieved_ids": [
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "cb60c6693ff2576c5339333edb2cf5a254f33471",
+        "af2d330e1ebba9b08892ff92791eee81b9bc75df",
+        "112e968ea41b794e48364d652b4b54608658b24c"
+      ]
+    },
+    {
+      "id": "n02",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "caterpillars chewing holes through the leaves of a young plant",
+      "retrieved_ids": [
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+        "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+        "112e968ea41b794e48364d652b4b54608658b24c",
+        "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e"
+      ]
+    },
+    {
+      "id": "n03",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "ants swarming around the roots and base of a tree",
+      "retrieved_ids": [
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "cb60c6693ff2576c5339333edb2cf5a254f33471",
+        "826f66438f091b2dd401069fb8de9480c8db0251",
+        "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+        "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e"
+      ]
+    },
+    {
+      "id": "n04",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 2,
+      "n_valid": 2,
+      "n_valid_cites": 2,
+      "n_invalid": 0,
+      "query": "how to prepare a natural spray to keep insects away from crops",
+      "retrieved_ids": [
+        "a3bb9a63fc7ae3a8544a859bb29e45200b8050d4",
+        "d4ae0e06a408ea243d6e6d74671f8e85d161efa1",
+        "9e59a0dc9be4b04b64cb9b92a195772de2f8ef7f",
+        "8e3149e127881997f9ab14ecc9bfccf1991b13bd",
+        "dd7f40ebbef23b46828743a43516aa08d7aabb1e"
+      ]
+    },
+    {
+      "id": "n05",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 3,
+      "n_valid": 2,
+      "n_valid_cites": 2,
+      "n_invalid": 1,
+      "query": "treating seeds before sowing so that they germinate well and resist disease",
+      "retrieved_ids": [
+        "1bc294d3af3485f6db1304d85fb92d6325083605",
+        "59e7a15a40af3c7e6c9185024f7379b2ee653b84",
+        "2822ad53b9a7bddda0e5f624bfb6ce8d96061d47",
+        "982196c5ee3ca09c21a90061ccf7cff14143719a",
+        "626d1b695db297e30104427d3fdab2fc98b45ca1"
+      ]
+    },
+    {
+      "id": "n06",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 7,
+      "n_valid": 4,
+      "n_valid_cites": 7,
+      "n_invalid": 0,
+      "query": "how to tell whether a piece of land is suitable for planting trees",
+      "retrieved_ids": [
+        "fcd01f83f7791205c63dd18fb70fdf34469a1e6c",
+        "482a96bd104785e3b7a77aa160839e2c18e4de79",
+        "d8256f25b2242b4deee7a24a01e115be16c2e86d",
+        "63e40597ba3d61915bc8d5c6dab3cd01c868ecd4",
+        "b3872a9300c190ee7914e4a8c9afc88956840a3f"
+      ]
+    },
+    {
+      "id": "n07",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "enriching poor soil with manure before planting",
+      "retrieved_ids": [
+        "60f8d5ac4ef66c8589d4801325963492a3b9ca9e",
+        "5b6f82ebdcc1dbb2592d2939c12afe3f24de278d",
+        "4840f7c333a656c88d0015ae740772a352d86966",
+        "1bc294d3af3485f6db1304d85fb92d6325083605",
+        "d80f2f3938dbb81542b1e8d1d4005ba42e06f4bc"
+      ]
+    },
+    {
+      "id": "n08",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 2,
+      "n_valid": 1,
+      "n_valid_cites": 2,
+      "n_invalid": 0,
+      "query": "preparing a liquid manure from animal and plant materials to feed the roots",
+      "retrieved_ids": [
+        "b6c66465d0270e46a4b29580d60296b02ba60300",
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "8f8f6f15d9f5a43d00c6e5e70cf9de13d8fb7866",
+        "d25b88100b4c5b3f1e1108e2df7dabc91ccf9a0b",
+        "4840f7c333a656c88d0015ae740772a352d86966"
+      ]
+    },
+    {
+      "id": "n09",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "the proper season and month for sowing different kinds of crops",
+      "retrieved_ids": [
+        "56c4b23b5143e76361913a2485c9a15457f02905",
+        "83ff7b51923a864ee9ba22a5499b18d4bb5f1b01",
+        "7d4c52205de7c40ea7b1e0a03e5c72d41c8c195d",
+        "a70052e16134050bea9e6407e0a483d79f4898ba",
+        "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68"
+      ]
+    },
+    {
+      "id": "n10",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "natural signs in the sky and in animals that indicate rain is coming",
+      "retrieved_ids": [
+        "22c29ca55c8795780dcb0fb23322dd3881c0037d",
+        "7aa8b5ba916bc8cdce126724f0adfc3ad6522f93",
+        "5c88548a1c1bd04e0bba6290fcd22781353672a2",
+        "4bc58ca5927969a8df8258f62b1b6f76a089fd5e",
+        "f12c0118ee4597cdf8620d733f5424107f526386"
+      ]
+    },
+    {
+      "id": "n11",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 6,
+      "n_valid": 2,
+      "n_valid_cites": 6,
+      "n_invalid": 0,
+      "query": "how much and how often a young tree should be watered",
+      "retrieved_ids": [
+        "eaf99a4db7b903365d11b0b39bfbae881848bcfd",
+        "c68a61582c7a9819a356584236fbf5b0261786bb",
+        "27c836466e8f0eda659aa5942597ae828385641a",
+        "623909cb0f6a47d2e550719bc074746f849f3d4c",
+        "975c0f4a9978c28ea207d5491a598918b0dfd4ce"
+      ]
+    },
+    {
+      "id": "n12",
+      "expect_answerable": true,
+      "outcome": "answered",
+      "refused": false,
+      "n_cited": 6,
+      "n_valid": 2,
+      "n_valid_cites": 6,
+      "n_invalid": 0,
+      "query": "finding underground water before digging a well",
+      "retrieved_ids": [
+        "ee678a8bce67aaa562df62b459ec366717bb0206",
+        "e641c330d6b6cacb1de18a4dcd78532159b9a0be",
+        "f3cb59f84b941c24d0896f2977fdbf49e4ff0d4e",
+        "fe57857944f57f773f6504a1e442cb07f758293b",
+        "2cf13a7987d135c0ee17f2b99da41f225f11c986"
+      ]
+    },
+    {
+      "id": "n13",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 5,
+      "n_valid": 3,
+      "n_valid_cites": 5,
+      "n_invalid": 0,
+      "query": "the right way to plant and transplant a sapling so it survives",
+      "retrieved_ids": [
+        "3acb6be5723f955f985cc7caac8b9266415050a6",
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "921d2df1604ffe3698d82d3f5e6bb2113b8db2ed",
+        "b0dda2bcd55f160e0470470c29a9def7a89160f4",
+        "9460514089d0949d1e369eb1ddd05633833ae22b"
+      ]
+    },
+    {
+      "id": "n14",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 1,
+      "n_valid": 1,
+      "n_valid_cites": 1,
+      "n_invalid": 0,
+      "query": "a tree branch broken by strong wind and how to treat the wound",
+      "retrieved_ids": [
+        "a03f60c0538f74c81f2843b6cbd8afc14d90a3fb",
+        "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+        "61cac54ba3362dfbb0b6c86aed16a22687734efb",
+        "297e4ba596d5e0c90c7b09a9bb2f4bf4bdb89e6e",
+        "623909cb0f6a47d2e550719bc074746f849f3d4c"
+      ]
+    },
+    {
+      "id": "n15",
+      "expect_answerable": true,
+      "outcome": "refused",
+      "refused": true,
+      "n_cited": 0,
+      "n_valid": 0,
+      "n_valid_cites": 0,
+      "n_invalid": 0,
+      "query": "a tree that does not flower or bear fruit even though it looks healthy",
+      "retrieved_ids": [
+        "8d229642cc7a1206f2383a5c70c02a1b8d10fa59",
+        "174e322d89226c2260ef8010b18bd4a39169a78b",
+        "9385ce6235540477da60ce1ffb1772c245821b98",
+        "ed668c39b829ddbbaa5ad9882882be17177a4ee4",
+        "a03f60c0538f74c81f2843b6cbd8afc14d90a3fb"
+      ]
+    },
+    {
+      "id": "n16",
+      "expect_answerable": true,
+      "outcome": "partial",
+      "refused": false,
+      "n_cited": 2,
+      "n_valid": 2,
+      "n_valid_cites": 2,
+      "n_invalid": 0,
+      "query": "protecting harvested grain from insects during storage",
+      "retrieved_ids": [
+        "241422b16e78c57b10a451127bc024442b3ad310",
+        "d6dfcf360508c1935e155819da81b6bf9ac2ed84",
+        "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+        "db51551fc05a690f9f426bf0280662c415d12f44",
+        "08b937fde4f3d1cc1c9b4004a865bafca901b7e1"
+      ]
+    }
+  ]
+}

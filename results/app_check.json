@@ -1,0 +1,34 @@
+[
+  {
+    "true": "Tomato Early blight leaf",
+    "leaf_found": true,
+    "pred": "Tomato Early blight leaf",
+    "confidence": 0.652,
+    "correct": true,
+    "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+    "answer": "Based on the retrieved passages, the condition described by the user matches the symptoms of the \"kafa\" type of disease, which is characterized by dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling.\n\nThe retrieved passages do not explicitly mention the term \"blight,\" but the symptoms described are similar to those caused by fungal diseases. The Vrikshayurveda, ch.full, v.173-189, describes a disease that results in drying, yellowness, and excessive paleness of leaves, which is similar to the symptoms described by the user.\n\nThe treatment for the \"kafa\" type of disease involves the following steps:\n\n1. Deposition of white mustard paste at the roots [Vrikshayurveda, ch.full, v.1.1d].\n2. Watering trees with a mixture of sesame and ash [Vrikshayurveda, ch.full, v.1.1d].\n3. Removing the earth around the roots of the trees and replacing it with fresh, dry earth [Vrikshayurveda, ch.full, v.1.1d].\n\nThese treatments are prescribed for the \"kafa\" type of disease, which is characterized by symptoms such as dark brown spots with rings on the older leaves, yellowing around them, and the leaves drying and falling.",
+    "citations": [
+      "Vrikshayurveda ch.full v.1.1d"
+    ]
+  },
+  {
+    "true": "Corn rust leaf",
+    "leaf_found": true,
+    "pred": "Corn rust leaf",
+    "confidence": 0.98,
+    "correct": true,
+    "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment",
+    "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert.",
+    "citations": []
+  },
+  {
+    "true": "Squash Powdery mildew leaf",
+    "leaf_found": true,
+    "pred": "Squash Powdery mildew leaf",
+    "confidence": 0.999,
+    "correct": true,
+    "query": "white powder spreading over the leaves, the leaves become pale, yellow and dry; mildew, a fungal disease of plants, and its treatment",
+    "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert.",
+    "citations": []
+  }
+]

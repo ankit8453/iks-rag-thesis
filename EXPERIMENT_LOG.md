@@ -1766,7 +1766,8 @@ decided by Ankit 2026-12-29). `src/explain/gradcam.disease_gradcam_eigen` delega
   DINOv2 attention weights (`q_proj/k_proj/v_proj/o_proj` on Colab vs `attention.query/...` locally); the
   engine now maps between the two layouts, and the load stays strict.
 - Not yet done: a full Streamlit run of the app with the new engine (needs the GPU session; the local MX550
-  has 2 GB).
+  has 2 GB). **Partly closed 2026-12-29 (§6v):** the app's flow (crop → P2 → gate → symptom query → RAG →
+  Grad-CAM) ran end-to-end on Colab GPU for 3 photos; the Streamlit UI itself has still not been run.
 
 ---
 
@@ -1780,6 +1781,104 @@ mentioned", ...) as declining. The three-way split from 2026-09-27 still decides
 valid citation → REFUSED; hedge + a valid citation → PARTIAL (reported separately, never counted as
 over-refusal). New test `test_hedged_non_answer_is_a_refusal_unless_it_cites`; tests/eval 71 passed.
 No new numbers yet: the effect will show in the next Phase 11 run (the one Colab run planned next).
+**Result (§6v):** no effect on this run. All 28 declining answers used the locked sentence; no answer
+contained a hedge phrase alone.
+
+---
+
+## 6v. Final Phase 11 run — Strategy S queries + app check (2026-12-29, Colab GPU)
+
+Setup: 270-chunk corpus (7 books), 40 queries (27 answerable / 13 unanswerable), disease queries taken from
+the symptom table (`QUERY_SOURCE="symptom"`), labels unchanged, hybrid + rerank, k=5, Llama-3.1-8B. Cell 4
+(RAGAS) skipped: no judge. Files: `results/phase11_results_symptom_free.json`,
+`results/phase11_answers_symptom.jsonl`, `results/app_check.json` + 3 Grad-CAM PNGs.
+
+**Retrieval (book-level labels, 27 answerable)**
+
+| variant | P@5 | nDCG@5 | MRR | Hit@5 |
+|---|---|---|---|---|
+| full (hybrid + rerank) | **0.785** | 0.896 | 0.889 | 0.963 |
+| keyword_only | 0.733 | 0.916 | 0.926 | 1.0 |
+| dense_only | 0.770 | **0.936** | **0.935** | 1.0 |
+| hybrid_no_rerank | 0.778 | 0.910 | 0.883 | 1.0 |
+
+Full is best on P@5 only; dense_only is best on nDCG/MRR, and full has one miss on Hit@5 that the
+others don't. The reranker does not clearly help at book level. Input to Step 3 (pick the final RAG setup).
+The 2026-09-28 Cell-2 numbers (0.563 P@5) were invalid (labels predated Vishvavallabha); these are the first valid ones.
+
+**Generation (as first scored, exact-match citations; superseded by the span-match table below)**
+
+| metric | value |
+|---|---|
+| grounded answer rate (answerable with ≥1 valid citation) | 48.1% (13/27) |
+| valid citation rate | 45.8% |
+| honest refusal (13 unanswerable) | 76.9% (10/13) |
+| over-refusal (answerable, refused, no valid citation) | 44.4% (12/27) |
+| partial (answerable) | 22.2% (6/27) |
+| answerable outcomes answered / partial / refused | 9 / 6 / 12 |
+| unanswerable outcomes answered / partial / refused | 3 / 1 / 9 |
+| unfounded citations (no-corpus control) | 0% |
+
+Not directly comparable with §6p (different labels, corpus, query source and refusal scoring).
+
+**Finding 1: the "invalid" citations are mostly a matching problem, not invented sources.** The resolver
+(`src/rag/generator.py::_match_citations_to_chunks`) needs an exact string match with the passage header.
+The model often cites one verse inside a span it was given (`[Vishvavallabha, ch.8, v.61]` for the passage
+`v.61-72`), and once misspelled the book (`Vishvallabha`). q19 is a fully cited 7-step answer from VV 8.61-72
+and scores 0 valid / 7 invalid. Offline re-score (scratch script, nothing in the repo changed), counting a
+citation valid when book + chapter match a retrieved passage and the verse lies inside its span:
+grounded 13/27 → 18/27, over-refusal 44.4% → 33.3%.
+
+**Adopted (decision delegated by Ankit, 2026-12-29).** Why it is justified and not result-fishing: a verse
+inside a passage the model was given *is* in its context, so the claim is traceable, which is what "valid"
+is meant to measure. The rule is applied to all 40 answers at once, the tolerance is narrow, and it is tested.
+`src/rag/generator.py::resolve_citation`: exact label first; else same book (spelling ratio ≥ 0.85),
+same chapter, and numeric verse inside the passage's span. Non-numeric labels (`1.1d`, `section_3`) still
+need an exact match; decimals (`v.173.1`) are not accepted. The harness now counts valid *citations*, not
+distinct passages, since `v.61`, `v.64` and `v.65` all resolve to one passage (new row field
+`n_valid_cites`). The app gets the same resolver. Tests: 2 new in `tests/rag/test_generator.py`
+(must-resolve and must-not-resolve cases); tests/rag + tests/eval 83 passed.
+
+**Final generation numbers** (`scripts/rescore_phase11.py` on the saved answers →
+`results/phase11_rescored_symptom.json`; no new LLM calls):
+
+| metric | exact match | **span match (reported)** |
+|---|---|---|
+| grounded answer rate | 48.1% (13/27) | **63.0% (17/27)** |
+| valid citation rate | 45.8% | **92.6%** |
+| honest refusal (13) | 76.9% | **76.9%** (10/13) |
+| over-refusal (27) | 44.4% (12/27) | **33.3% (9/27)** |
+| partial (27) | 22.2% | **33.3% (9/27)** |
+| answerable answered / partial / refused | 9 / 6 / 12 | **9 / 9 / 9** |
+| unanswerable answered / partial / refused | 3 / 1 / 9 | 3 / 1 / 9 |
+
+q13, n08, n14 move refused → partial (each cites a retrieved verse while declining). 17, not the
+scratch script's 18: the scratch accepted `v.173.1`; the tested rule does not. Citations still invalid,
+and rightly so: q20 cites "Vrikshayurveda v.33-39" for verses that are in the retrieved *Vishvavallabha*
+8.27-39 (wrong book); q05 uses a malformed `v.173-189, 175`; n05 cites a NITI section not retrieved.
+
+**Finding 2: 3 of 13 unanswerable disease queries were answered (q01 scab, q05 grey leaf spot, q10 leaf
+spot).** The model maps lesion queries to the books' cause-based remedies (over-manuring, insects, kapha).
+The app check shows the same thing: for early blight the answer says the *"kafa type of disease, which is
+characterized by dark brown spots with rings"*. That link is the model's own; no text describes kapha
+disease as ringed spots (§6q: the books never describe spots). The cited verse (VA 1.1d) exists and was
+retrieved, so citation checks can't catch this. It is a faithfulness error and needs RAGAS faithfulness
+or a manual check to measure. **Decision (2026-12-29): reported as a limitation, not fixed now.** A
+prompt rule would need another Colab run plus a re-check; the thesis states that citation validity does
+not guarantee the symptom-to-cause link, and that 3/13 lesion queries outside the texts were answered
+this way.
+
+**Finding 3: over-refusal is mostly bare refusals on non-disease queries whose books were retrieved.**
+9 answerable queries got only the 144-character locked sentence (q14, q15, q22, n02, n03, n07, n09,
+n10, n15), e.g. rain signs (q22, n10) although Krishi-Parashara is in the corpus and Hit@5 is 0.96. That
+is the 8B generator being cautious, not a retrieval gap.
+
+**App check (3 PlantDoc test photos, crop-first, P2 on GPU):** all 3 leaves found, all 3 correct
+(Tomato Early blight 65%, Corn rust 98%, Squash Powdery mildew 99.9%), all above the 0.50 gate. RAG: blight
+answered with 1 citation (but see Finding 2); rust and powdery mildew refused with the locked sentence,
+which is correct, since both are labelled no_coverage. Grad-CAM: heat on the lesions (blight), across the
+pustule area (rust) and over the leaf surface (mildew), not on the background. Cell 6 first failed
+(`pytorch_grad_cam` not installed); the notebook now installs `grad-cam`.
 
 ---
 

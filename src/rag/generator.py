@@ -161,23 +161,73 @@ def extract_citations(answer: str) -> list[str]:
     return out
 
 
+_KEY_RE = re.compile(r"^(?P<src>.+?) ch\.(?P<chap>.+?) v\.(?P<verse>.+)$")
+_NUM_SPAN_RE = re.compile(r"\d+(?:\s*[-\u2013]\s*\d+)*")
+
+
+def _letters(s: str) -> str:
+    return re.sub(r"[^a-z]", "", s.lower())
+
+
+def _same_source(cited: str, actual: str) -> bool:
+    """Book names match, tolerating a one-syllable slip ("Vishvallabha")."""
+    from difflib import SequenceMatcher  # noqa: PLC0415
+
+    a, b = _letters(cited), _letters(actual)
+    return a == b or SequenceMatcher(None, a, b).ratio() >= 0.85
+
+
+def _verse_in_passage(cited: str, actual: str) -> bool:
+    """True if the cited verse IS the passage label or lies inside its numeric span.
+
+    The model often cites one verse of the passage it was given
+    ("v.61" for the passage "v.61-72"). That verse was in front of it, so the
+    citation is grounded. Non-numeric labels ("1.1d", "section_3") must match exactly.
+    """
+    c, a = cited.strip().lower(), actual.strip().lower()
+    if c == a:
+        return True
+    if not (_NUM_SPAN_RE.fullmatch(c) and re.fullmatch(r"\d+(?:-\d+)+", a)):
+        return False
+    span = [int(x) for x in re.findall(r"\d+", a)]
+    lo, hi = span[0], span[-1]
+    return all(lo <= int(x) <= hi for x in re.findall(r"\d+", c))
+
+
+def resolve_citation(cite: str, chunks: list[RetrievedChunk]) -> str | None:
+    """Return the chunk_id of the retrieved passage a citation points to, or None.
+
+    Exact label first; otherwise same book (spelling-tolerant), same chapter, and
+    the cited verse inside the passage's verse span (§6v).
+    """
+    labels = []
+    for ch in chunks:
+        meta = ch.metadata or {}
+        labels.append((ch, str(meta.get("source_text", "?")), str(meta.get("chapter", "?")),
+                       str(meta.get("verse_or_section", "?"))))
+    for ch, src, chap, verse in labels:
+        if cite.lower() == f"{src} ch.{chap} v.{verse}".lower():
+            return ch.chunk_id
+    m = _KEY_RE.match(cite.strip())
+    if not m:
+        return None
+    for ch, src, chap, verse in labels:
+        if (_same_source(m["src"], src) and m["chap"].strip().lower() == chap.lower()
+                and _verse_in_passage(m["verse"], verse)):
+            return ch.chunk_id
+    return None
+
+
 def _match_citations_to_chunks(
     citations: list[str],
     chunks: list[RetrievedChunk],
 ) -> list[str]:
-    """Map each citation back to the chunk_id whose metadata it matches."""
+    """Map each citation back to the chunk_id of the retrieved passage it points to."""
     used: list[str] = []
     for cite in citations:
-        for ch in chunks:
-            meta = ch.metadata or {}
-            label = (
-                f"{meta.get('source_text', '?')} ch.{meta.get('chapter', '?')} "
-                f"v.{meta.get('verse_or_section', '?')}"
-            )
-            if cite.lower() == label.lower():
-                if ch.chunk_id not in used:
-                    used.append(ch.chunk_id)
-                break
+        cid = resolve_citation(cite, chunks)
+        if cid is not None and cid not in used:
+            used.append(cid)
     return used
 
 
@@ -421,4 +471,5 @@ __all__ = [
     "LlamaGenerator",
     "SYSTEM_PROMPT_V17",
     "extract_citations",
+    "resolve_citation",
 ]
