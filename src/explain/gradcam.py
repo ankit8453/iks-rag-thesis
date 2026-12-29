@@ -366,7 +366,12 @@ def disease_gradcam_eigen(
     smoothing. Use this for the C-PD disease model in the UI / paper
     figures. Falls back to the default target layer if the backbone has
     no usable ``.blocks``.
+
+    Engines that ship their own Grad-CAM (the vision-v2 DINOv2 engine, a ViT
+    with no conv blocks) are delegated to via ``engine.gradcam``.
     """
+    if hasattr(engine, "gradcam"):
+        return engine.gradcam(_open_for_engine(image_path))
     tensor, _rgb_uint8, rgb_float = _preprocess_for_gradcam(
         image_path, image_size=engine.image_size,
     )

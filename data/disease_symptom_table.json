@@ -1,0 +1,343 @@
+{
+ "_about": {
+  "purpose": "Bridge from the vision model's 27 PlantDoc class names to the way the classical texts describe sick plants. The texts describe SYMPTOMS (yellowing, paleness, drying, spots, oozing, insects), not modern disease names, and treat by general symptom, not by crop (Dr. Sunita Pandey). Each disease class therefore gets (1) its modern visible symptoms, (2) the same symptoms in words the corpus itself uses, and (3) a fixed retrieval query built from (2), with no crop name.",
+  "status": "Built 2026-12-28 by Ankit + Claude. No external expert review (Dr. Sunita Pandey not available). Rule: a phrase is listed under book_symptoms ONLY if it occurs verbatim in a corpus disease passage, with the verse cited; all other symptom phrases are plain_symptoms (ordinary words for what is visible). The classical texts do not describe spots, mould or mosaic, so most diseases have few or no verbatim book phrases. No vata/pitta/kapha assignment is made.",
+  "book_sources": {
+   "VA 165-206": "Vrikshayurveda (Surapala): internal diseases from vata / pitta / kafa, external from insects, cold, heat; vata = knots, crooked trunk, loss of leaves; kafa = paleness, dwarfing of leaves, oozing without wounds (winter/spring, excess watering); pitta = yellowness of leaves; jaundice = trunk, fruits and leaves turned yellow; insects on leaves.",
+   "VA 1.1d": "Editors' table in the Vrikshayurveda edition: vata -> possibly root-infecting fungi or nematodes; kafa -> possibly fungal gummosis / rot; pitta -> possibly viral disease. This is the only place the corpus itself links a humour to a modern cause.",
+   "VV 8": "Vishvavallabha ch. 8: vata tree dry, slender, faded, knots; pitta tree slender with pale whitish leaves; excess watering -> paleness, falling of shoots, drying of branch ends; insects -> leaves lose colour, bark falls off, tree sickly; sickly pale leaves and fruits falling.",
+   "BS 55": "Brihat Samhita ch. 55: trees get disease from cold weather, strong winds and hot sun; leaves become pale-white, sprouts scanty and sickly, branches dry, milk oozes out.",
+   "UV 177-207": "Upavanavinoda: trees get diseases through vata, pitta and kapha; bilious (pitta) trees are of yellow colour and shed branches; paleness of buds and flowers from worms at the roots.",
+   "NITI ch.5": "NITI Aayog natural-farming manual: fungi cause rusts, leaf curls, mildew, sooty moulds, anthracnose, leaf/fruit spots, blights, scabs, rots; viruses cause chlorosis and light green or yellow patches in mosaic patterns; mites make leaves yellowish; remedies such as sour buttermilk, Sonthastra, Neemastra, Jeevamrit."
+  },
+  "query_rule": "query = plain + book symptom phrases + the NITI ch.5 disease group (fungal / bacterial / viral / insect) + 'disease of trees and its treatment'; no crop name. Healthy classes have no query. Queries are exactly those evaluated in EXPERIMENT_LOG 6t."
+ },
+ "classes": [
+  {
+   "class": "Apple Scab Leaf",
+   "crop": "apple",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "olive-green to dark velvety spots on the leaves; leaves twist, turn yellow and fall early",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "dark spots on the leaves",
+    "leaves lose colour and become pale",
+    "leaves dry and fall"
+   ],
+   "query": "dark spots on the leaves of the tree, the leaves lose colour, become pale, dry and fall; fungal scab and leaf spot disease of trees and its treatment"
+  },
+  {
+   "class": "Apple leaf",
+   "crop": "apple",
+   "healthy": true
+  },
+  {
+   "class": "Apple rust leaf",
+   "crop": "apple",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "bright yellow-orange spots on the upper leaf that turn rusty orange; leaves fall early",
+   "book_symptoms": [
+    {
+     "phrase": "yellowness of leaves",
+     "source": "Vrikshayurveda 172"
+    }
+   ],
+   "plain_symptoms": [
+    "yellow and orange spots on the leaves",
+    "leaves fall"
+   ],
+   "query": "yellow and rust coloured spots on the leaves of the tree, yellowness of the leaves and the leaves fall; fungal rust disease of trees and its treatment"
+  },
+  {
+   "class": "Bell_pepper leaf",
+   "crop": "bell pepper",
+   "healthy": true
+  },
+  {
+   "class": "Bell_pepper leaf spot",
+   "crop": "bell pepper",
+   "healthy": false,
+   "cause": "bacterium",
+   "modern_symptoms": "small water-soaked spots that turn dark brown; leaves turn yellow and drop",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "dark spots on the leaves",
+    "leaves become yellow and sickly",
+    "leaves fall"
+   ],
+   "query": "small dark spots on the leaves, the leaves become yellow and sickly and fall; leaf spot disease of plants and its treatment"
+  },
+  {
+   "class": "Blueberry leaf",
+   "crop": "blueberry",
+   "healthy": true
+  },
+  {
+   "class": "Cherry leaf",
+   "crop": "cherry",
+   "healthy": true
+  },
+  {
+   "class": "Corn Gray leaf spot",
+   "crop": "corn",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "long, narrow grey-tan patches between the leaf veins; leaves dry out",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "grey spots on the leaves",
+    "leaves become pale and dry"
+   ],
+   "query": "long grey spots on the leaves, the leaves become pale and dry up; fungal leaf spot disease of crops and its treatment"
+  },
+  {
+   "class": "Corn leaf blight",
+   "crop": "corn",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "long cigar-shaped grey-green to tan patches; leaves wither and dry",
+   "book_symptoms": [
+    {
+     "phrase": "drying",
+     "source": "Vrikshayurveda 173; Vishvavallabha 8.25"
+    }
+   ],
+   "plain_symptoms": [
+    "leaves wither and dry",
+    "pale dead patches on the leaves"
+   ],
+   "query": "long pale dead patches on the leaves, the leaves wither and dry up; blight, a fungal disease of crops, and its treatment"
+  },
+  {
+   "class": "Corn rust leaf",
+   "crop": "corn",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "small cinnamon-brown powdery pustules on both leaf surfaces; leaves yellow and dry",
+   "book_symptoms": [
+    {
+     "phrase": "yellowness of leaves",
+     "source": "Vrikshayurveda 172"
+    }
+   ],
+   "plain_symptoms": [
+    "rust coloured powdery spots on the leaves",
+    "leaves dry"
+   ],
+   "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment"
+  },
+  {
+   "class": "Peach leaf",
+   "crop": "peach",
+   "healthy": true
+  },
+  {
+   "class": "Potato leaf early blight",
+   "crop": "potato",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "dark brown spots with rings on the older leaves, yellow around them; leaves dry and fall",
+   "book_symptoms": [
+    {
+     "phrase": "yellowness of leaves",
+     "source": "Vrikshayurveda 172"
+    }
+   ],
+   "plain_symptoms": [
+    "dark spots on the leaves",
+    "leaves dry and fall"
+   ],
+   "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment"
+  },
+  {
+   "class": "Potato leaf late blight",
+   "crop": "potato",
+   "healthy": false,
+   "cause": "oomycete (water mould)",
+   "modern_symptoms": "pale, water-soaked patches that turn dark brown to black in damp, cold weather; white mould under the leaf; leaves rot fast",
+   "book_symptoms": [
+    {
+     "phrase": "pale leaves",
+     "source": "Vishvavallabha 8.67"
+    }
+   ],
+   "plain_symptoms": [
+    "leaves rot and decay in damp cold weather",
+    "white mould on the leaves"
+   ],
+   "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment"
+  },
+  {
+   "class": "Raspberry leaf",
+   "crop": "raspberry",
+   "healthy": true
+  },
+  {
+   "class": "Soyabean leaf",
+   "crop": "soybean",
+   "healthy": true
+  },
+  {
+   "class": "Squash Powdery mildew leaf",
+   "crop": "squash",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "white powdery coating on the leaf surface; leaves turn yellow and dry",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "white powder on the leaves",
+    "leaves become pale and dry"
+   ],
+   "query": "white powder spreading over the leaves, the leaves become pale, yellow and dry; mildew, a fungal disease of plants, and its treatment"
+  },
+  {
+   "class": "Strawberry leaf",
+   "crop": "strawberry",
+   "healthy": true
+  },
+  {
+   "class": "Tomato Early blight leaf",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "dark brown spots with rings on the older leaves, yellow around them; leaves dry and fall",
+   "book_symptoms": [
+    {
+     "phrase": "yellowness of leaves",
+     "source": "Vrikshayurveda 172"
+    }
+   ],
+   "plain_symptoms": [
+    "dark spots on the leaves",
+    "leaves dry and fall"
+   ],
+   "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment"
+  },
+  {
+   "class": "Tomato Septoria leaf spot",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "many small round spots with dark edges and pale centres on the lower leaves; leaves yellow, dry and fall",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "many small spots on the leaves",
+    "leaves become yellow and pale",
+    "leaves dry and fall"
+   ],
+   "query": "many small spots with pale centres on the leaves, the leaves become yellow, dry and fall; fungal leaf spot disease of plants and its treatment"
+  },
+  {
+   "class": "Tomato leaf",
+   "crop": "tomato",
+   "healthy": true
+  },
+  {
+   "class": "Tomato leaf bacterial spot",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "bacterium",
+   "modern_symptoms": "small dark greasy spots with a yellow ring; leaves yellow and drop",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "small dark spots on the leaves",
+    "leaves become yellow",
+    "leaves fall"
+   ],
+   "query": "small dark spots on the leaves with yellow around them, the leaves turn yellow and fall; bacterial leaf spot disease of plants and its treatment"
+  },
+  {
+   "class": "Tomato leaf late blight",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "oomycete (water mould)",
+   "modern_symptoms": "pale, water-soaked patches that turn dark brown to black in damp, cold weather; white mould under the leaf; leaves rot fast",
+   "book_symptoms": [
+    {
+     "phrase": "pale leaves",
+     "source": "Vishvavallabha 8.67"
+    }
+   ],
+   "plain_symptoms": [
+    "leaves rot and decay in damp cold weather",
+    "white mould on the leaves"
+   ],
+   "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment"
+  },
+  {
+   "class": "Tomato leaf mosaic virus",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "virus",
+   "modern_symptoms": "light and dark green mottled (mosaic) patches; leaves curled and puckered; plant stunted",
+   "book_symptoms": [
+    {
+     "phrase": "dwarfing of leaves",
+     "source": "Vrikshayurveda 170, 181"
+    }
+   ],
+   "plain_symptoms": [
+    "light green or yellow patches in a mosaic pattern",
+    "leaves curl"
+   ],
+   "query": "light green and yellow patches in a mosaic pattern on the leaves, the leaves curl and remain small; virus disease of plants and its treatment"
+  },
+  {
+   "class": "Tomato leaf yellow virus",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "virus (spread by whitefly)",
+   "modern_symptoms": "leaf edges turn yellow and curl upward; leaves small; plant stunted; spread by whiteflies",
+   "book_symptoms": [
+    {
+     "phrase": "yellowness of leaves",
+     "source": "Vrikshayurveda 172"
+    }
+   ],
+   "plain_symptoms": [
+    "leaves curl and remain small",
+    "sucking insects such as whitefly"
+   ],
+   "query": "yellowness of the leaves, the leaves curl and remain small and the plant is stunted, with whitefly and sucking insects; virus disease of plants and its treatment"
+  },
+  {
+   "class": "Tomato mold leaf",
+   "crop": "tomato",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "pale yellow patches on top of the leaf with olive-brown mould underneath; leaves wither",
+   "book_symptoms": [],
+   "plain_symptoms": [
+    "pale yellow patches on the leaves",
+    "mould on the leaves",
+    "leaves wither"
+   ],
+   "query": "pale yellow patches on the leaves with mould growing underneath, the leaves wither in damp weather; mould, a fungal disease of plants, and its treatment"
+  },
+  {
+   "class": "grape leaf",
+   "crop": "grape",
+   "healthy": true
+  },
+  {
+   "class": "grape leaf black rot",
+   "crop": "grape",
+   "healthy": false,
+   "cause": "fungus",
+   "modern_symptoms": "brown round spots with dark edges and tiny black dots on leaves; fruits shrivel and turn black",
+   "book_symptoms": [
+    {
+     "phrase": "rot",
+     "source": "NITI natural-farming manual ch.5 (sec. 5.3)"
+    }
+   ],
+   "plain_symptoms": [
+    "brown spots on the leaves",
+    "fruits decay and shrivel"
+   ],
+   "query": "brown spots on the leaves of the vine and the fruits decay, turn black and shrivel; fungal rot disease of plants and its treatment"
+  }
+ ]
+}

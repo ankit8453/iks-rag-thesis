@@ -105,12 +105,24 @@ def load_disease_engine(
     Returns the engine cached for the Streamlit session — subsequent
     calls with the same args are free.
     """
-    from src.disease.infer import DiseaseInferenceEngine  # local import
+    if app_config.DISEASE_ENGINE == "dinov2_p2":
+        from src.disease.infer_dinov2 import DinoV2DiseaseEngine  # local import
 
-    _LOGGER.info("Loading disease engine: repo=%s device=%s", repo, device)
-    engine = DiseaseInferenceEngine(
-        model_source=repo, device=device, work_dir=work_dir,
-    )
+        _LOGGER.info("Loading disease engine: DINOv2 P2 %s device=%s",
+                     app_config.DINOV2_MODEL_REPO, device)
+        engine = DinoV2DiseaseEngine(
+            model_repo=app_config.DINOV2_MODEL_REPO,
+            checkpoint=app_config.DINOV2_CHECKPOINT,
+            classes_repo=app_config.DINOV2_CLASSES_REPO,
+            device=device, work_dir=work_dir,
+        )
+    else:
+        from src.disease.infer import DiseaseInferenceEngine  # local import
+
+        _LOGGER.info("Loading disease engine: repo=%s device=%s", repo, device)
+        engine = DiseaseInferenceEngine(
+            model_source=repo, device=device, work_dir=work_dir,
+        )
     _LOGGER.info(
         "Disease engine ready: %d classes (first=%r)",
         engine.num_classes,

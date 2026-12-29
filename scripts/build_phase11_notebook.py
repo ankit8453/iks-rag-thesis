@@ -43,7 +43,12 @@ Runs the query set through the **full system and its baselines**, and reports:
 > until passage-level labels exist. When the expert gold-set arrives, drop it in
 > and re-run: Recall switches on automatically and nothing else changes.
 
-**Requirements:** T4 GPU runtime + HF token (private corpus + Llama).
+**Requirements:** T4/L4 GPU runtime + HF token (private corpus + Llama).
+
+**This run (2026-12-29):** the final evaluation of the deployed system: disease questions use the
+symptom-table queries (Strategy S, EXPERIMENT_LOG 6t), book labels fixed (d8e6f49), refusal checker
+handles hedges (6u). Cell 6 runs three leaf photos through the whole app path once.
+**Run Cells 1, 2, 3, 5, 6 in order. Skip Cell 4** (RAGAS is off).
 """),
 
     md("## Cell 1 — clone + dependencies"),
@@ -52,12 +57,13 @@ import os, shutil, subprocess, sys
 
 REPO_PATH = "/content/iks-rag-thesis"
 REPO_URL = "https://github.com/ankit8453/iks-rag-thesis.git"
+BRANCH = "main"
 
 os.chdir("/content")
 shutil.rmtree(REPO_PATH, ignore_errors=True)
 env = os.environ.copy()
 env["GIT_LFS_SKIP_SMUDGE"] = "1"          # dodge the LFS bandwidth stall
-r = subprocess.run(["git", "clone", REPO_URL, REPO_PATH], env=env,
+r = subprocess.run(["git", "clone", "--branch", BRANCH, REPO_URL, REPO_PATH], env=env,
                    capture_output=True, text=True)
 if r.returncode != 0:
     print(r.stdout); print(r.stderr)
@@ -152,7 +158,10 @@ SHARED = {"embedder": cpu_embedder, "reranker": cpu_reranker}
 # 6o measured the gap: the bridge scored 3.8x worse than the ceiling before its prompt
 # was fixed, and level with it after. Run BOTH and report them separately - the disease
 # queries exercise the whole pipeline, the 23 domain queries only corpus + retrieval.
-QUERY_SOURCE = "generated"
+#
+#   "symptom"   - (2026-12-28) the fixed query from data/disease_symptom_table.json. This is
+#                 the app default (Strategy S) and therefore the DEPLOYED SYSTEM now (6t).
+QUERY_SOURCE = "symptom"
 
 cases = load_query_set(query_source=QUERY_SOURCE)
 n_swapped = sum(1 for c in cases if c.generated_query and c.query == c.generated_query)
@@ -326,8 +335,8 @@ except NameError:
 
 out = {
     "generated_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
-    "status": "PRELIMINARY - silver query set, book-level labels, "
-              "pending the expert gold-set",
+    "status": "silver query set, book-level labels (no expert gold set: "
+              "external expert no longer available)",
     "k": K,
     "query_source": QUERY_SOURCE,
     "n_answerable": full_eval["n_answerable"],
@@ -360,6 +369,70 @@ target.write_text(json.dumps(out, indent=2), encoding="utf-8")
 print(json.dumps(out["retrieval"], indent=2))
 print(f"\\nSaved -> {target}")
 print("Download it and share with Claude Code to write up the results.")"""),
+
+    md("""\
+## Cell 6 — end-to-end app check (3 leaf photos)
+
+The exact app path, without the web UI: YOLO leaf crop -> vision-v2 DINOv2 model (P2) ->
+confidence gate -> symptom-table query -> retrieval -> grounded answer with citations, plus
+the Grad-CAM image. Three official PlantDoc **test** photos (diseased; P2 classifies all three
+correctly). Expected: the right disease, a confidence %, a cited answer or an honest refusal,
+and three heatmap PNGs in `results/`. Takes a few minutes."""),
+    code("""\
+import subprocess, sys, io, urllib.request, json, pathlib
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "ultralytics"], check=True)
+from PIL import Image
+from app import config as C
+from src.disease import calibration as cal
+from src.disease.infer_dinov2 import DinoV2DiseaseEngine
+from src.disease.leaf_detect import LeafCropper
+from src.eval.query_set import _symptom_queries
+
+dev = "cuda" if torch.cuda.is_available() else "cpu"
+engine = DinoV2DiseaseEngine(C.DINOV2_MODEL_REPO, C.DINOV2_CHECKPOINT, C.DINOV2_CLASSES_REPO,
+                             device=dev, work_dir=pathlib.Path("/content/_inference"))
+cropper = LeafCropper(repo=C.YOLO_LEAF_REPO, conf=C.YOLO_CONF)
+SYMPTOM = _symptom_queries()
+
+BASE = "https://raw.githubusercontent.com/pratikkayal/PlantDoc-Dataset/master/test/"
+PHOTOS = {
+    "Tomato Early blight leaf":   "Tomato%20Early%20blight%20leaf/dscn3175.jpg",
+    "Corn rust leaf":             "Corn%20rust%20leaf/2256-body-1501555581-1.jpg",
+    "Squash Powdery mildew leaf": "Squash%20Powdery%20mildew%20leaf/powdery-mildew-on-pumpkin-leaves-close-up-2.jpg",
+}
+app_check = []
+for true_cls, rel in PHOTOS.items():
+    img = Image.open(io.BytesIO(urllib.request.urlopen(BASE + rel).read())).convert("RGB")
+    crop, found = cropper.crop(img)
+    model_input = crop if C.DISEASE_CLASSIFY_CROP else img
+    pred = engine.predict(model_input).prediction
+    conf = cal.top_confidence(pred.logits, C.DISEASE_TEMPERATURE)
+    row = {"true": true_cls, "leaf_found": bool(found), "pred": pred.class_name,
+           "confidence": round(conf, 3), "correct": pred.class_name == true_cls}
+    print(f"\\n=== {true_cls} -> {pred.class_name}  ({conf:.0%})  leaf found: {found}")
+    if conf < C.CONFIDENCE_ADVISE_MIN:
+        row["advice"] = "LOW CONFIDENCE - app would not advise"
+        print(row["advice"])
+    elif C.is_healthy(pred.class_name):
+        row["advice"] = "HEALTHY - no treatment query"
+        print(row["advice"])
+    else:
+        query = SYMPTOM[pred.class_name]
+        res = pipeline.answer(query, k=K)
+        row.update({"query": query, "answer": res.answer, "citations": list(res.citations or [])})
+        print("query    :", query)
+        print("answer   :", res.answer[:1200])
+        print("citations:", row["citations"])
+        cam = engine.gradcam(model_input)
+        out_png = f"results/app_check_gradcam_{true_cls.replace(' ', '_')}.png"
+        Image.fromarray(cam.overlay_rgb).save(out_png)
+        print("grad-cam :", out_png)
+    app_check.append(row)
+
+pathlib.Path("results/app_check.json").write_text(json.dumps(app_check, indent=2), encoding="utf-8")
+print("\\nSaved results/app_check.json (+ grad-cam PNGs).")
+print("Download results/ (phase11_results_symptom_free.json, phase11_answers_symptom.jsonl,")
+print("app_check.json, the 3 PNGs) and share them with Claude Code.")"""),
 ]
 
 

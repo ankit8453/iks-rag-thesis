@@ -90,7 +90,26 @@ class QueryCase:
 #: after. ``"generated"`` is therefore the honest setting for any claim about the real
 #: system; ``"authored"`` remains useful as a ceiling — what a well-worded query could
 #: have achieved — and stays the default so existing results remain reproducible.
-QuerySource = Literal["authored", "generated"]
+#: ``"symptom"`` (2026-12-28, §6t) swaps in the fixed query from the disease->symptom table for
+#: every disease case — the app's default Strategy S, so this is the deployed system now.
+QuerySource = Literal["authored", "generated", "symptom"]
+
+SYMPTOM_TABLE = Path(__file__).resolve().parent.parent.parent / "data/disease_symptom_table.json"
+
+
+def _symptom_queries() -> dict[str, str]:
+    table = json.loads(SYMPTOM_TABLE.read_text(encoding="utf-8"))
+    return {r["class"]: r["query"] for r in table["classes"] if r.get("query")}
+
+
+def _pick_query(q: dict, query_source: str, symptom: dict[str, str]) -> str:
+    if query_source == "generated":
+        return q.get("generated_query") or q["query"]
+    if query_source == "symptom" and q.get("disease"):
+        if q["disease"] not in symptom:
+            raise KeyError(f"{q['id']}: no symptom-table query for {q['disease']!r}")
+        return symptom[q["disease"]]
+    return q["query"]
 
 
 def load_query_set(
@@ -109,20 +128,21 @@ def load_query_set(
         ``"generated"`` swaps in Strategy B's real output for every case that has one —
         the 17 disease queries. The 23 domain queries and the 2 negative controls have no
         generated form, because the vision pipeline cannot produce them, so they keep
-        their authored wording under either setting. ``QueryCase.query`` always holds the
+        their authored wording under either setting. ``"symptom"`` swaps in the symptom-table
+        query for the disease cases (Strategy S, the app default since 2026-12-28). ``QueryCase.query`` always holds the
         wording actually used, so downstream code needs no changes.
     """
-    if query_source not in ("authored", "generated"):
+    if query_source not in ("authored", "generated", "symptom"):
         raise ValueError(
-            f"query_source must be 'authored' or 'generated', got {query_source!r}"
+            f"query_source must be 'authored', 'generated' or 'symptom', got {query_source!r}"
         )
+    symptom = _symptom_queries() if query_source == "symptom" else {}
     p = Path(path) if path is not None else DEFAULT_QUERY_SET
     payload = json.loads(p.read_text(encoding="utf-8"))
     return [
         QueryCase(
             id=q["id"],
-            query=(q.get("generated_query") or q["query"]
-                   if query_source == "generated" else q["query"]),
+            query=_pick_query(q, query_source, symptom),
             authored_query=q["query"],
             crop=q.get("crop", ""),
             disease=q.get("disease"),

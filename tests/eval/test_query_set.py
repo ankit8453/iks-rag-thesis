@@ -221,3 +221,18 @@ def test_every_corpus_book_is_a_relevant_label_somewhere() -> None:
     labelled = {b for c in load_query_set() for b in c.relevant_books}
     missing = sorted(built - labelled)
     assert not missing, f"books in the corpus but in no query's relevant_books: {missing}"
+
+
+def test_symptom_source_swaps_only_the_disease_queries() -> None:
+    """Strategy S (§6t): every disease case gets its symptom-table query, nothing else changes."""
+    import json as _json
+    from src.eval.query_set import SYMPTOM_TABLE
+
+    table = {r["class"]: r["query"] for r in
+             _json.loads(SYMPTOM_TABLE.read_text(encoding="utf-8"))["classes"] if r.get("query")}
+    authored = {c.id: c for c in load_query_set(query_source="authored")}
+    for c in load_query_set(query_source="symptom"):
+        if c.disease:
+            assert c.query == table[c.disease]
+        else:
+            assert c.query == authored[c.id].query

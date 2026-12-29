@@ -123,13 +123,30 @@ def answer_without_grounding(llm: Any, query: str, *, max_new_tokens: int = 256)
                         max_new_tokens=max_new_tokens).strip()
 
 
+#: Hedges that decline in substance without the locked refusal sentence. §6p, q15: "...is not
+#: directly addressed. However, the texts prescribe treatments for similar symptoms" (no
+#: citation) was scored as an answer. Kept narrow on purpose; classify_answer still turns a
+#: hedge that cites a genuinely retrieved passage into PARTIAL, never REFUSED.
+HEDGE_MARKERS: tuple[str, ...] = (
+    "not directly addressed",
+    "not directly mentioned",
+    "not explicitly mentioned",
+    "not explicitly addressed",
+    "do not directly address",
+    "does not directly address",
+    "do not specifically address",
+    "does not specifically address",
+)
+
+
 def is_refusal(answer: str) -> bool:
-    """True when the answer is the locked "insufficient evidence" refusal.
+    """True when the answer declines: the locked "insufficient evidence" refusal or a hedge.
 
     On the deliberately-unanswerable queries, refusing is the *correct* outcome,
     so this is scored as a success rather than a failure.
     """
-    return REFUSAL_MARKER.lower() in (answer or "").lower()
+    text = (answer or "").lower()
+    return REFUSAL_MARKER.lower() in text or any(h in text for h in HEDGE_MARKERS)
 
 
 #: Outcome classes for one generated answer.

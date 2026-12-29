@@ -19,8 +19,25 @@ from __future__ import annotations
 # Model repos & switches
 # --------------------------------------------------------------------- #
 
-#: Disease classifier HF Hub repo — the C-PD (leaf-attention) retrain.
+#: Which disease engine the app uses. Revert to the old model = set this to "cpd".
+#:   "dinov2_p2" : Vision-v2 DINOv2-L @448 with background-aware augmentation (EXPERIMENT_LOG §6s):
+#:                 79.66% top-1 on the official PlantDoc test (236 imgs) on the FULL photo.
+#:   "cpd"       : the earlier C-PD EfficientNet-B4 crop-retrain (unchanged, still on HF).
+DISEASE_ENGINE: str = "dinov2_p2"
+
+#: Disease classifier HF Hub repo — the C-PD (leaf-attention) retrain. Never overwritten.
 DISEASE_MODEL_REPO: str = "ankit-iiitdmj/iks-disease-plantdoc-crop"
+
+#: Vision-v2 P2 weights (plain state_dict) and the class order its head was trained on.
+DINOV2_MODEL_REPO: str = "ankit-iiitdmj/iks-disease-v2-phase2"
+DINOV2_CHECKPOINT: str = "p2_dinov2l_bgaug_best.pt"
+DINOV2_CLASSES_REPO: str = "ankit-iiitdmj/iks-disease-v2-dinov2l"
+
+#: Classify the YOLO leaf crop (True) or the whole photo (False). Crop-first for both engines:
+#: P2 was chosen for crop-first deployment (EXPERIMENT_LOG §6s decision). P2 on the official test:
+#: crop 77.12%, full photo 79.66% — switching to full on that basis would be test-set selection,
+#: so crop-first is kept (decided by Ankit, 2026-12-29).
+DISEASE_CLASSIFY_CROP: bool = True
 
 #: C-PD is the 27-class PlantDoc model (no native ``no_leaf`` class), so the
 #: guardrail uses the segmentation fallback in ``app.guardrail.is_leaf``.
@@ -140,7 +157,12 @@ CAUSAL_CHOICES: tuple[tuple[str, str], ...] = (
 #: Default Phase 8 query construction strategy. Phase 8 winner: Strategy
 #: B (LLM-mediated, 0.59-0.96 retrieval score) over A (template, 0.01-
 #: 0.04). Sidebar lets the user toggle to A for ablation comparison.
-DEFAULT_STRATEGY: str = "B"  # "A" | "B"
+#: 2026-12-28: default is now "S" = fixed query from data/disease_symptom_table.json
+#: (EXPERIMENT_LOG §6t: disease-passage P@5 0.88 vs 0.64 for Strategy B).
+DEFAULT_STRATEGY: str = "S"  # "S" | "B" | "A"
+
+#: Disease -> symptom table used by Strategy S.
+SYMPTOM_TABLE_PATH: str = "data/disease_symptom_table.json"
 
 #: Number of chunks retrieved + handed to the generator. Matches Phase 7
 #: tuning — past 5 the LLM dilutes citations.
@@ -194,6 +216,10 @@ NOT_A_LEAF_MESSAGE: str = (
 )
 
 MODEL_NOTE: str = (
+    "Disease model: DINOv2-L vision-v2 (79.7% on the official PlantDoc test). "
+    "Pipeline crops the leaf, classifies, and shows a Grad-CAM heatmap only when a "
+    "disease is detected. Healthy leaves get no heatmap and no treatment query."
+    if DISEASE_ENGINE == "dinov2_p2" else
     "Disease model: C-PD (crop-retrained, leaf-attention). Pipeline crops the "
     "leaf, classifies, and shows a Grad-CAM heatmap only when a disease is "
     "detected. Healthy leaves get no heatmap and no treatment query."
@@ -266,6 +292,11 @@ __all__ = [
     "CORPUS_REPO",
     "CROP_CHOICES",
     "CROP_MISMATCH_MESSAGE",
+    "DINOV2_CHECKPOINT",
+    "DINOV2_CLASSES_REPO",
+    "DINOV2_MODEL_REPO",
+    "DISEASE_CLASSIFY_CROP",
+    "DISEASE_ENGINE",
     "DISEASE_TEMPERATURE",
     "LOW_CONFIDENCE_MESSAGE",
     "OTHER_CROP",

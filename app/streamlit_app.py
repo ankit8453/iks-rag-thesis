@@ -24,6 +24,7 @@ if str(_REPO_ROOT) not in _sys.path:
     _sys.path.insert(0, str(_REPO_ROOT))
 
 import io
+import json
 import traceback
 from typing import Any
 
@@ -134,11 +135,12 @@ with st.sidebar:
     st.divider()
     st.header("🔎 Retrieval")
     strategy = st.radio(
-        "Query construction", options=["B", "A"],
-        index=0 if app_config.DEFAULT_STRATEGY == "B" else 1,
-        format_func=lambda s: ("Strategy B — LLM-mediated (default)" if s == "B"
-                               else "Strategy A — Template (baseline)"),
-        help="Strategy B (the contribution) bridges modern labels → classical vocabulary.",
+        "Query construction", options=["S", "B", "A"],
+        index=["S", "B", "A"].index(app_config.DEFAULT_STRATEGY),
+        format_func=lambda s: {"S": "Strategy S — Symptom table (default)",
+                               "B": "Strategy B — LLM-mediated",
+                               "A": "Strategy A — Template (baseline)"}[s],
+        help="Strategy S writes the detected disease as its visible symptoms, the way the classical texts describe sick plants.",
     )
     show_heatmaps = st.checkbox("Show Grad-CAM heatmaps", value=True)
     top_k = st.slider("Chunks to retrieve", 1, 10, app_config.DEFAULT_TOP_K)
@@ -253,7 +255,20 @@ def _free_cuda_cache() -> None:
         pass
 
 
+@st.cache_data
+def _symptom_queries() -> dict[str, str]:
+    """Disease class -> fixed symptom query (Strategy S). Healthy classes have none."""
+    path = _Path(__file__).resolve().parents[1] / app_config.SYMPTOM_TABLE_PATH
+    table = json.loads(path.read_text(encoding="utf-8"))
+    return {r["class"]: r["query"] for r in table["classes"] if r.get("query")}
+
+
 def _build_query(context: MultimodalContext, strategy_choice: str, llm: Any) -> str:
+    if strategy_choice == "S":
+        q = _symptom_queries().get(context.disease_pred.class_name)
+        if q is None:
+            raise KeyError(f"no symptom-table entry for {context.disease_pred.class_name!r}")
+        return q
     if strategy_choice == "A":
         return TemplateStrategy(TemplateStrategyConfig()).build_query(context)
     return LLMMediatedStrategy(LLMMediatedStrategyConfig()).build_query(context, llm=llm)
@@ -311,7 +326,9 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
     # 2) crop-first vision inference
     with st.spinner("Detecting leaf → cropping → classifying…"):
         leaf_crop, found = bundle.cropper.crop(leaf_img)
-        disease_result = bundle.disease_engine.predict(leaf_crop)
+        # Crop-first for both engines (app_config.DISEASE_CLASSIFY_CROP; EXPERIMENT_LOG 6s/6t).
+        model_input = leaf_crop if app_config.DISEASE_CLASSIFY_CROP else leaf_img
+        disease_result = bundle.disease_engine.predict(model_input)
         d_pred = disease_result.prediction
         healthy = app_config.is_healthy(d_pred.class_name)
         # Calibrated confidence (temperature scaling): the raw softmax is
@@ -459,8 +476,8 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
         from src.explain.gradcam import disease_gradcam_eigen, soil_gradcam
         cam_cols = st.columns(4)
         with cam_cols[0]:
-            st.caption("Leaf crop")
-            st.image(leaf_crop, use_container_width=True)
+            st.caption("Leaf crop" if app_config.DISEASE_CLASSIFY_CROP else "Leaf photo")
+            st.image(model_input, use_container_width=True)
         with cam_cols[1]:
             if healthy:
                 st.caption("Disease heatmap")
@@ -468,7 +485,7 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
             else:
                 st.caption("Disease Grad-CAM (lesion)")
                 try:
-                    dcam = disease_gradcam_eigen(leaf_crop, bundle.disease_engine)
+                    dcam = disease_gradcam_eigen(model_input, bundle.disease_engine)
                     st.image(dcam.overlay_rgb, use_container_width=True)
                 except Exception as exc:
                     st.warning(f"Grad-CAM skipped: {exc}")
@@ -500,7 +517,7 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
                                          notes=(causal_notes.strip() or None)),
             disease_emb=None, soil_emb=soil_emb,
         )
-        with st.spinner("Bridging the query to classical vocabulary (Strategy B)…"):
+        with st.spinner(f"Building the symptom query for the classical texts (Strategy {strategy})…"):
             try:
                 query = _build_query(context, strategy, llm=bundle.llm)
             except Exception as exc:

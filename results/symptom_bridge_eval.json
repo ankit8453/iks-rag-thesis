@@ -1,0 +1,2341 @@
+{
+  "n_chunks": 270,
+  "n_disease_passages": 30,
+  "sources": {
+    "hand": {
+      "n": 17,
+      "mean_top1": 0.1823,
+      "tiers": {
+        "strong": 1,
+        "marginal": 7,
+        "none": 9
+      },
+      "book_P@5": 0.6588,
+      "book_MRR": 0.8824,
+      "book_Hit@5": 1.0,
+      "disease_P@5": 0.6,
+      "disease_MRR": 0.7696,
+      "disease_Hit@5": 1.0
+    },
+    "llama": {
+      "n": 17,
+      "mean_top1": 0.1408,
+      "tiers": {
+        "strong": 2,
+        "marginal": 4,
+        "none": 11
+      },
+      "book_P@5": 0.3882,
+      "book_MRR": 0.549,
+      "book_Hit@5": 0.8235,
+      "disease_P@5": 0.6353,
+      "disease_MRR": 0.799,
+      "disease_Hit@5": 1.0
+    },
+    "table": {
+      "n": 17,
+      "mean_top1": 0.4624,
+      "tiers": {
+        "strong": 16,
+        "marginal": 1,
+        "none": 0
+      },
+      "book_P@5": 0.6235,
+      "book_MRR": 0.7941,
+      "book_Hit@5": 1.0,
+      "disease_P@5": 0.8824,
+      "disease_MRR": 0.9706,
+      "disease_Hit@5": 1.0
+    }
+  },
+  "per_query": {
+    "q01": {
+      "hand": {
+        "id": "q01",
+        "disease": "Apple Scab Leaf",
+        "query": "dark rough corky lesions and scabby patches spreading over the leaves of a tree",
+        "top1": 0.10393877327442169,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1039,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0686,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0652,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0648,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "d72fd2f03db4442778cad4aef09580fd95cd58a5",
+            "book": "brihat_samhita",
+            "where": "27:section_1",
+            "score": 0.0564,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q01",
+        "disease": "Apple Scab Leaf",
+        "query": "dark rough corky patches spreading over the leaves of an apple tree.",
+        "top1": 0.07498146593570709,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_30",
+            "score": 0.075,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "bea5eb09cc890545220e16699bb97db8d7cf57c7",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_20",
+            "score": 0.0364,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0293,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "d72fd2f03db4442778cad4aef09580fd95cd58a5",
+            "book": "brihat_samhita",
+            "where": "27:section_1",
+            "score": 0.0231,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0191,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q01",
+        "disease": "Apple Scab Leaf",
+        "query": "dark spots on the leaves of the tree, the leaves lose colour, become pale, dry and fall; fungal scab and leaf spot disease of trees and its treatment",
+        "top1": 0.5509864687919617,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.551,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.5216,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.4169,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3894,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "975c0f4a9978c28ea207d5491a598918b0dfd4ce",
+            "book": "brihat_samhita",
+            "where": "55:section_3",
+            "score": 0.3472,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q02": {
+      "hand": {
+        "id": "q02",
+        "disease": "Apple rust leaf",
+        "query": "orange to brown powdery pustules raised on the surface of tree leaves",
+        "top1": 0.22391054034233093,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.2239,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0816,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0746,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "66a24ca23171f7aa5cf55bb4de572ca3cbb5053b",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_13",
+            "score": 0.0645,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "b05849eb0844718c6de06641a52a2a547a6162db",
+            "book": "vrikshayurveda",
+            "where": "full:1.1c",
+            "score": 0.0517,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q02",
+        "disease": "Apple rust leaf",
+        "query": "Leaves with orange-to-brown powdery pustules on apple.",
+        "top1": 0.032267265021800995,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "bea5eb09cc890545220e16699bb97db8d7cf57c7",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_20",
+            "score": 0.0323,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0114,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "4564e29f99c018355804908e1c587c237c179377",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_29",
+            "score": 0.009,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0081,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "7266365476c207243e54654b2f6f47bb43ab2416",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_39",
+            "score": 0.008,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q02",
+        "disease": "Apple rust leaf",
+        "query": "yellow and rust coloured spots on the leaves of the tree, yellowness of the leaves and the leaves fall; fungal rust disease of trees and its treatment",
+        "top1": 0.6210413575172424,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.621,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.5066,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.3414,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.2889,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "975c0f4a9978c28ea207d5491a598918b0dfd4ce",
+            "book": "brihat_samhita",
+            "where": "55:section_3",
+            "score": 0.1711,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q03": {
+      "hand": {
+        "id": "q03",
+        "disease": "Corn rust leaf",
+        "query": "rust-coloured powdery eruptions scattered along the leaf blade",
+        "top1": 0.08279380947351456,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0828,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0696,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0434,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0365,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "f3cb59f84b941c24d0896f2977fdbf49e4ff0d4e",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:82-103",
+            "score": 0.0346,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q03",
+        "disease": "Corn rust leaf",
+        "query": "Leaves with orange-to-brown powdery pustules on corn.",
+        "top1": 0.012995891273021698,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "e6146bbca41726b9794ad47b1b253960adefc42e",
+            "book": "brihat_samhita",
+            "where": "29:section_1",
+            "score": 0.013,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0106,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0103,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0074,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "7266365476c207243e54654b2f6f47bb43ab2416",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_39",
+            "score": 0.0066,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q03",
+        "disease": "Corn rust leaf",
+        "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment",
+        "top1": 0.5270241498947144,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.527,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3725,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3505,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "1bc294d3af3485f6db1304d85fb92d6325083605",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_3",
+            "score": 0.1551,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.1269,
+            "disease_passage": false
+          }
+        ]
+      }
+    },
+    "q04": {
+      "hand": {
+        "id": "q04",
+        "disease": "Corn leaf blight",
+        "query": "long brown withering patches spreading and drying the leaves",
+        "top1": 0.16686569154262543,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1669,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0882,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "5a09951203c75d77fc303d06208c86629c87d511",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_54",
+            "score": 0.0841,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0624,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0565,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q04",
+        "disease": "Corn leaf blight",
+        "query": "Leaves drying and withering on a corn tree.",
+        "top1": 0.15312300622463226,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1531,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0974,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.084,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0808,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0709,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q04",
+        "disease": "Corn leaf blight",
+        "query": "long pale dead patches on the leaves, the leaves wither and dry up; blight, a fungal disease of crops, and its treatment",
+        "top1": 0.470464289188385,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4705,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.4636,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.3177,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "6a5f049a9671046fdc582d9538e485ba3ace93dd",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_36",
+            "score": 0.2471,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.2281,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q05": {
+      "hand": {
+        "id": "q05",
+        "disease": "Corn Gray leaf spot",
+        "query": "greyish rectangular dead spots forming between the veins of the leaf",
+        "top1": 0.1725882887840271,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "ed668c39b829ddbbaa5ad9882882be17177a4ee4",
+            "book": "vrikshayurveda",
+            "where": "full:1.2b",
+            "score": 0.1726,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1175,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0979,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "aad03b5e5338dc0608bd231414ec52e5f226d195",
+            "book": "brihat_samhita",
+            "where": "54:section_6",
+            "score": 0.0818,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "9385ce6235540477da60ce1ffb1772c245821b98",
+            "book": "vrikshayurveda",
+            "where": "full:322-15",
+            "score": 0.0753,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q05",
+        "disease": "Corn Gray leaf spot",
+        "query": "Small dark spots with pale centres spreading over the leaves of a corn plant.",
+        "top1": 0.012929080985486507,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "067742195fce7496206450faef26166722c05f5f",
+            "book": "brihat_samhita",
+            "where": "40:section_2",
+            "score": 0.0129,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "8d229642cc7a1206f2383a5c70c02a1b8d10fa59",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:177-187-188",
+            "score": 0.0119,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0104,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0094,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "af2d330e1ebba9b08892ff92791eee81b9bc75df",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_12",
+            "score": 0.008,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q05",
+        "disease": "Corn Gray leaf spot",
+        "query": "long grey spots on the leaves, the leaves become pale and dry up; fungal leaf spot disease of crops and its treatment",
+        "top1": 0.3657606840133667,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.3658,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:189-207",
+            "score": 0.2396,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.2221,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.2049,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.2006,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q06": {
+      "hand": {
+        "id": "q06",
+        "disease": "Potato leaf early blight",
+        "query": "dark brown spots with concentric rings appearing first on the older lower leaves",
+        "top1": 0.11648191511631012,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "ed668c39b829ddbbaa5ad9882882be17177a4ee4",
+            "book": "vrikshayurveda",
+            "where": "full:1.2b",
+            "score": 0.1165,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0765,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0347,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0335,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0242,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q06",
+        "disease": "Potato leaf early blight",
+        "query": "Leaves with dark brown patches spreading until they dry and wither on a potato.",
+        "top1": 0.17320090532302856,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1732,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0259,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0207,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0195,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0184,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q06",
+        "disease": "Potato leaf early blight",
+        "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+        "top1": 0.4019221067428589,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4019,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3451,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.3289,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.305,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1545,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q07": {
+      "hand": {
+        "id": "q07",
+        "disease": "Potato leaf late blight",
+        "query": "rapidly spreading water-soaked blackening patches rotting the leaves in damp weather",
+        "top1": 0.14934229850769043,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "35c1fef514bd568eb97e7168ffcbe61231408144",
+            "book": "brihat_samhita",
+            "where": "21:section_5",
+            "score": 0.1493,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.0447,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0311,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0302,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0257,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q07",
+        "disease": "Potato leaf late blight",
+        "query": "brown patches spreading over the leaves of a potato.",
+        "top1": 0.038023315370082855,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.038,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0296,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "9f1d4fb58a199bf90d7bef27e2794771a6914b78",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_58",
+            "score": 0.016,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0153,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_30",
+            "score": 0.0133,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q07",
+        "disease": "Potato leaf late blight",
+        "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+        "top1": 0.40714505314826965,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4071,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3272,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "35c1fef514bd568eb97e7168ffcbe61231408144",
+            "book": "brihat_samhita",
+            "where": "21:section_5",
+            "score": 0.3221,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.2781,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.2241,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q08": {
+      "hand": {
+        "id": "q08",
+        "disease": "Tomato Early blight leaf",
+        "query": "ringed brown lesions enlarging on the leaves and causing them to fall",
+        "top1": 0.06690961122512817,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0669,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0459,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0454,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0411,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0339,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q08",
+        "disease": "Tomato Early blight leaf",
+        "query": "leaves with dark brown patches spreading until they dry and wither on a tomato plant.",
+        "top1": 0.21808718144893646,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.2181,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0305,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "5a09951203c75d77fc303d06208c86629c87d511",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_54",
+            "score": 0.0271,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_30",
+            "score": 0.0226,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0209,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q08",
+        "disease": "Tomato Early blight leaf",
+        "query": "dark brown spots with rings on the older leaves, yellowing around them, the leaves dry and fall; blight, a fungal disease of plants, and its treatment",
+        "top1": 0.4019221067428589,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4019,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3451,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.3289,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.305,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1545,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q09": {
+      "hand": {
+        "id": "q09",
+        "disease": "Tomato leaf late blight",
+        "query": "dark decaying blotches with pale mould at the leaf margins during wet weather",
+        "top1": 0.06171194091439247,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0617,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "b68d68af68123add2c41f8e78ee7a2057d0aa117",
+            "book": "brihat_samhita",
+            "where": "26:section_2",
+            "score": 0.0602,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0458,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.042,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0362,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q09",
+        "disease": "Tomato leaf late blight",
+        "query": "Leaves drying and withering on a tomato plant.",
+        "top1": 0.15879055857658386,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1588,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "5a09951203c75d77fc303d06208c86629c87d511",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_54",
+            "score": 0.1022,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0958,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0622,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0599,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q09",
+        "disease": "Tomato leaf late blight",
+        "query": "pale wet patches on the leaves turning black, the leaves rot and decay in damp cold weather with white mould; rot and blight disease of plants from excess water and its treatment",
+        "top1": 0.40714505314826965,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4071,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3272,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "35c1fef514bd568eb97e7168ffcbe61231408144",
+            "book": "brihat_samhita",
+            "where": "21:section_5",
+            "score": 0.3221,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.2781,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.2241,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q10": {
+      "hand": {
+        "id": "q10",
+        "disease": "Tomato Septoria leaf spot",
+        "query": "numerous small dark spots with pale centres covering the leaves",
+        "top1": 0.1043449118733406,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1043,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0821,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0622,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0439,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0401,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q10",
+        "disease": "Tomato Septoria leaf spot",
+        "query": "Small dark spots with pale or ringed centres on the leaves of a tomato.",
+        "top1": 0.0473811961710453,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0474,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.032,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0278,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0273,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0173,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q10",
+        "disease": "Tomato Septoria leaf spot",
+        "query": "many small spots with pale centres on the leaves, the leaves become yellow, dry and fall; fungal leaf spot disease of plants and its treatment",
+        "top1": 0.43833455443382263,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4383,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.3005,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.292,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.2376,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.2232,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q11": {
+      "hand": {
+        "id": "q11",
+        "disease": "Tomato leaf bacterial spot",
+        "query": "small greasy dark specks on leaves that later dry and tear",
+        "top1": 0.2540905773639679,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.2541,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1361,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "5a09951203c75d77fc303d06208c86629c87d511",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_54",
+            "score": 0.0977,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0767,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0701,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q11",
+        "disease": "Tomato leaf bacterial spot",
+        "query": "Small dark spots with pale or ringed centres on the leaves of a tomato.",
+        "top1": 0.0473811961710453,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0474,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.032,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0278,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0273,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0173,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q11",
+        "disease": "Tomato leaf bacterial spot",
+        "query": "small dark spots on the leaves with yellow around them, the leaves turn yellow and fall; bacterial leaf spot disease of plants and its treatment",
+        "top1": 0.5832995176315308,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.5833,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.4601,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4339,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4328,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "af2d330e1ebba9b08892ff92791eee81b9bc75df",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_12",
+            "score": 0.177,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q12": {
+      "hand": {
+        "id": "q12",
+        "disease": "Tomato mold leaf",
+        "query": "fuzzy discoloured mould growing on the underside of the leaves",
+        "top1": 0.11061038076877594,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "9a817c2250ce0a6cb74108a8cba8d63adb545550",
+            "book": "vrikshayurveda",
+            "where": "full:1.4a",
+            "score": 0.1106,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0983,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0887,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0507,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.039,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q12",
+        "disease": "Tomato mold leaf",
+        "query": "fuzzy discoloured patches spreading over the surface of the leaves of a tomato.",
+        "top1": 0.016104288399219513,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "899491e5c3fc46a75403010683f817262412a006",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_14",
+            "score": 0.0161,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0104,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0096,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0056,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "f3cb59f84b941c24d0896f2977fdbf49e4ff0d4e",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:82-103",
+            "score": 0.0028,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q12",
+        "disease": "Tomato mold leaf",
+        "query": "pale yellow patches on the leaves with mould growing underneath, the leaves wither in damp weather; mould, a fungal disease of plants, and its treatment",
+        "top1": 0.4719241261482239,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.4719,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3846,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3547,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.3379,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1372,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q13": {
+      "hand": {
+        "id": "q13",
+        "disease": "Tomato leaf mosaic virus",
+        "query": "mottled light and dark green patches with puckering and curling of the leaves",
+        "top1": 0.2705598473548889,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.2706,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.2431,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.1974,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.1916,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.1831,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q13",
+        "disease": "Tomato leaf mosaic virus",
+        "query": "leaves turning mottled yellow-green with curling and gradual withering on a tomato plant.",
+        "top1": 0.7633684873580933,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.7634,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.2245,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.1101,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.07,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "85cb83b4b31bab210c4cb7563483613c41c03653",
+            "book": "vishvavallabha",
+            "where": "8:40-50",
+            "score": 0.0479,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q13",
+        "disease": "Tomato leaf mosaic virus",
+        "query": "light green and yellow patches in a mosaic pattern on the leaves, the leaves curl and remain small; virus disease of plants and its treatment",
+        "top1": 0.1825176477432251,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.1825,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1632,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "85cb83b4b31bab210c4cb7563483613c41c03653",
+            "book": "vishvavallabha",
+            "where": "8:40-50",
+            "score": 0.125,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.1141,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0959,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q14": {
+      "hand": {
+        "id": "q14",
+        "disease": "Tomato leaf yellow virus",
+        "query": "leaves turning yellow, cupping upward and the plant remaining stunted",
+        "top1": 0.5754825472831726,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.5755,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4855,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3555,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.3539,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "27c836466e8f0eda659aa5942597ae828385641a",
+            "book": "vishvavallabha",
+            "where": "4:13-23",
+            "score": 0.1055,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q14",
+        "disease": "Tomato leaf yellow virus",
+        "query": "leaves turning yellow with excessive paleness and gradual shedding on a tomato plant.",
+        "top1": 0.5824344754219055,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.5824,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.5019,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.2863,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "8d229642cc7a1206f2383a5c70c02a1b8d10fa59",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:177-187-188",
+            "score": 0.1376,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0385,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q14",
+        "disease": "Tomato leaf yellow virus",
+        "query": "yellowness of the leaves, the leaves curl and remain small and the plant is stunted, with whitefly and sucking insects; virus disease of plants and its treatment",
+        "top1": 0.7771583199501038,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.7772,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.4652,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4499,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4459,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "d4ae0e06a408ea243d6e6d74671f8e85d161efa1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_24",
+            "score": 0.3087,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q16": {
+      "hand": {
+        "id": "q16",
+        "disease": "Bell_pepper leaf spot",
+        "query": "dark sunken spots scattered across the leaves that later dry out",
+        "top1": 0.2258329838514328,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.2258,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "5a09951203c75d77fc303d06208c86629c87d511",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_54",
+            "score": 0.1239,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.102,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0798,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0494,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q16",
+        "disease": "Bell_pepper leaf spot",
+        "query": "Small dark spots with pale or ringed centres on the leaves of a bell pepper.",
+        "top1": 0.031101539731025696,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0311,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0136,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "5b079476960c755fa29521abff44c5c127076710",
+            "book": "vishvavallabha",
+            "where": "8:16-26",
+            "score": 0.0075,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0068,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "85cb83b4b31bab210c4cb7563483613c41c03653",
+            "book": "vishvavallabha",
+            "where": "8:40-50",
+            "score": 0.0041,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q16",
+        "disease": "Bell_pepper leaf spot",
+        "query": "small dark spots on the leaves, the leaves become yellow and sickly and fall; leaf spot disease of plants and its treatment",
+        "top1": 0.4956211447715759,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.4956,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.4936,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.4257,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3784,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.2153,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q17": {
+      "hand": {
+        "id": "q17",
+        "disease": "Squash Powdery mildew leaf",
+        "query": "white powdery coating spreading over the surface of the leaves",
+        "top1": 0.29268813133239746,
+        "tier": "marginal",
+        "top5": [
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.2927,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.1621,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "35c1fef514bd568eb97e7168ffcbe61231408144",
+            "book": "brihat_samhita",
+            "where": "21:section_5",
+            "score": 0.0893,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.0668,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.0666,
+            "disease_passage": true
+          }
+        ]
+      },
+      "llama": {
+        "id": "q17",
+        "disease": "Squash Powdery mildew leaf",
+        "query": "Leaves covered in a white powdery coating on a squash plant.",
+        "top1": 0.016153888776898384,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "676b186345a31a51ee923fc7ae53c257f98bb451",
+            "book": "vishvavallabha",
+            "where": "7:35-46",
+            "score": 0.0162,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0134,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0129,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "cb60c6693ff2576c5339333edb2cf5a254f33471",
+            "book": "vishvavallabha",
+            "where": "8:27-39",
+            "score": 0.01,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "9460514089d0949d1e369eb1ddd05633833ae22b",
+            "book": "vrikshayurveda",
+            "where": "full:76-92",
+            "score": 0.0052,
+            "disease_passage": false
+          }
+        ]
+      },
+      "table": {
+        "id": "q17",
+        "disease": "Squash Powdery mildew leaf",
+        "query": "white powder spreading over the leaves, the leaves become pale, yellow and dry; mildew, a fungal disease of plants, and its treatment",
+        "top1": 0.3502748906612396,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3503,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.3102,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.2807,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "968795d3723ae0640d7bcb69d7cd3535ae258d65",
+            "book": "upavanavinoda",
+            "where": "pages_77_96:189-207",
+            "score": 0.238,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "112e968ea41b794e48364d652b4b54608658b24c",
+            "book": "vishvavallabha",
+            "where": "8:61-72",
+            "score": 0.2303,
+            "disease_passage": true
+          }
+        ]
+      }
+    },
+    "q18": {
+      "hand": {
+        "id": "q18",
+        "disease": "grape leaf black rot",
+        "query": "dark sunken decaying areas on leaves and shrivelling of the fruit on a climbing vine",
+        "top1": 0.12175486236810684,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.1218,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "03e5dcfcda7133f3ebe98abe16d08b5b400ed86d",
+            "book": "kashyapiyakrishisukti",
+            "where": "pages_1_64:section_26",
+            "score": 0.0881,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0197,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "1904b642ab2c7d2a42fa7bbcc5671ccb12aaae50",
+            "book": "vrikshayurveda",
+            "where": "full:1.2c",
+            "score": 0.0153,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "bbf716cc9e20cefa74fb826388ae7ba66eb15c87",
+            "book": "vishvavallabha",
+            "where": "1B:8-12",
+            "score": 0.0111,
+            "disease_passage": false
+          }
+        ]
+      },
+      "llama": {
+        "id": "q18",
+        "disease": "grape leaf black rot",
+        "query": "dark sunken decaying areas spreading over the leaves of a grape.",
+        "top1": 0.014526121318340302,
+        "tier": "none",
+        "top5": [
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.0145,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "9bce85ebc97831f7a9a9f5c8e3b6af70e760ec68",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_30",
+            "score": 0.0112,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.0041,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "826f66438f091b2dd401069fb8de9480c8db0251",
+            "book": "vrikshayurveda",
+            "where": "full:173-189",
+            "score": 0.0037,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.0031,
+            "disease_passage": true
+          }
+        ]
+      },
+      "table": {
+        "id": "q18",
+        "disease": "grape leaf black rot",
+        "query": "brown spots on the leaves of the vine and the fruits decay, turn black and shrivel; fungal rot disease of plants and its treatment",
+        "top1": 0.4076037108898163,
+        "tier": "strong",
+        "top5": [
+          {
+            "chunk_id": "626d1b695db297e30104427d3fdab2fc98b45ca1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_2",
+            "score": 0.4076,
+            "disease_passage": false
+          },
+          {
+            "chunk_id": "78a3d715f91036f0e326ed9cea8af89f41357773",
+            "book": "vrikshayurveda",
+            "where": "full:1.1d",
+            "score": 0.3703,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "56366d9628257cd7c66dc4e5df7ec0d2e6c02725",
+            "book": "vrikshayurveda",
+            "where": "full:1.2d",
+            "score": 0.2089,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "e659591aa65b7e4cce06ebb9ace8a9c7ef1736b1",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_10",
+            "score": 0.1935,
+            "disease_passage": true
+          },
+          {
+            "chunk_id": "59e7a15a40af3c7e6c9185024f7379b2ee653b84",
+            "book": "niti_natural_farming",
+            "where": "pages_36_165:section_41",
+            "score": 0.1742,
+            "disease_passage": false
+          }
+        ]
+      }
+    }
+  },
+  "table_vs_llama": {
+    "table_better": 16,
+    "other_better": 1,
+    "tie(<=0.05)": 0
+  },
+  "table_vs_hand": {
+    "table_better": 16,
+    "other_better": 1,
+    "tie(<=0.05)": 0
+  }
+}

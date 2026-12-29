@@ -136,3 +136,16 @@ def test_refusal_detection_and_rate() -> None:
     assert baselines.is_refusal("") is False
     assert baselines.refusal_rate([refusal, "real answer"]) == pytest.approx(0.5)
     assert baselines.refusal_rate([]) == 0.0
+
+
+def test_hedged_non_answer_is_a_refusal_unless_it_cites() -> None:
+    # §6p q15: declines in substance, cites nothing -> must count as refused
+    hedge = ("Mite stippling is not directly addressed. However, the texts prescribe "
+             "treatments for similar symptoms.")
+    assert baselines.is_refusal(hedge) is True
+    assert baselines.classify_answer(hedge, n_valid_citations=0) == baselines.REFUSED
+    # same hedge but it goes on to cite a genuinely retrieved passage -> partial, not refused
+    assert baselines.classify_answer(hedge, n_valid_citations=1) == baselines.PARTIAL
+    # a plain cited answer stays answered
+    assert baselines.classify_answer(
+        "Sprinkle kunapa water [Vrikshayurveda, ch.full, v.173-189].", 1) == baselines.ANSWERED

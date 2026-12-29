@@ -1632,6 +1632,157 @@ relevant_books.
 
 ---
 
+## 6s. Vision-v2 results — Phase 1 (2026-12-04) and Phase 2 (2026-12-28)
+
+> The plan/protocol section for this work (6r) was committed on branch `cleanup/pdf-alignment` (980da8a),
+> not on `main`. This section is self-contained: it records the numbers.
+
+**Why (Ankit's direction after the 1 Dec seminar):** improve vision accuracy first with bigger attention
+models, measured on the **official PlantDoc train/test split** (2,340 / 236, 27 classes) so numbers are
+comparable with papers. Our own HF `iks-plantdoc` 80/10/10 split is not comparable.
+
+### Phase 1 — frozen probes + one fine-tune (Colab A100 80 GB)
+Data checks: 11 test images byte-identical to train images, **28 near-copies** (DINOv2 cosine > 0.95).
+
+| Model (same protocol) | Top-1 | 5-run mean | Top-1 without 28 near-copies |
+|---|---|---|---|
+| EfficientNet-B4 frozen @380 | 59.75 | 59.75 | 60.58 |
+| CLIP ViT-L/14 frozen | 70.76 | 70.85 | 73.08 |
+| DINOv2-giant frozen @448 | 72.88 | 72.54 | 76.44 |
+| DINOv2-L frozen @448 | 76.69 | 75.59 | 80.29 |
+| BioCLIP 2 frozen | 77.12 | 75.85 | 80.29 |
+| DINOv2-L + CLIP-L frozen (= published combo) | 76.27 | 76.86 | 79.81 |
+| **DINOv2-L fine-tuned @448 (LP-FT)** | **78.81** (CI 73.7–83.9), macro-F1 77.35, healthy-vs-diseased 95.76 | single run | 80.77 |
+
+Model: private HF `ankit-iiitdmj/iks-disease-v2-dinov2l`. Leaf-hidden test (main leaf greyed): 40.25% frozen,
+46.19% fine-tuned (chance 3.7%) → we suspected background reliance.
+
+**Literature check (2026-12-28):** papers claiming 89–95% on PlantDoc (Vision Mamba, ConvGeM-NeXt,
+MobileNetV2 study) use their own random splits → not comparable. Closest comparable: frozen DINOv2-L+CLIP-L
+76.97 ± 1.48 over 5 seeds (Frontiers 2026, fpls.2026.1860665; their "official" test has 268 images, ours 236;
+their best single seed 80.09). Original PlantDoc paper 70.53. **Verdict:** our 78.8 is on par with the best
+verified result (single run, CI overlaps) — "highest" can only be claimed after a multi-seed fine-tune.
+
+### Phase 2 — does the model look at the leaf? (Colab L4, 121 min)
+Notebook `vision_v2_phase2.ipynb` (builder `build_p2.py`, tested on CPU first). Outputs: private HF
+`ankit-iiitdmj/iks-disease-v2-phase2`. YOLO leaf boxes (conf 0.10) on all 236 test images; boxes cover
+**69%** of the image on average.
+
+| Test (236 test images) | P1 = Phase-1 model | P2 = background-aware retrain |
+|---|---|---|
+| Full image | **78.81** (reproduced exactly) | **79.66** (CI 74.6–84.7), macro-F1 78.66 |
+| Without the 28 near-copies | 80.77 | 82.21 |
+| YOLO leaf crop (app pipeline) | 76.27 | 77.12 |
+| Main leaf greyed (Phase-1 test) | 46.19 (reproduced exactly) | 47.88 |
+| **All leaves greyed** | **28.39** | 31.36 |
+| **Only leaves kept** (background greyed) | **77.54** | 80.08 |
+| Grad-CAM energy inside leaf boxes (box area 69.3%) | **89.1%** | 89.3% |
+
+- **Main finding:** the DINOv2 model mostly uses the **leaf**. With only the leaves it keeps 77.5% (≈ full),
+  with all leaves hidden it falls to 28%, and 89% of the Grad-CAM energy lies on leaf boxes that cover 69% of
+  the image. The Phase-1 "46%" was mainly multi-leaf: hiding one leaf leaves the others visible.
+  This is the opposite of the old EfficientNet-B4 (corner/background attention, §5).
+- Residual 28% with all leaves hidden: rectangular boxes miss leaf edges; YOLO misses some leaves; fruit/stem
+  context. Report as a caveat, not as background shortcut.
+- **P2 (only change: 30% leaf-crop + 30% background-replaced training images):** +0.85 pp full (2 images),
+  McNemar exact p = 0.83 (P1-only-right 10 vs P2-only-right 12) → **no significant difference**. It does not
+  reduce context use (all-leaves-hidden 28 → 31). The "only leaves" gain (77.5 → 80.1) is expected because it saw
+  replaced backgrounds in training. **Verdict:** background-aware augmentation does not change accuracy for
+  DINOv2. (Contrast: the B4 background-randomisation retrain in §7.1 lost accuracy.)
+- **Decision (Ankit, 2026-12-28): P2 is the model we use** (`p2_dinov2l_bgaug_best.pt` in
+  `iks-disease-v2-phase2`). Reason = deployment fit: it was trained on leaf crops and changed backgrounds, and the
+  app crops the leaf first (crop 77.12 vs 76.27). NOT chosen for its higher test score (that would be test-set
+  selection; on validation P1 was higher, 81.2 vs 79.9). Paper wording: "79.7% (82.2% without near-copies),
+  not significantly different from the plain fine-tune (78.8%, p = 0.83)"; report both models.
+- Heatmap figure (`heatmaps_p1_vs_p2.png`): heat on leaf blades and lesions for both models; nearly identical.
+- **Part D (BioCLIP 2 fine-tune) produced no result** — not in the results file and no error recorded; it
+  apparently did not run. Cause to be confirmed with Ankit; not re-run.
+
+**Next (agreed direction, not started):** 3-seed fine-tune to support any "highest on official split" claim;
+then field data (Option A) and the disease→symptom table.
+
+---
+
+## 6t. Disease→symptom table as the RAG query + P2 model in the app (2026-12-28)
+
+**Why.** §6o showed the deployed bridge (Strategy B: Llama rewrites the disease label into a query) retrieves
+3.8× worse than hand-written queries. Dr. Sunita Pandey's point: the classical texts never name modern
+diseases; they describe *symptoms* (yellowing, paleness, spots, drying, oozing, insects) and treat by general
+symptom, not by crop. So the bridge should translate the class name into **the books' own symptom words**,
+deterministically, instead of asking an LLM to guess.
+
+**Step 1 — table.** `data/disease_symptom_table.json` (27 classes; 17 diseases get a fixed query, 10 healthy
+get none). Query = symptom phrases + NITI ch.5 disease group + "disease of trees and its treatment"; no crop
+name. **Revised 2026-12-29 (Dr. Sunita Pandey no longer available, so there is no expert review; decided by
+Ankit):** every symptom phrase was checked against the 30 disease passages. Only 5 phrases occur verbatim:
+"yellowness of leaves" (VA 172), "dwarfing of leaves" (VA 170, 181), "pale leaves" (VV 8.67), "drying" (VA 173;
+VV 8.25), "rot" (NITI ch.5). These are kept as `book_symptoms` with the verse cited (10 of 17 diseases have at
+least one). All other phrases (spots, mould, mosaic, curling…) are `plain_symptoms`: the classical texts do
+not describe them. The vata/pitta/kapha column was removed (no source maps PlantDoc diseases to doshas).
+**Queries were not changed**, so the Step 2 numbers below are for exactly these queries. Paper wording: "the
+disease label is rewritten as its visible symptoms; where a symptom occurs verbatim in a text, it is cited", NOT
+"translated into the books' own words".
+
+**Step 2 — retrieval test.** `scripts/eval_symptom_bridge.py` → `results/symptom_bridge_eval.json` (+ top-3
+passages per disease in `results/symptom_bridge_passages.md`). Same 17 disease classes as the silver set;
+deployed retrieval reproduced locally (bge-large dense 20 + BM25 20 → RRF 60 → bge-reranker-base over the
+fused pool → top-5); CPU, no API cost. "Disease passage" = one of 30 chunks that state a plant disease/pest
+symptom, cause or remedy (VA 155-222 + tables 1.1d/1.2d/1.2e, VV 6:1-9, 7:35-46, ch.8, UV 161-207, BS 55 §2-3,
+NITI §4, 10-12, 21-25), fixed by keyword scan + reading before the run.
+
+| Query source | mean top-1 rerank | strong / marginal / none | disease-passage P@5 | disease MRR | book P@5 | book MRR |
+|---|---|---|---|---|---|---|
+| Hand-written (silver) | 0.182 | 1 / 7 / 9 | 0.600 | 0.770 | 0.659 | 0.882 |
+| Llama bridge (deployed, §6o) | 0.141 | 2 / 4 / 11 | 0.635 | 0.799 | 0.388 | 0.549 |
+| **Symptom table** | **0.462** | **16 / 1 / 0** | **0.882** | **0.971** | 0.624 | 0.794 |
+
+- Table beats Llama on top-1 for 16/17 diseases (the exception, q13 mosaic virus: Llama 0.76 vs table 0.18,
+  though all 5 table passages are still disease passages). Same 16/17 vs hand-written.
+- Book-level P@5 is slightly below hand-written (0.62 vs 0.66) because the table also pulls NITI natural-
+  farming remedies, and the silver `relevant_books` labels mostly predate NITI in the corpus.
+- **Limitations (state in the paper):** (1) rerank scores are not perfectly comparable across differently
+  worded queries, so the disease-passage P@5/MRR are the primary numbers; (2) the table queries and the 30-
+  passage list were both written with knowledge of the corpus wording, so this measures "the books can be
+  reached in their own words", not an independent generalisation test; (3) less diverse: 6 distinct top-1
+  passages across 17 diseases (hand 8, Llama 10). This is expected because the texts treat by general
+  symptom, but it means similar diseases get similar advice; (4) n = 17; no significance test.
+- **Verdict:** the symptom table is a much better bridge than the Llama rewrite for reaching the books'
+  disease/treatment passages. **Decision (Ankit, 2026-12-29): it is the app default** as Strategy S
+  (`app/config.py DEFAULT_STRATEGY = "S"`; B and A remain selectable in the sidebar for comparison).
+
+**Step 3 — P2 model in the app.** New `src/disease/infer_dinov2.py` (`DinoV2DiseaseEngine`: same interface
+as the C-PD engine; strict state-dict load; bicubic 448, ImageNet norm, flip TTA, exactly as evaluated; token
+Grad-CAM from Phase 2). `app/config.py`: `DISEASE_ENGINE = "dinov2_p2"` (revert = `"cpd"`; the C-PD repo and
+code are untouched), `DISEASE_CLASSIFY_CROP = True` (crop-first, per the §6s decision; using the full photo
+would score 79.66 vs 77.12 on test, but choosing it on that basis is test-set selection, so crop-first is kept —
+decided by Ankit 2026-12-29). `src/explain/gradcam.disease_gradcam_eigen` delegates to `engine.gradcam` for this engine.
+- **Confidence gate check (free, from `v2p2_per_image.csv`, full-photo confidences):** mean confidence 0.711
+  vs accuracy 0.797; ECE 0.088 (10 bins). Gate 0.50 keeps 82.2% of test images at 84.0% accuracy; the
+  deferred 17.8% are only 59.5% correct. → **keep `DISEASE_TEMPERATURE = 1.0` and `CONFIDENCE_ADVISE_MIN =
+  0.50`.** (Crop-input confidences were not saved by Phase 2, so this is measured on full photos.)
+- **Engine-load check (local CPU, 8 official-test images incl. 3 that P2 gets wrong):** app predictions agree
+  with the Colab `v2p2_per_image.csv` 8/8, max |confidence difference| 0.003 (Colab bf16 vs local fp32).
+  Grad-CAM overlay renders (heat on the scab spots). The strict load first failed: transformers renamed the
+  DINOv2 attention weights (`q_proj/k_proj/v_proj/o_proj` on Colab vs `attention.query/...` locally); the
+  engine now maps between the two layouts, and the load stays strict.
+- Not yet done: a full Streamlit run of the app with the new engine (needs the GPU session; the local MX550
+  has 2 GB).
+
+---
+
+## 6u. Refusal detector — hedged non-answers (2026-12-29)
+
+The last open detector gap from §6p (q15): an answer that declines in substance without the locked sentence
+("...is not directly addressed. However, the texts prescribe treatments for similar symptoms", no citation)
+was scored ANSWERED, so it lowered honest refusal although it is not fabrication. `src/eval/baselines.py`
+now also treats 8 narrow hedge phrases (`HEDGE_MARKERS`: "not directly addressed", "not explicitly
+mentioned", ...) as declining. The three-way split from 2026-09-27 still decides the outcome: hedge + no
+valid citation → REFUSED; hedge + a valid citation → PARTIAL (reported separately, never counted as
+over-refusal). New test `test_hedged_non_answer_is_a_refusal_unless_it_cites`; tests/eval 71 passed.
+No new numbers yet: the effect will show in the next Phase 11 run (the one Colab run planned next).
+
+---
+
 ## 7. Negative Results (paper ammunition — keep these honest)
 
 A thesis is stronger for documenting what *didn't* work and why.
