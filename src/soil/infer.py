@@ -48,7 +48,10 @@ DEFAULT_SOIL_TYPE_CLASSES: list[str] = [
     "Red_Soil",
     "Yellow_Soil",
 ]
-DEFAULT_MOISTURE_CLASSES: list[str] = ["dry", "moderate", "wet"]
+# Index order = the training data's (configs/data/soil_moisture_classes.yaml: 0 wet, 1 moist,
+# 2 dry). It read ["dry", "moderate", "wet"] until 2026-12-30, so the app showed dry and wet
+# swapped (EXPERIMENT_LOG §6y). "moderate" is the app's word for the data's "moist".
+DEFAULT_MOISTURE_CLASSES: list[str] = ["wet", "moderate", "dry"]
 DEFAULT_TEXTURE_CLASSES: list[str] = ["coarse", "fine", "mixed"]
 
 DEFAULT_HF_REPO: str = "ankit-iiitdmj/iks-soil-multitask-v2"

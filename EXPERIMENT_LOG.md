@@ -1942,6 +1942,91 @@ other photos). The soil training loader must skip `labels.csv` rows whose image 
 
 ---
 
+## 6y. Soil step 1 — copies in the old soil sets, old model re-tested, moisture label bug (2026-12-30)
+
+**Plan agreed (Ankit, 2026-12-30):** one new soil model (DINOv2-Base, new HF repo, old model untouched)
+with 4 heads: soil type/colour (Phantom-fs), moisture (FRDR dry/moist + Sirajganj), texture
+light/medium/heavy (FRDR fines <12 / 12–35 / ≥35%), stoniness (FRDR gravel %). Saline soil = future work
+(no dataset). Colour read from soil type. Before training: de-duplicate the old sets.
+
+**De-duplication** (`scripts/soil_dedup.py` → `data/soil_v4/dedup_{phantomfs,sirajganj}.json`): md5 +
+64-bit pHash, near-copy = distance ≤ 10. Threshold checked by eye on contact sheets: every pair ≤ 8 was the
+same photo; at 10 most pairs were still copies (one Arid/Black pair was not). Grouping only keeps similar
+photos in one split, so a false match costs nothing.
+
+| set | images | exact copies | test images with a copy in train/val | label-conflict groups | clean train / val / test |
+|---|---|---|---|---|---|
+| Phantom-fs (soil type) | 1,188 | 49 | **23 / 119** | 4 (10 imgs) | 881 / 105 / **96** |
+| Sirajganj (moisture) | 1,177 | 0 | 6 / 118 | 4 (8 imgs; same photo labelled moist and wet) | 914 / 112 / **112** |
+
+**Old production model re-tested** (`scripts/soil_old_model_clean_test.py`, 5-view TTA as reported →
+`results/soil_old_model_clean_test.json`):
+
+| head | reported | re-test, old test | **re-test, clean test** | the removed copies |
+|---|---|---|---|---|
+| soil type | 89.92% | 89.92% (exact) | **88.54%** (n=96), F1 0.823 | 95.7% (n=23) |
+| moisture | 95.76% | **87.29%** | **86.61%** (n=112), F1 0.857 | 100% (n=6) |
+
+- Soil type: the copies inflated accuracy by only 1.4 points.
+- **Moisture: the reported 95.76% does not reproduce with the repo's code.** Same checkpoint
+  (`checkpoint_best.pt`, epoch 33), same 118 images, same 5 TTA views: 87.29%. On val, 90.68% vs a stored
+  95.76%. `checkpoint_latest` gives 85.6%. Not EXIF rotation (no tags). Soil type reproduces exactly, so
+  the gap is specific to the moisture evaluation in the old notebook. Cause unknown. **Report the
+  re-test numbers**, and score the new model with this same script so old vs new is like-for-like.
+
+**Bug found: the app showed moisture dry ↔ wet swapped.** Training data order (configs/data/
+soil_moisture_classes.yaml) is 0 wet / 1 moist / 2 dry; `src/soil/infer.py` named them
+["dry", "moderate", "wet"]. Proof: scored with the training order, 87.3%; with the app's order, 22.0%.
+Fixed to ["wet", "moderate", "dry"]; new test `tests/soil/test_class_order.py` ties the names to the yaml;
+tests/soil 52 passed. Soil type and texture orders were checked and are correct. **Consequence:** every
+earlier app demo / screenshot that showed a moisture reading showed the opposite of what the model meant.
+The soil-in-query strategies (A, B) passed that wrong word to retrieval. Strategy S doesn't use soil, so
+§6v numbers are unaffected.
+
+---
+
+## 6z. Soil → verse table + does soil reach retrieval? (2026-12-30, laptop CPU)
+
+**Finding that started it:** in the deployed app (Strategy S) the soil reading never enters the query, so
+soil cannot change the advice. That matches the supervisor's remark that the soil part adds nothing.
+
+**Soil → verse table** (`data/soil_verse_table.json`; test `tests/data/test_soil_verse_table.py` checks every
+phrase verbatim in its passage; 3 passed). Readings the books address get a clause:
+- **wet** → excess watering / marshy land: VA 110-125 ("In marshy land, watering should be restricted to
+  only once in five days"), VA 207-222, VV 8.16-26, KK sec. 20.
+- **dry** → arid land: VA 93-109 ("Newly planted trees in arid land should be watered every morning and
+  evening"), VA 38-58, VV 3.1-15.
+- **sandy (light)** → VV 3.1-15 ("that which is sandy is poisonous for planting trees"), KK sec. 4.
+- **stony (gravel ≥ 30%)** → 4 books agree: VA 18-37, UV 31-45, VV 4.1-12, KK sec. 7.
+- **No clause:** moist, medium/heavy texture, low/medium gravel. **Clay**: no farming passage in any book.
+  **Colour**: almost every mention is a groundwater sign in the well-finding chapters, not farming advice,
+  so colour drives no advice. The soil-colour head is therefore not needed for the advice. **Saline**:
+  discussed (VV 3.1-15, VA 1.1c) but no image data → future work.
+- Interpretation stated in the table: a photo shows the current wetness; the books classify land by its
+  water regime. Wet photo → excess-watering/marshy passages is our mapping, not the texts'.
+
+**Retrieval test** (`scripts/eval_soil_in_query.py` → `results/soil_in_query_eval.json`): 17 disease
+queries × 4 soil clauses = 68 cases, deployed retriever, k=5. Soil labels = every non-well-chapter chunk
+that discusses the condition (category regex), not just the cited ones, to avoid circularity.
+
+| method | disease passages /5 | soil passages /5 | cases with ≥1 soil passage |
+|---|---|---|---|
+| A: disease query only (today) | 4.41 | 1.37 | — |
+| B: disease query + soil clause | 3.65 | 1.87 | 84% (stony: **35%**) |
+| C: disease top 3 + soil-clause top 2 | 3.06 | 2.16 | **100%** |
+
+Per reading (A → B → C soil passages): wet 2.71 → 3.88 → 3.82; dry 2.76 → 2.24 → 1.82; sandy 0 → 1.0 →
+1.0; stony 0 → 0.35 → 2.0. For wet and dry, A already contains soil passages because the disease chapters
+themselves discuss excess watering and arid land (VA 155-189), so the labels overlap.
+
+**Reading:** appending the clause (B) is unreliable. For stony soil the disease words dominate and soil
+reaches the top 5 in only 35% of cases; for dry soil B lowers both counts. A separate soil search (C)
+always brings soil in, but costs about 1.35 disease passages. Not yet decided: C, or D = keep all 5
+disease passages and **add** the soil top 2 (k = 7). D leaves the disease evidence identical to §6v, so
+with-vs-without soil differs only by the 2 added passages; the cost is a longer prompt.
+
+---
+
 ## 7. Negative Results (paper ammunition — keep these honest)
 
 A thesis is stronger for documenting what *didn't* work and why.

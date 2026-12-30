@@ -1,0 +1,61 @@
+{
+  "_about": {
+    "purpose": "Bridge from the soil model's readings to what the classical texts say about that soil condition. Each reading that the texts address gets (1) the book phrases, each verbatim in the cited passage, and (2) a fixed clause added to the retrieval query. Readings the texts do not address get no clause, so soil never adds words the books do not use.",
+    "status": "Built 2026-12-30 by Ankit + Claude. No external expert review. Rule (same as the symptom table): a phrase is listed ONLY if it occurs verbatim in the cited corpus passage; tests/data/test_soil_verse_table.py checks this against corpus/chunks.",
+    "interpretation": "A photo shows the soil's CURRENT state; the texts classify LAND by its water regime (arid / marshy / ordinary) and warn against excess watering. Mapping a very wet photo to the excess-watering and marshy-land passages, and a dry photo to the arid-land passages, is our reading, not the texts'. State it as such.",
+    "not_addressed": "Clayey / heavy soil: no farming passage in the 7 books (clay appears only in Brihat Samhita ch.54 well-digging and in NITI recipes). Soil colour: almost every mention is a groundwater sign in the well-finding chapters (Vishvavallabha 1A-1E, Upavanavinoda 82-149, Vrikshayurveda 296-321), not farming advice, so colour drives no clause. Saline soil is discussed (Vishvavallabha 3.1-15, Vrikshayurveda 1.1c) but no image dataset exists: future work.",
+    "query_rule": "final query = disease query from data/disease_symptom_table.json + '; ' + soil clause(s), only for soil heads whose confidence passes the gate. Readings with clause = null add nothing."
+  },
+  "readings": [
+    {
+      "head": "moisture",
+      "value": "wet",
+      "clause": "the soil is waterlogged from excessive watering; in marshy land watering should be restricted",
+      "book_phrases": [
+        {"phrase": "In marshy land, watering should be restricted to only once in five days", "book_id": "vrikshayurveda", "chapter": "full", "verse": "110-125", "cite": "Vrikshayurveda 110-125"},
+        {"phrase": "Tender plants suffering from excess watering", "book_id": "vrikshayurveda", "chapter": "full", "verse": "207-222", "cite": "Vrikshayurveda 207-222"},
+        {"phrase": "the disease caused by excessive watering", "book_id": "vishvavallabha", "chapter": "8", "verse": "16-26", "cite": "Vishvavallabha 8.16-26"},
+        {"phrase": "A drainage route for excess water", "book_id": "kashyapiyakrishisukti", "chapter": "pages_1_64", "verse": "section_20", "cite": "Kashyapiya Krishisukti sec. 20"}
+      ]
+    },
+    {"head": "moisture", "value": "moist", "clause": null, "book_phrases": []},
+    {
+      "head": "moisture",
+      "value": "dry",
+      "clause": "the soil is dry; newly planted trees in arid land should be watered every morning and evening",
+      "book_phrases": [
+        {"phrase": "Newly planted trees in arid land should be watered every morning and evening", "book_id": "vrikshayurveda", "chapter": "full", "verse": "93-109", "cite": "Vrikshayurveda 93-109"},
+        {"phrase": "grow well on an arid land", "book_id": "vrikshayurveda", "chapter": "full", "verse": "38-58", "cite": "Vrikshayurveda 38-58"},
+        {"phrase": "Arid lands are recommended for planting", "book_id": "vishvavallabha", "chapter": "3", "verse": "1-15", "cite": "Vishvavallabha 3.1-15"}
+      ]
+    },
+    {
+      "head": "texture",
+      "value": "light",
+      "definition": "FRDR fines (passing 0.08 mm) < 12%",
+      "clause": "the soil is sandy; sandy land for planting trees",
+      "book_phrases": [
+        {"phrase": "that which is sandy is poisonous for planting trees", "book_id": "vishvavallabha", "chapter": "3", "verse": "1-15", "cite": "Vishvavallabha 3.1-15"},
+        {"phrase": "free from sand and devoid of stones and rocks", "book_id": "kashyapiyakrishisukti", "chapter": "pages_1_64", "verse": "section_4", "cite": "Kashyapiya Krishisukti sec. 4"}
+      ]
+    },
+    {"head": "texture", "value": "medium", "definition": "fines 12-35%", "clause": null, "book_phrases": []},
+    {"head": "texture", "value": "heavy", "definition": "fines >= 35%", "clause": null, "book_phrases": []},
+    {"head": "stoniness", "value": "low", "definition": "FRDR gravel (> 2 mm) < 5%", "clause": null, "book_phrases": []},
+    {"head": "stoniness", "value": "medium", "definition": "gravel 5-30%", "clause": null, "book_phrases": []},
+    {
+      "head": "stoniness",
+      "value": "high",
+      "definition": "gravel >= 30%",
+      "clause": "the soil is full of stones and gravel; land with abundance of stones and gravel is unfit for growing trees",
+      "book_phrases": [
+        {"phrase": "abundance of stones, ant hills, holes, and gravel", "book_id": "vrikshayurveda", "chapter": "full", "verse": "18-37", "cite": "Vrikshayurveda 18-37"},
+        {"phrase": "unfit for growing trees", "book_id": "vrikshayurveda", "chapter": "full", "verse": "18-37", "cite": "Vrikshayurveda 18-37"},
+        {"phrase": "full of gravels", "book_id": "upavanavinoda", "chapter": "pages_77_96", "verse": "31-45", "cite": "Upavanavinoda 31-45"},
+        {"phrase": "not favourable to the growth of trees", "book_id": "upavanavinoda", "chapter": "pages_77_96", "verse": "31-45", "cite": "Upavanavinoda 31-45"},
+        {"phrase": "do not grow in a soil infested with stones", "book_id": "vishvavallabha", "chapter": "4", "verse": "1-12", "cite": "Vishvavallabha 4.1-12"},
+        {"phrase": "free from gravel and stones", "book_id": "kashyapiyakrishisukti", "chapter": "pages_1_64", "verse": "section_7", "cite": "Kashyapiya Krishisukti sec. 7"}
+      ]
+    }
+  ]
+}

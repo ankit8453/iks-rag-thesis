@@ -1,0 +1,36 @@
+{
+  "phantomfs/soil_type": {
+    "old_test": {
+      "n": 119,
+      "acc": 0.8992,
+      "macro_f1": 0.8547
+    },
+    "clean_test": {
+      "n": 96,
+      "acc": 0.8854,
+      "macro_f1": 0.8231
+    },
+    "removed_copies": {
+      "n": 23,
+      "acc": 0.9565,
+      "macro_f1": 0.9414
+    }
+  },
+  "sirajganj/moisture": {
+    "old_test": {
+      "n": 118,
+      "acc": 0.8729,
+      "macro_f1": 0.8663
+    },
+    "clean_test": {
+      "n": 112,
+      "acc": 0.8661,
+      "macro_f1": 0.8568
+    },
+    "removed_copies": {
+      "n": 6,
+      "acc": 1.0,
+      "macro_f1": 1.0
+    }
+  }
+}

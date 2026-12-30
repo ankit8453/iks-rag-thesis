@@ -1,0 +1,4409 @@
+{
+ "n": 68,
+ "summary": {
+  "all": {
+   "A_disease": 4.41,
+   "A_soil": 1.37,
+   "B_disease": 3.65,
+   "B_soil": 1.87,
+   "C_disease": 3.06,
+   "C_soil": 2.16,
+   "B_any_soil": 0.84,
+   "C_any_soil": 1.0
+  },
+  "wet": {
+   "A_disease": 4.41,
+   "A_soil": 2.71,
+   "B_disease": 3.71,
+   "B_soil": 3.88,
+   "C_disease": 3.29,
+   "C_soil": 3.82,
+   "B_any_soil": 1.0,
+   "C_any_soil": 1.0
+  },
+  "dry": {
+   "A_disease": 4.41,
+   "A_soil": 2.76,
+   "B_disease": 2.94,
+   "B_soil": 2.24,
+   "C_disease": 3.65,
+   "C_soil": 1.82,
+   "B_any_soil": 1.0,
+   "C_any_soil": 1.0
+  },
+  "light": {
+   "A_disease": 4.41,
+   "A_soil": 0.0,
+   "B_disease": 3.47,
+   "B_soil": 1.0,
+   "C_disease": 2.65,
+   "C_soil": 1.0,
+   "B_any_soil": 1.0,
+   "C_any_soil": 1.0
+  },
+  "high": {
+   "A_disease": 4.41,
+   "A_soil": 0.0,
+   "B_disease": 4.47,
+   "B_soil": 0.35,
+   "C_disease": 2.65,
+   "C_soil": 2.0,
+   "B_any_soil": 0.35,
+   "C_any_soil": 1.0
+  }
+ },
+ "rows": [
+  {
+   "disease": "Apple Scab Leaf",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 2,
+   "B_soil": 4,
+   "C_soil": 3,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ]
+   ],
+   "C_top": [
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple Scab Leaf",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 2,
+   "B_soil": 2,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ]
+   ],
+   "C_top": [
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple Scab Leaf",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple Scab Leaf",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_3"
+    ]
+   ],
+   "C_top": [
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple rust leaf",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple rust leaf",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 3,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple rust leaf",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Apple rust leaf",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "177-187-188"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Bell_pepper leaf spot",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Bell_pepper leaf spot",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Bell_pepper leaf spot",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Bell_pepper leaf spot",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn Gray leaf spot",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "189-207"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn Gray leaf spot",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "189-207"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn Gray leaf spot",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_1"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "189-207"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn Gray leaf spot",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "189-207"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn leaf blight",
+   "soil": "wet",
+   "A_disease": 3,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 2,
+   "B_soil": 4,
+   "C_soil": 3,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn leaf blight",
+   "soil": "dry",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 2,
+   "B_soil": 2,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn leaf blight",
+   "soil": "light",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn leaf blight",
+   "soil": "high",
+   "A_disease": 3,
+   "B_disease": 5,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn rust leaf",
+   "soil": "wet",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 2,
+   "B_soil": 3,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_9"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn rust leaf",
+   "soil": "dry",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 2,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn rust leaf",
+   "soil": "light",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_1"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Corn rust leaf",
+   "soil": "high",
+   "A_disease": 3,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "27-39"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf early blight",
+   "soil": "wet",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf early blight",
+   "soil": "dry",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 3,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf early blight",
+   "soil": "light",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "1A",
+     "9-15"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf early blight",
+   "soil": "high",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf late blight",
+   "soil": "wet",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 2,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf late blight",
+   "soil": "dry",
+   "A_disease": 4,
+   "B_disease": 2,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "59-81"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf late blight",
+   "soil": "light",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Potato leaf late blight",
+   "soil": "high",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Squash Powdery mildew leaf",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 2,
+   "B_soil": 3,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_15"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Squash Powdery mildew leaf",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 2,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Squash Powdery mildew leaf",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "38-58"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Squash Powdery mildew leaf",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Early blight leaf",
+   "soil": "wet",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Early blight leaf",
+   "soil": "dry",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 3,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Early blight leaf",
+   "soil": "light",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "1A",
+     "9-15"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Early blight leaf",
+   "soil": "high",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Septoria leaf spot",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Septoria leaf spot",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Septoria leaf spot",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato Septoria leaf spot",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "1-15"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf bacterial spot",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf bacterial spot",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf bacterial spot",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf bacterial spot",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf late blight",
+   "soil": "wet",
+   "A_disease": 4,
+   "B_disease": 3,
+   "C_disease": 2,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf late blight",
+   "soil": "dry",
+   "A_disease": 4,
+   "B_disease": 2,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "59-81"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf late blight",
+   "soil": "light",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf late blight",
+   "soil": "high",
+   "A_disease": 4,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "brihat_samhita",
+     "21",
+     "section_5"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf mosaic virus",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 3,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "40-50"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf mosaic virus",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "40-50"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf mosaic virus",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "38-58"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "40-50"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf mosaic virus",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "40-50"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf yellow virus",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf yellow virus",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 3,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf yellow virus",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato leaf yellow virus",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 5,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "177-187-188"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato mold leaf",
+   "soil": "wet",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "kashyapiyakrishisukti",
+     "pages_1_64",
+     "section_27"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato mold leaf",
+   "soil": "dry",
+   "A_disease": 5,
+   "B_disease": 3,
+   "C_disease": 4,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato mold leaf",
+   "soil": "light",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "Tomato mold leaf",
+   "soil": "high",
+   "A_disease": 5,
+   "B_disease": 4,
+   "C_disease": 3,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "8",
+     "61-72"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  },
+  {
+   "disease": "grape leaf black rot",
+   "soil": "wet",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 2,
+   "B_soil": 4,
+   "C_soil": 4,
+   "B_top": [
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ]
+  },
+  {
+   "disease": "grape leaf black rot",
+   "soil": "dry",
+   "A_disease": 3,
+   "B_disease": 3,
+   "C_disease": 3,
+   "A_soil": 3,
+   "B_soil": 2,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "110-125"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "5",
+     "1-6"
+    ],
+    [
+     "brihat_samhita",
+     "55",
+     "section_2"
+    ]
+   ]
+  },
+  {
+   "disease": "grape leaf black rot",
+   "soil": "light",
+   "A_disease": 3,
+   "B_disease": 2,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 1,
+   "C_soil": 1,
+   "B_top": [
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vishvavallabha",
+     "1A",
+     "9-15"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vishvavallabha",
+     "3",
+     "1-15"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ]
+   ]
+  },
+  {
+   "disease": "grape leaf black rot",
+   "soil": "high",
+   "A_disease": 3,
+   "B_disease": 4,
+   "C_disease": 2,
+   "A_soil": 0,
+   "B_soil": 0,
+   "C_soil": 2,
+   "B_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_10"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "173-189"
+    ]
+   ],
+   "C_top": [
+    [
+     "niti_natural_farming",
+     "pages_36_165",
+     "section_2"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.1d"
+    ],
+    [
+     "vrikshayurveda",
+     "full",
+     "1.2d"
+    ],
+    [
+     "upavanavinoda",
+     "pages_77_96",
+     "31-45"
+    ],
+    [
+     "vishvavallabha",
+     "4",
+     "1-12"
+    ]
+   ]
+  }
+ ]
+}
