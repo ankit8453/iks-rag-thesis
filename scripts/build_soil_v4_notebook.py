@@ -82,23 +82,18 @@ RES = "/content/soil_v4_results"; os.makedirs(RES, exist_ok=True)
 HF_REPO = "ankit-iiitdmj/iks-soil-v4-dinov2b"     # NEW repo; the current soil model is not touched"""),
 
     md("## Cell 2: download the data\n\n"
-       "FRDR: only the whole-tray photo and the centre crop of each photo (about 25k files). "
-       "If the Hub slows the download down, the cell waits 2 minutes and carries on from where it stopped."),
+       "FRDR: only the whole-tray photo and the centre crop of each photo (about 25k files), one plain "
+       "download per file, paced under the Hub's limit (about 30 min; progress every 500 files). If the Hub "
+       "still says *too many requests*, it waits and carries on. **Wait 5 minutes after a 429 error before "
+       "running this.** Expected: `missing` 18 (the 9 photos dropped in §6x, 2 views each), `failed` 0."),
     code("""\
-import time
-from huggingface_hub import hf_hub_download, snapshot_download
+from huggingface_hub import hf_hub_download
+from src.soil import dinov2_soil as S
 
 FRDR_DIR = "/content/frdr"
-for attempt in range(1, 21):
-    try:
-        snapshot_download("ankit-iiitdmj/iks-soil-frdr-small", repo_type="dataset", local_dir=FRDR_DIR,
-                          allow_patterns=["labels.csv", "*__full.jpg", "*__c2.jpg"], max_workers=8)
-        break
-    except Exception as e:
-        print(f"attempt {attempt} stopped ({type(e).__name__}: {str(e)[:150]}); waiting 2 min", flush=True)
-        time.sleep(120)
-else:
-    raise RuntimeError("FRDR download kept failing")
+counts = S.download_frdr(FRDR_DIR)
+print("FRDR:", counts)
+assert counts.get("failed", 0) == 0 and counts.get("missing", 0) <= 18, "download incomplete: re-run this cell"
 
 OLD = {"phantomfs": ("ankit-iiitdmj/iks-soil-phantomfs", "soil_type"),
        "sirajganj": ("ankit-iiitdmj/iks-soil-sirajganj-moisture", "moisture")}

@@ -85,3 +85,31 @@ def test_forward_loss_and_save_load_roundtrip(tmp_path) -> None:
     eng = S.SoilV4Engine(str(tmp_path), device="cpu", tta=True)
     pred = eng.predict(Image.new("RGB", (300, 200), (120, 80, 40)))
     assert set(pred) == set(S.HEADS) and all(n in S.HEADS[h] for h, (n, _) in pred.items())
+
+
+def test_download_skips_existing_waits_on_429_and_counts_missing(tmp_path) -> None:
+    class R:
+        def __init__(self, code, body=b"", headers=None):
+            self.status_code, self.content, self.headers = code, body, headers or {}
+
+    csv = b"out_full,out_c2\nimages/1/a__full.jpg,images/1/a__c2.jpg\nimages/2/b__full.jpg,images/2/b__c2.jpg\n"
+    (tmp_path / "images/1").mkdir(parents=True)
+    (tmp_path / "images/1/a__full.jpg").write_bytes(b"old")          # already there -> skipped
+    seen_429 = set()
+
+    def fake_get(url):
+        rel = url.split("/resolve/main/")[1]
+        if rel == "labels.csv":
+            return R(200, csv)
+        if rel == "images/2/b__c2.jpg":
+            return R(404)
+        if rel not in seen_429:                                        # first try is rate-limited
+            seen_429.add(rel)
+            return R(429, headers={"Retry-After": "0"})
+        return R(200, b"img")
+
+    counts = S.download_frdr(tmp_path, per_sec=1000, workers=2, get=fake_get)
+    assert counts == {"skip": 1, "ok": 2, "missing": 1}
+    assert (tmp_path / "images/1/a__full.jpg").read_bytes() == b"old"
+    assert (tmp_path / "images/2/b__full.jpg").read_bytes() == b"img"
+    assert not list(tmp_path.rglob("*.part"))

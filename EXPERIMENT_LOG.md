@@ -2066,6 +2066,12 @@ Code: `src/soil/dinov2_soil.py`, `tests/soil/test_dinov2_soil.py` (6 pass, incl.
 and a save/load round trip), `scripts/build_soil_v4_notebook.py` -> `notebooks/soil_v4_training.ipynb`.
 A CPU smoke run (2 train steps, TTA eval, gated scoring) passed. **Results: pending the Colab run.**
 
+**Colab try 1, Cell 2 (2026-12-30):** `snapshot_download` hit HTTP 429 (free quota: 1,000 Hub API calls per
+5 min; it spends API calls per file), then silently returned the partial folder, and the old-set parquet
+download failed. Fix: `download_frdr` (one plain `resolve` GET per file, paced at 15/s, waits on 429,
+skips files already on disk). Pasted into the running session; the re-run resumed (830 files skipped)
+at about 16 min for the rest.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)

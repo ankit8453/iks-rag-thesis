@@ -118,6 +118,89 @@ def label_vector(rec: dict) -> list[int]:
     return [rec["labels"].get(h, -1) for h in HEAD_ORDER]
 
 
+# ------------------------------------------------------------------ download
+
+
+def download_frdr(dst: str | Path, repo: str = "ankit-iiitdmj/iks-soil-frdr-small",
+                  views: tuple[str, ...] = FRDR_VIEWS, per_sec: float = 15.0, workers: int = 16,
+                  get=None, log_every: int = 500) -> dict[str, int]:
+    """Download labels.csv + the chosen views, one plain GET per file, paced.
+
+    ``snapshot_download`` spends Hub API calls per file (xet token, revision) and the free
+    quota is 1,000 API calls per 5 minutes, so 25k files stall (§6aa, first Colab try). Plain
+    ``resolve`` links count against the much larger file-download quota. Files already on
+    disk are skipped, so a re-run carries on; on HTTP 429 every thread pauses.
+    """
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+
+    dst = Path(dst)
+    base = f"https://huggingface.co/datasets/{repo}/resolve/main/"
+    if get is None:
+        import requests
+        from huggingface_hub import get_token
+
+        headers = {"Authorization": f"Bearer {get_token()}"}
+        local = threading.local()
+
+        def get(url):
+            if not hasattr(local, "s"):
+                local.s = requests.Session()
+            return local.s.get(url, headers=headers, timeout=120)
+
+    lock = threading.Lock()
+    state = {"next": 0.0}
+
+    def wait_turn() -> None:
+        with lock:
+            now = time.monotonic()
+            t = max(now, state["next"])
+            state["next"] = t + 1.0 / per_sec
+        time.sleep(max(0.0, t - now))
+
+    def fetch(rel: str) -> str:
+        out = dst / rel
+        if out.is_file() and out.stat().st_size > 0:
+            return "skip"
+        for _ in range(40):
+            wait_turn()
+            try:
+                r = get(base + rel)
+            except Exception:
+                time.sleep(10)
+                continue
+            if r.status_code == 200:
+                out.parent.mkdir(parents=True, exist_ok=True)
+                tmp = out.with_name(out.name + ".part")
+                tmp.write_bytes(r.content)
+                tmp.replace(out)
+                return "ok"
+            if r.status_code == 404:
+                return "missing"
+            pause = float(r.headers.get("Retry-After", 60)) if r.status_code == 429 else 5.0
+            with lock:
+                state["next"] = max(state["next"], time.monotonic() + pause)
+        return "failed"
+
+    if fetch("labels.csv") not in ("ok", "skip"):
+        raise RuntimeError("could not download labels.csv")
+    import pandas as pd
+
+    df = pd.read_csv(dst / "labels.csv")
+    files = [f for v in views for f in df[f"out_{v}"]]
+    counts: dict[str, int] = Counter()
+    t0 = time.time()
+    with ThreadPoolExecutor(workers) as pool:
+        for n, res in enumerate(pool.map(fetch, files), 1):
+            counts[res] += 1
+            if n % log_every == 0 or n == len(files):
+                el = time.time() - t0
+                print(f"  {n}/{len(files)} files  {dict(counts)}  {el / 60:.1f} min, "
+                      f"eta {el / n * (len(files) - n) / 60:.0f} min", flush=True)
+    return dict(counts)
+
+
 # ------------------------------------------------------------------ data
 
 
@@ -337,7 +420,8 @@ class SoilV4Engine:
 
 __all__ = [
     "BACKBONE", "FINES_EDGES", "FRDR_VIEWS", "GRAVEL_EDGES", "HEADS", "HEAD_ORDER", "IMAGE_SIZE",
-    "SoilDataset", "SoilV4Engine", "balanced_sampler", "build_model", "eval_views", "frdr_records",
+    "SoilDataset", "SoilV4Engine", "balanced_sampler", "build_model", "download_frdr", "eval_views",
+    "frdr_records",
     "label_vector", "masked_loss", "old_records", "predict_probs", "score", "split_samples",
     "stoniness_class", "texture_class", "train_transform",
 ]
