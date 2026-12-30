@@ -1,0 +1,36 @@
+{
+ "phantomfs": {
+  "centre_100pct": {
+   "acc": 0.9167,
+   "macro_f1": 0.8964,
+   "n": 96
+  },
+  "centre_60pct": {
+   "acc": 0.8854,
+   "macro_f1": 0.8553,
+   "n": 96
+  },
+  "centre_40pct": {
+   "acc": 0.8854,
+   "macro_f1": 0.8197,
+   "n": 96
+  }
+ },
+ "sirajganj": {
+  "centre_100pct": {
+   "acc": 0.9643,
+   "macro_f1": 0.9639,
+   "n": 112
+  },
+  "centre_60pct": {
+   "acc": 0.9643,
+   "macro_f1": 0.964,
+   "n": 112
+  },
+  "centre_40pct": {
+   "acc": 0.9375,
+   "macro_f1": 0.9368,
+   "n": 112
+  }
+ }
+}

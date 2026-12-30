@@ -1,0 +1,18 @@
+{
+ "phantomfs": {
+  "n": 14,
+  "correct": 13,
+  "mean_border_heat": 0.528
+ },
+ "sirajganj": {
+  "n": 9,
+  "correct": 8,
+  "mean_border_heat": 0.501
+ },
+ "frdr": {
+  "n_head_checks": 36,
+  "correct": 28,
+  "mean_border_heat": 0.483
+ },
+ "note": "border = outer 15 % of the 224 view = 51 % of its area; uniform heat would give 0.51. Lower = heat concentrated in the middle of the view."
+}

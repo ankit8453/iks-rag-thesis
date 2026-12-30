@@ -417,6 +417,45 @@ class SoilV4Engine:
         probs = predict_probs(self.model, [rec], None, self.device, tta=self.tta, batch=1)
         return {h: (self.classes[h][int(p[0].argmax())], float(p[0].max())) for h, p in probs.items()}
 
+    def gradcam(self, image, head: str):
+        """Token Grad-CAM (same method as the P2 leaf model) for the class this head predicts.
+
+        Returns (overlay uint8 HxWx3 on the 224 view the model sees, heat HxW in [0, 1], label, conf).
+        """
+        import math
+
+        import numpy as np
+        import torch
+        from torch.nn import functional as F
+
+        label, conf = self.predict(image)[head]
+        views = _Views()
+        crop = views.base.transforms[1](views.base.transforms[0](image.convert("RGB")))
+        x = views.base(image.convert("RGB"))[None].to(self.device)
+        store: dict[str, Any] = {}
+
+        def pre(_mod, args, kwargs):
+            store["a"] = args[0] if args else kwargs["hidden_states"]
+
+        hnd = self.model.b.encoder.layer[-1].register_forward_pre_hook(pre, with_kwargs=True)
+        try:
+            with torch.enable_grad():
+                logits = self.model(x)[head]
+                g = torch.autograd.grad(logits[0, self.classes[head].index(label)], store["a"])[0]
+        finally:
+            hnd.remove()
+        a, g = store["a"][0, 1:].detach().float(), g[0, 1:].detach().float()
+        n = int(round(math.sqrt(a.shape[0])))
+        cam = torch.relu(a @ g.mean(0)).reshape(n, n)
+        cam = cam / (cam.max() + 1e-8)
+        heat = F.interpolate(cam[None, None], size=(IMAGE_SIZE, IMAGE_SIZE), mode="bilinear",
+                             align_corners=False)[0, 0].cpu().numpy().astype(np.float32)
+        from pytorch_grad_cam.utils.image import show_cam_on_image
+
+        rgb = np.asarray(crop, dtype=np.float32) / 255.0
+        overlay = show_cam_on_image(rgb, heat, use_rgb=True)
+        return overlay, heat, label, conf
+
 
 __all__ = [
     "BACKBONE", "FINES_EDGES", "FRDR_VIEWS", "GRAVEL_EDGES", "HEADS", "HEAD_ORDER", "IMAGE_SIZE",

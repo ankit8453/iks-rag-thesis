@@ -2089,6 +2089,28 @@ is the weakest head and drops on the centre crop (stones are spread over the tra
 so the app should show stoniness only above a confidence gate (gate/coverage table in
 `results/soil_v4_test.json` once the zip arrives). Caveat: FRDR test = 46 soils; photos of one soil are
 correlated, so the effective n is far below 1,652. Model: `ankit-iiitdmj/iks-soil-v4-dinov2b`.
+
+**Is it really looking at the soil? (laptop CPU, free, 2026-12-30).** Ankit asked whether v4 had been
+verified like the leaf model; it had not (only test accuracy), so two checks were added:
+
+1. *Token Grad-CAM* (same method as the P2 leaf model; `scripts/soil_v4_gradcam.py`,
+   `results/soil_v4_gradcam/`). FRDR: heat spread over the soil grains; white gaps where soil is missing
+   and the tray edges get almost none. Heat in the outer 15 % border = 0.48-0.53, i.e. about uniform (0.51),
+   no edge shortcut. **Limitation:** on soil every map also has a hot dot in the top-left corner and a few
+   isolated dots: DINOv2's known high-norm "artifact tokens" (Darcet et al., registers paper; not read by
+   us, do not cite unless read). On whole-frame texture, Grad-CAM is weak evidence, so check 2 was added.
+2. *Centre-crop test* (`scripts/soil_v4_crop_test.py`, `results/soil_v4_crop_test.json`): keep only the
+   centre of each clean-test photo (background, sky, plants and edges removed), 5-view TTA.
+
+| test set | full photo | centre 60 % | centre 40 % |
+|---|---|---|---|
+| Phantom-fs soil type (96) | 91.67 % | 88.54 % | 88.54 % |
+| Sirajganj moisture (112) | 96.43 % | 96.43 % | 93.75 % |
+
+FRDR's centre-crop view was already in the main test (moisture 98.4 %, texture 79.6 %). **Reading:**
+removing everything but the soil costs at most 3 photos per set (even at 40 % the soil-type crop still
+beats the old model on full photos, 88.54 %), so the model reads the soil itself. The laptop
+reproduced the Colab number exactly (91.67 %). **Still to do:** real phone photos of known soils.
 Part B (85 answers): pending.
 
 ---
