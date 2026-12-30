@@ -67,16 +67,14 @@ def test_guardrail_band_sane() -> None:
     assert 0.0 < config.LEAF_FOREGROUND_MIN < config.LEAF_FOREGROUND_MAX < 1.0
 
 
-def test_default_strategy_is_phase8_winner() -> None:
-    """Phase 8 evaluation crowned Strategy B (0.59-0.96) over A (0.01-
-    0.04). The default must reflect that until a re-evaluation flips it.
+def test_default_strategy_is_symptom_table() -> None:
+    """Phase 8 crowned Strategy B over A; §6t then replaced B with S (fixed symptom-table query per
+    disease: no LLM rewrite, so the retrieval query is reproducible). The final evaluation (§6v)
+    used S. Change this only together with a new evaluation.
     """
     from app import config
 
-    assert config.DEFAULT_STRATEGY == "B", (
-        "Default strategy must be B (Phase 8 winner). If you've re-run "
-        "the Phase 8 evaluation and A wins, update this test too."
-    )
+    assert config.DEFAULT_STRATEGY == "S", "Default must be S (symptom table, EXPERIMENT_LOG §6t/§6v)."
 
 
 def test_disclaimer_present_and_substantive() -> None:

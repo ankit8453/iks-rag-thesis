@@ -2160,7 +2160,14 @@ stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note
 * Laptop smoke with the real v4 model through the app loader: Sirajganj dry photo -> moisture dry 95 %
   (3 book lines), texture 45 % -> "not sure"; a Phantom-fs alluvial photo the model got wrong (Arid 40 %)
   -> every reading "not sure", so the wrong guess is never shown.
-* **Not yet done:** the full app run (leaf + soil photo -> whole screen) needs the GPU (Llama).
+* Stale test fixed (Ankit, 2026-12-30): now `test_default_strategy_is_symptom_table` (expects S); app tests 13/13.
+* **Full app run** (leaf + soil photo -> whole screen): `scripts/app_full_check.py` via
+  `notebooks/app_full_check.ipynb` (T4). Pairs: Tomato early blight + Sirajganj wet; Corn rust + FRDR unseen
+  stony soil 6; Squash mildew + Sirajganj dry. The wet photo is the first wet test photo read confidently
+  (1 earlier one read 55 % -> "not sure"), so the run covers the cause line; disclosed in the output.
+  Soil half checked on the laptop: wet 96 % -> 4 book lines + cause line [Vishvavallabha 8.16-26]; dry 97 %;
+  FRDR soil 6 -> dry 98 %, sandy 96 %, many stones 98 % (truth: dry, light, high); soil type "not sure"
+  on the non-Indian photos except one Black 72 %. **Result: pending the Colab run.**
 Part B (85 answers): pending.
 
 ---
