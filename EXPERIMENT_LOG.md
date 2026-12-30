@@ -1923,6 +1923,25 @@ were measured with `full`, so they stay valid for the deployed system.
 
 ---
 
+## 6x. FRDR soil data on HF — upload check (2026-12-30)
+
+`ankit-iiitdmj/iks-soil-frdr-small` (private dataset): 49,810 files, 13.9 GB. Contents: `labels.csv`
+(12,460 photos × 40 columns: type, dry/moist, % water, full sieve curve 80 mm → 0.0018 mm, hydrometer
+flag), `summary.txt`, 3 metadata files, and `images/0001…0316` (311 soils; IDs have gaps). Each photo is
+stored as `__full` (downsized) + 3 crops `__c1..c3`. Summary: bulk 8,925 / splitspoon 1,934 / artificial
+1,601; moist 6,420 / dry 6,040; hydrometer data for 2,853 photos (73 soils).
+
+Checked against `labels.csv`: 49,840 image paths expected, **49,804 on HF, 36 missing = 9 photos × 4**
+(0082 t039_03, 0087 t001_03, 0102 t024_03, 0111 t037_01, 0120 t057_10, 0137 t055_04, 0154 t068_01,
+0159 t083_01, 0162 t039_03); no extra files. The local folder held the same count, so these were never
+produced by the shrink step (most likely `error` rows in `shrink_log.csv`), not lost in upload. Fix: re-run
+shrink (it skips finished photos) and then upload (it skips complete folders). If the source files are
+corrupt, drop the 9 rows (0.07%); the training loader must skip rows whose image is absent either way.
+**Decision (Ankit, 2026-12-30): not re-run. The 9 photos are dropped** (0.07%; each of the 9 soils keeps its
+other photos). The soil training loader must skip `labels.csv` rows whose image is not in the repo.
+
+---
+
 ## 7. Negative Results (paper ammunition — keep these honest)
 
 A thesis is stronger for documenting what *didn't* work and why.
