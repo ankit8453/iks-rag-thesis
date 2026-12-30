@@ -1,0 +1,536 @@
+{
+ "counts": {
+  "frdr/train": 9023,
+  "frdr/val": 1776,
+  "frdr/test": 1652,
+  "phantomfs/train": 881,
+  "phantomfs/val": 105,
+  "phantomfs/test": 96,
+  "sirajganj/train": 914,
+  "sirajganj/val": 112,
+  "sirajganj/test": 112
+ },
+ "history": [
+  {
+   "epoch": 1,
+   "phantomfs/soil_type": 0.8381,
+   "sirajganj/moisture": 0.9286,
+   "frdr/moisture": 0.9668,
+   "frdr/texture": 0.661,
+   "frdr/stoniness": 0.7241,
+   "mean": 0.8237
+  },
+  {
+   "epoch": 2,
+   "phantomfs/soil_type": 0.8667,
+   "sirajganj/moisture": 0.9107,
+   "frdr/moisture": 0.9578,
+   "frdr/texture": 0.7179,
+   "frdr/stoniness": 0.6745,
+   "mean": 0.8255
+  },
+  {
+   "epoch": 3,
+   "phantomfs/soil_type": 0.8952,
+   "sirajganj/moisture": 0.9018,
+   "frdr/moisture": 0.969,
+   "frdr/texture": 0.7033,
+   "frdr/stoniness": 0.451,
+   "mean": 0.7841
+  },
+  {
+   "epoch": 4,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9554,
+   "frdr/moisture": 0.9505,
+   "frdr/texture": 0.7646,
+   "frdr/stoniness": 0.549,
+   "mean": 0.8249
+  },
+  {
+   "epoch": 5,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9464,
+   "frdr/moisture": 0.9685,
+   "frdr/texture": 0.741,
+   "frdr/stoniness": 0.7325,
+   "mean": 0.8586
+  },
+  {
+   "epoch": 6,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9464,
+   "frdr/moisture": 0.9544,
+   "frdr/texture": 0.6503,
+   "frdr/stoniness": 0.7691,
+   "mean": 0.845
+  },
+  {
+   "epoch": 7,
+   "phantomfs/soil_type": 0.9238,
+   "sirajganj/moisture": 0.9554,
+   "frdr/moisture": 0.9803,
+   "frdr/texture": 0.737,
+   "frdr/stoniness": 0.7432,
+   "mean": 0.8679
+  },
+  {
+   "epoch": 8,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9643,
+   "frdr/moisture": 0.9589,
+   "frdr/texture": 0.7275,
+   "frdr/stoniness": 0.75,
+   "mean": 0.8611
+  },
+  {
+   "epoch": 9,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9732,
+   "frdr/moisture": 0.9679,
+   "frdr/texture": 0.714,
+   "frdr/stoniness": 0.7725,
+   "mean": 0.8665
+  },
+  {
+   "epoch": 10,
+   "phantomfs/soil_type": 0.9143,
+   "sirajganj/moisture": 0.9643,
+   "frdr/moisture": 0.9611,
+   "frdr/texture": 0.7145,
+   "frdr/stoniness": 0.7832,
+   "mean": 0.8675
+  },
+  {
+   "epoch": 11,
+   "phantomfs/soil_type": 0.9048,
+   "sirajganj/moisture": 0.9732,
+   "frdr/moisture": 0.9651,
+   "frdr/texture": 0.7202,
+   "frdr/stoniness": 0.7843,
+   "mean": 0.8695
+  },
+  {
+   "epoch": 12,
+   "phantomfs/soil_type": 0.8952,
+   "sirajganj/moisture": 0.9732,
+   "frdr/moisture": 0.9651,
+   "frdr/texture": 0.7224,
+   "frdr/stoniness": 0.7838,
+   "mean": 0.8679
+  }
+ ],
+ "best_val_mean": 0.8695,
+ "old_model_clean_test": {
+  "phantomfs_soil_type": 0.8854,
+  "sirajganj_moisture": 0.8661
+ },
+ "phantomfs_test_soil_type": {
+  "n": 96,
+  "acc": 0.9167,
+  "macro_f1": 0.8964,
+  "classes": [
+   "Alluvial",
+   "Arid",
+   "Black",
+   "Laterite",
+   "Mountain",
+   "Red",
+   "Yellow"
+  ],
+  "confusion": [
+   [
+    2,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    24,
+    0,
+    0,
+    3,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    17,
+    0,
+    0,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    13,
+    1,
+    1,
+    0
+   ],
+   [
+    0,
+    0,
+    1,
+    0,
+    16,
+    0,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    10,
+    0
+   ],
+   [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    6
+   ]
+  ],
+  "gates": {
+   "0.5": {
+    "coverage": 0.948,
+    "acc_kept": 0.9341
+   },
+   "0.6": {
+    "coverage": 0.906,
+    "acc_kept": 0.9425
+   },
+   "0.7": {
+    "coverage": 0.885,
+    "acc_kept": 0.9529
+   },
+   "0.8": {
+    "coverage": 0.865,
+    "acc_kept": 0.9518
+   }
+  }
+ },
+ "sirajganj_test_moisture": {
+  "n": 112,
+  "acc": 0.9643,
+  "macro_f1": 0.9639,
+  "classes": [
+   "dry",
+   "moist",
+   "wet"
+  ],
+  "confusion": [
+   [
+    38,
+    0,
+    0
+   ],
+   [
+    0,
+    34,
+    1
+   ],
+   [
+    0,
+    3,
+    36
+   ]
+  ],
+  "gates": {
+   "0.5": {
+    "coverage": 1.0,
+    "acc_kept": 0.9643
+   },
+   "0.6": {
+    "coverage": 0.982,
+    "acc_kept": 0.9727
+   },
+   "0.7": {
+    "coverage": 0.955,
+    "acc_kept": 0.9813
+   },
+   "0.8": {
+    "coverage": 0.929,
+    "acc_kept": 0.9808
+   }
+  }
+ },
+ "frdr_test_full": {
+  "moisture": {
+   "n": 1652,
+   "acc": 0.9607,
+   "macro_f1": 0.9606,
+   "classes": [
+    "dry",
+    "moist"
+   ],
+   "confusion": [
+    [
+     814,
+     10
+    ],
+    [
+     55,
+     773
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.998,
+     "acc_kept": 0.9606
+    },
+    "0.6": {
+     "coverage": 0.987,
+     "acc_kept": 0.9663
+    },
+    "0.7": {
+     "coverage": 0.976,
+     "acc_kept": 0.9677
+    },
+    "0.8": {
+     "coverage": 0.953,
+     "acc_kept": 0.9708
+    }
+   }
+  },
+  "texture": {
+   "n": 1652,
+   "acc": 0.8099,
+   "macro_f1": 0.8111,
+   "classes": [
+    "light",
+    "medium",
+    "heavy"
+   ],
+   "confusion": [
+    [
+     352,
+     105,
+     2
+    ],
+    [
+     44,
+     634,
+     51
+    ],
+    [
+     6,
+     106,
+     352
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.978,
+     "acc_kept": 0.8181
+    },
+    "0.6": {
+     "coverage": 0.882,
+     "acc_kept": 0.8428
+    },
+    "0.7": {
+     "coverage": 0.767,
+     "acc_kept": 0.8721
+    },
+    "0.8": {
+     "coverage": 0.606,
+     "acc_kept": 0.8961
+    }
+   }
+  },
+  "stoniness": {
+   "n": 1652,
+   "acc": 0.6616,
+   "macro_f1": 0.6307,
+   "classes": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "confusion": [
+    [
+     142,
+     64,
+     31
+    ],
+    [
+     196,
+     437,
+     199
+    ],
+    [
+     0,
+     69,
+     514
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.919,
+     "acc_kept": 0.682
+    },
+    "0.6": {
+     "coverage": 0.755,
+     "acc_kept": 0.7209
+    },
+    "0.7": {
+     "coverage": 0.591,
+     "acc_kept": 0.7687
+    },
+    "0.8": {
+     "coverage": 0.432,
+     "acc_kept": 0.8275
+    }
+   }
+  },
+  "dry_vs_not_dry": 0.9607
+ },
+ "frdr_test_c2": {
+  "moisture": {
+   "n": 1652,
+   "acc": 0.9837,
+   "macro_f1": 0.9837,
+   "classes": [
+    "dry",
+    "moist"
+   ],
+   "confusion": [
+    [
+     811,
+     13
+    ],
+    [
+     14,
+     814
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.996,
+     "acc_kept": 0.9854
+    },
+    "0.6": {
+     "coverage": 0.984,
+     "acc_kept": 0.9877
+    },
+    "0.7": {
+     "coverage": 0.969,
+     "acc_kept": 0.9931
+    },
+    "0.8": {
+     "coverage": 0.933,
+     "acc_kept": 0.9981
+    }
+   }
+  },
+  "texture": {
+   "n": 1652,
+   "acc": 0.796,
+   "macro_f1": 0.799,
+   "classes": [
+    "light",
+    "medium",
+    "heavy"
+   ],
+   "confusion": [
+    [
+     380,
+     78,
+     1
+    ],
+    [
+     60,
+     588,
+     81
+    ],
+    [
+     8,
+     109,
+     347
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.965,
+     "acc_kept": 0.8049
+    },
+    "0.6": {
+     "coverage": 0.845,
+     "acc_kept": 0.8324
+    },
+    "0.7": {
+     "coverage": 0.709,
+     "acc_kept": 0.8532
+    },
+    "0.8": {
+     "coverage": 0.547,
+     "acc_kept": 0.8993
+    }
+   }
+  },
+  "stoniness": {
+   "n": 1652,
+   "acc": 0.54,
+   "macro_f1": 0.537,
+   "classes": [
+    "low",
+    "medium",
+    "high"
+   ],
+   "confusion": [
+    [
+     138,
+     98,
+     1
+    ],
+    [
+     151,
+     329,
+     352
+    ],
+    [
+     4,
+     154,
+     425
+    ]
+   ],
+   "gates": {
+    "0.5": {
+     "coverage": 0.901,
+     "acc_kept": 0.5541
+    },
+    "0.6": {
+     "coverage": 0.731,
+     "acc_kept": 0.5786
+    },
+    "0.7": {
+     "coverage": 0.55,
+     "acc_kept": 0.6443
+    },
+    "0.8": {
+     "coverage": 0.4,
+     "acc_kept": 0.7379
+    }
+   }
+  },
+  "dry_vs_not_dry": 0.9837
+ },
+ "frdr_test_majority": {
+  "moisture": 0.5012,
+  "texture": 0.4413,
+  "stoniness": 0.3529
+ },
+ "old_model_frdr_test_dry_vs_not_dry": 0.4988
+}

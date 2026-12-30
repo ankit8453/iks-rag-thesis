@@ -2110,7 +2110,33 @@ verified like the leaf model; it had not (only test accuracy), so two checks wer
 FRDR's centre-crop view was already in the main test (moisture 98.4 %, texture 79.6 %). **Reading:**
 removing everything but the soil costs at most 3 photos per set (even at 40 % the soil-type crop still
 beats the old model on full photos, 88.54 %), so the model reads the soil itself. The laptop
-reproduced the Colab number exactly (91.67 %). **Still to do:** real phone photos of known soils.
+reproduced the Colab number exactly (91.67 %). **Decision (Ankit, 2026-12-30): no phone-photo test**:
+the clean tests, the unseen-soil test, Grad-CAM and the centre-crop test are judged enough; noted as a limitation.
+
+**Confidence gates (from `results/soil_v4_test.json`, FRDR full view):** stoniness at conf >= 0.7 keeps
+59 % of photos at 76.9 % (0.8: 43 % at 82.8 %); texture at 0.7 keeps 77 % at 87.2 %. Texture errors are
+almost always to the neighbouring class (light <-> heavy only 8 / 1,652). Training: best val mean at round
+11 (0.8695), flat from round 7, so 12 rounds were enough.
+
+**Result, Part B: soil in the advice (option D), 85 answers, Llama-3.1-8B 4-bit.** The 5 disease passages
+were identical with and without soil in 68/68 runs, so every change below comes from the added soil
+sentence in the question + the 2 soil passages.
+
+| soil reading | answered | partial | refused | cites a soil passage | outcome differs from no-soil |
+|---|---|---|---|---|---|
+| none (today) | 5 | 3 | 9 | — | — |
+| wet | 6 | 4 | 7 | 7/17 | 12/17 |
+| dry | 1 | 8 | 8 | 5/17 | 8/17 |
+| sandy (light) | 0 | 3 | **14** | 2/17 | 7/17 |
+| stony (high) | 6 | 8 | 3 | **14/17** | 13/17 |
+
+**Reading (negative, important):** adding the soil makes the small generator **unstable**: with the same
+disease evidence, answers flip both ways (e.g. Apple scab: answered with 7 valid citations without soil,
+bare refusal with sandy soil; Tomato yellow virus: refused without soil, answered with stony). Sandy
+soil is harmful: 14/17 refusals, the soil passage cited only 2/17 (the book only says sandy land is
+"poisonous for planting trees", no treatment, and the model then refuses the whole question). Stony soil
+is cited well (14/17). So option D as built would make the evaluated disease answers (§6v) unreproducible
+whenever a soil photo is given. Decision pending (Ankit): see next step.
 Part B (85 answers): pending.
 
 ---
