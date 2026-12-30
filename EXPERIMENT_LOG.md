@@ -1882,6 +1882,47 @@ pustule area (rust) and over the leaf surface (mildew), not on the background. C
 
 ---
 
+## 6w. Step 3 — choosing the final retrieval setup (2026-12-30, laptop CPU)
+
+**Question.** §6v showed `full` (hybrid + rerank) best on book-level P@5 but `dense_only` best on nDCG/MRR.
+Which setup does the final system use?
+
+**Rule fixed before running:** keep `full` unless another setup beats it on BOTH label sets by more than
+one query's worth (switching would also require a new Colab generation run).
+
+**Method.** `scripts/compare_rag_setups.py` (same embedder, BM25, RRF and reranker as the deployed
+retriever) on the Strategy S query set. Two label sets: book-level `relevant_books` (27 answerable), and the
+§6t passage-level set (30 disease/treatment passages, 17 disease queries). Check: the book-level numbers
+reproduce Colab Cell 2 exactly for all four variants, so the local copy matches the deployed retriever.
+Output `results/rag_setup_comparison.json`.
+
+| variant | book P@5 | book nDCG@5 | book MRR | book Hit@5 | **disease-passage P@5** | disease MRR |
+|---|---|---|---|---|---|---|
+| full (hybrid + rerank) | **0.785** | 0.896 | 0.889 | 0.963 | 0.882 | 0.971 |
+| keyword_only (BM25) | 0.733 | 0.916 | 0.926 | 1.0 | **0.659** | 0.971 |
+| dense_only | 0.770 | **0.936** | **0.935** | 1.0 | **0.906** | 1.0 |
+| hybrid_no_rerank | 0.778 | 0.910 | 0.883 | 1.0 | 0.871 | 1.0 |
+
+Per disease query (disease passages in the top 5), dense vs full: dense better on 5 (q03, q04, q07, q09,
+q18), full better on 4 (q10, q11, q16, q17), equal on 8. In total, 77 vs 75 disease passages out of 85
+slots. Book-level MRR +0.046 for dense is about 1 query at rank 1 (1/27 = 0.037); its P@5 is lower.
+
+**Decision: keep `full` (hybrid + rerank).** No setup clears the rule. Dense vs full is a 5-4 split on
+the passage test and mixed at book level, which is within noise on 17/27 queries. The §6v generation numbers
+were measured with `full`, so they stay valid for the deployed system.
+
+**Findings for the thesis:**
+- **Keyword search alone is clearly worse at finding disease passages** (P@5 0.66 vs 0.88), and worse on 8
+  of 17 disease queries. The semantic (dense) stage is what bridges modern symptom wording to the books.
+  This is the one ablation with a clear margin.
+- **The reranker gives no measurable gain on this 270-chunk corpus.** Hybrid, hybrid + rerank and dense
+  alone are within noise. Report this honestly; don't claim the reranker improves retrieval. Likely
+  reason: the corpus is small, so the right passages are already in the top 5 without reranking.
+- Book-level labels saturate (Hit@5 0.96–1.0 for every setup), so the passage-level test is the more
+  informative one. Limitation: those 30 passages were picked by us (§6t rule); there was no expert check.
+
+---
+
 ## 7. Negative Results (paper ammunition — keep these honest)
 
 A thesis is stronger for documenting what *didn't* work and why.
