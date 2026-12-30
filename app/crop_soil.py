@@ -151,11 +151,12 @@ def check_suitability(
     cs: CropSoil, *, soil_type: str, texture: str, moisture: str
 ) -> dict[str, object]:
     """Conservative crop↔detected-soil comparison. Returns per-axis booleans,
-    human-readable mismatch messages, and an overall ``ok`` flag."""
+    human-readable mismatch messages, and an overall ``ok`` flag. An empty reading means the soil
+    model was not confident on that axis: it is skipped, never reported as a mismatch."""
     ds, dt, dm = _clean_soil(soil_type), _norm(texture), _norm(moisture)
-    soil_ok = (not cs.soil_types) or (ds in cs.soil_types)
-    tex_ok = (not cs.textures) or (dt in cs.textures)
-    moist_ok = (not cs.moistures) or (dm in cs.moistures)
+    soil_ok = (not ds) or (not cs.soil_types) or (ds in cs.soil_types)
+    tex_ok = (not dt) or (not cs.textures) or (dt in cs.textures)
+    moist_ok = (not dm) or (not cs.moistures) or (dm in cs.moistures)
     msgs: list[str] = []
     if not soil_ok:
         msgs.append(

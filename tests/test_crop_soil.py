@@ -59,3 +59,9 @@ def test_clean_soil_handles_model_suffix() -> None:
         rice, soil_type="Alluvial_Soil", texture="fine", moisture="wet"
     )
     assert res["soil_ok"] is True
+
+
+def test_unsure_reading_is_skipped_not_a_mismatch() -> None:
+    cs = crop_soil.find("Rice (Paddy)")
+    res = crop_soil.check_suitability(cs, soil_type="", texture="", moisture="")
+    assert res["ok"] and res["messages"] == []

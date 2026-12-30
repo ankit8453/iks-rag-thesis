@@ -37,6 +37,7 @@ from app.guardrail import is_leaf
 from app.loaders import load_all, report_vram
 from src.disease import calibration as cal
 from src.soil.model import SoilPrediction
+from src.soil import soil_note as soil_note_mod
 from src.integration.causation import CausalContext, CausalPathway
 from src.integration.config import LLMMediatedStrategyConfig, TemplateStrategyConfig
 from src.integration.context import MultimodalContext
@@ -365,6 +366,7 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
     crop_mismatch = (not untrained) and (model_crop != selected_crop)
     cs_row = crop_soil.find(detected_crop)
 
+    soil_readings, soil_legacy, note = None, None, None
     with st.spinner("Reading soil…"):
         if quick:
             # Quick check: no soil photo — auto-fill the crop's typical baseline
@@ -382,10 +384,18 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
                                         moisture_appearance="moderate", texture="mixed")
                 soil_source = "unknown"
         else:
-            soil_result = bundle.soil_engine.predict(soil_img, with_embedding=True)
-            s_pred = soil_result.prediction
-            soil_emb = soil_result.embedding
+            # v4 soil model (EXPERIMENT_LOG §6aa): {head: (class, confidence)}. Readings below the
+            # confidence gate count as unknown. The advisory query (Strategy S) does not use soil;
+            # the soil gets its own book-cited note below (§6aa Part B: mixing it in destabilised
+            # the generator).
+            soil_readings = bundle.soil_engine.predict(soil_img)
+            soil_legacy = soil_note_mod.to_legacy(soil_readings)
+            s_pred = SoilPrediction(soil_type=soil_legacy["soil_type"] or "not sure",
+                                    moisture_appearance=soil_legacy["moisture"] or "not sure",
+                                    texture=soil_legacy["texture"] or "not sure")
+            soil_emb = None
             soil_source = "measured"
+            note = soil_note_mod.build_soil_note(soil_readings, diseased=not healthy)
 
     # 2c) untrained-plant caution — shown once we've decided to advise.
     if untrained:
@@ -443,9 +453,13 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
         st.markdown('<div class="glass">', unsafe_allow_html=True)
         soil_title = "🟤 Soil — *typical (Quick check)*" if quick else "🟤 Soil"
         st.markdown(f"**{soil_title}**")
-        st.write(f"- Type: **{s_pred.soil_type}**")
-        st.write(f"- Moisture: **{s_pred.moisture_appearance}**")
-        st.write(f"- Texture: **{s_pred.texture}**")
+        if note is not None:
+            for ln in note.lines:
+                st.write(f"- {soil_note_mod.HEAD_NAMES[ln.head]}: **{ln.shown}** ({ln.confidence:.0%})")
+        else:
+            st.write(f"- Type: **{s_pred.soil_type}**")
+            st.write(f"- Moisture: **{s_pred.moisture_appearance}**")
+            st.write(f"- Texture: **{s_pred.texture}**")
         if soil_source == "typical":
             st.caption(f"Typical baseline for **{detected_crop}** — not a measured soil sample.")
         elif soil_source == "unknown":
@@ -455,8 +469,8 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
     # 4b) crop–soil suitability — Full mode only (Quick mode is baseline-by-construction)
     if not quick and cs_row is not None:
         verdict = crop_soil.check_suitability(
-            cs_row, soil_type=s_pred.soil_type, texture=s_pred.texture,
-            moisture=s_pred.moisture_appearance,
+            cs_row, soil_type=soil_legacy["soil_type"], texture=soil_legacy["texture"],
+            moisture=soil_legacy["moisture"],
         )
         st.markdown("#### 🧭 Crop–soil suitability")
         if verdict["ok"]:
@@ -473,8 +487,8 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
     # 5) Grad-CAM — heatmap ONLY for disease
     if show_heatmaps:
         st.markdown("#### 🔬 Where the model looked")
-        from src.explain.gradcam import disease_gradcam_eigen, soil_gradcam
-        cam_cols = st.columns(4)
+        from src.explain.gradcam import disease_gradcam_eigen
+        cam_cols = st.columns(2)
         with cam_cols[0]:
             st.caption("Leaf crop" if app_config.DISEASE_CLASSIFY_CROP else "Leaf photo")
             st.image(model_input, use_container_width=True)
@@ -489,20 +503,8 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
                     st.image(dcam.overlay_rgb, use_container_width=True)
                 except Exception as exc:
                     st.warning(f"Grad-CAM skipped: {exc}")
-        # soil heads — only when a real soil photo was provided (Full mode)
-        if quick or soil_img is None:
-            with cam_cols[2]:
-                st.caption("Soil heatmaps")
-                st.info("Skipped in Quick check (no soil photo).")
-        else:
-            for col, head in zip(cam_cols[2:], ("soil_type", "moisture")):
-                with col:
-                    st.caption(f"Soil — {head}")
-                    try:
-                        scam = soil_gradcam(soil_img, bundle.soil_engine, head=head)
-                        st.image(scam.overlay_rgb, use_container_width=True)
-                    except Exception as exc:
-                        st.warning(f"skipped: {exc}")
+        # No soil heatmaps: on whole-frame soil texture Grad-CAM is dominated by DINOv2 artifact
+        # tokens and is not a reliable explanation (EXPERIMENT_LOG §6aa).
 
     # 6) advisory — ONLY for disease (gated)
     st.markdown("#### 📜 IKS advisory")
@@ -554,6 +556,25 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
                     st.divider()
             except Exception as exc:
                 st.warning(f"Chunk highlighter skipped: {exc}")
+
+    # 7) soil note — Full mode only; verbatim book lines from data/soil_verse_table.json, no LLM
+    if note is not None:
+        st.markdown("#### 🟤 What the classical texts say about this soil")
+        if note.disease_link:
+            st.markdown(
+                f'<div class="glass glass-bad">💧 <b>Possible cause:</b> the soil looks waterlogged, and the '
+                f'texts link excess watering with disease: "{note.disease_link["phrase"]}" '
+                f'<span class="muted">[{note.disease_link["cite"]}]</span></div>', unsafe_allow_html=True)
+        for ln in (x for x in note.lines if x.book_phrases):
+            items = "".join(f'<li>"{p["phrase"]}" <span class="muted">[{p["cite"]}]</span></li>'
+                            for p in ln.book_phrases)
+            st.markdown(f'<div class="glass"><b>{soil_note_mod.HEAD_NAMES[ln.head]}: {ln.shown}</b>'
+                        f'<ul>{items}</ul></div>', unsafe_allow_html=True)
+        rest = [x for x in note.lines if not x.book_phrases]
+        if rest:
+            st.caption("No specific advice in the texts for: "
+                       + ", ".join(f"{soil_note_mod.HEAD_NAMES[x.head].lower()} ({x.shown})" for x in rest)
+                       + ". 'not sure' = the soil model was not confident enough to advise.")
 
     st.markdown(f'<div class="glass"><span class="muted">{app_config.DISCLAIMER}</span></div>',
                 unsafe_allow_html=True)

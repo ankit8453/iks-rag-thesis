@@ -137,19 +137,13 @@ def load_soil_engine(
     device: str = "cuda",
     work_dir: Path | None = None,
 ) -> Any:
-    """Load the soil multi-task inference engine from HF Hub."""
-    from src.soil.infer import SoilInferenceEngine  # local import
+    """Load the soil v4 engine (DINOv2-Base, 4 heads) from HF Hub. ``work_dir`` is unused (v4 reads
+    the HF cache); kept so callers need not change."""
+    from src.soil.dinov2_soil import SoilV4Engine  # local import
 
     _LOGGER.info("Loading soil engine: repo=%s device=%s", repo, device)
-    engine = SoilInferenceEngine(
-        model_source=repo, device=device, work_dir=work_dir,
-    )
-    _LOGGER.info(
-        "Soil engine ready: heads=[soil_type=%d, moisture=%d, texture=%d]",
-        len(engine.soil_type_classes),
-        len(engine.moisture_classes),
-        len(engine.texture_classes),
-    )
+    engine = SoilV4Engine(repo, device=device)
+    _LOGGER.info("Soil engine ready: heads=%s", {h: len(c) for h, c in engine.classes.items()})
     return engine
 
 

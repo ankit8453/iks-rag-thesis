@@ -333,7 +333,7 @@ def predict_probs(model, records: list[dict], view: str | None, device: str, tta
     out: dict[str, list] = {h: [] for h in HEAD_ORDER}
     loader = torch.utils.data.DataLoader(_EvalSet(records, view, tta), batch_size=batch, num_workers=workers)
     model.eval()
-    with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=device == "cuda"):
+    with torch.no_grad(), torch.autocast(device_type="cuda", dtype=torch.bfloat16, enabled=str(device).startswith("cuda")):
         for x in loader:
             n, k = x.shape[:2]
             logits = model(x.flatten(0, 1).to(device))

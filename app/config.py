@@ -57,8 +57,10 @@ HEALTHY_CLASSES: frozenset[str] = frozenset({
     "Tomato leaf", "grape leaf",
 })
 
-#: Soil multi-task classifier HF Hub repo.
-SOIL_MODEL_REPO: str = "ankit-iiitdmj/iks-soil-multitask-v2"
+#: Soil model HF Hub repo: v4 = DINOv2-Base, 4 heads (EXPERIMENT_LOG §6aa). The old EfficientNet-B0
+#: (SOIL_MODEL_REPO_OLD) is untouched on the Hub; to go back, point the loader at it again.
+SOIL_MODEL_REPO: str = "ankit-iiitdmj/iks-soil-v4-dinov2b"
+SOIL_MODEL_REPO_OLD: str = "ankit-iiitdmj/iks-soil-multitask-v2"
 
 #: Llama generator. Llama-3.1-8B 4-bit is the Phase 7 default; if VRAM
 #: overflows on the T4 (16 GB) we fall back to Llama-3.2-3B by editing

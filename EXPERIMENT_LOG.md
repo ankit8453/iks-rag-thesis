@@ -2136,7 +2136,31 @@ bare refusal with sandy soil; Tomato yellow virus: refused without soil, answere
 soil is harmful: 14/17 refusals, the soil passage cited only 2/17 (the book only says sandy land is
 "poisonous for planting trees", no treatment, and the model then refuses the whole question). Stony soil
 is cited well (14/17). So option D as built would make the evaluated disease answers (§6v) unreproducible
-whenever a soil photo is given. Decision pending (Ankit): see next step.
+whenever a soil photo is given. **Decision (Ankit, 2026-12-30): keep them separate.** The disease answer
+stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note, no LLM.
+
+---
+
+## 6ab. Soil v4 + soil note in the app (2026-12-30)
+
+* `app/config.py`: `SOIL_MODEL_REPO` -> `iks-soil-v4-dinov2b` (old repo kept as `SOIL_MODEL_REPO_OLD`,
+  untouched on the Hub; revert = one line). `app/loaders.py` loads `SoilV4Engine`.
+* `src/soil/soil_note.py` (new): per reading, a confidence gate from the v4 test set (soil type and
+  moisture 0.6; texture and stones 0.7); below it the app shows "not sure". Readings whose table row has a
+  clause (wet, dry, sandy, stony) show the **verbatim** book phrases with citations; others say the texts
+  give no specific advice. Wet soil + diseased leaf adds the cause line "the disease caused by excessive
+  watering" [Vishvavallabha 8.16-26].
+* Crop-soil suitability kept; v4 names mapped to its words (light/medium/heavy -> coarse/mixed/fine,
+  moist -> moderate); an unsure axis is skipped, never reported as a mismatch.
+* Soil heatmaps removed from the app (heatmap only for disease, as decided earlier; §6aa showed soil
+  Grad-CAM is dominated by artifact tokens).
+* Tests: `tests/soil/test_soil_note.py` (5) + crop-soil unknown-axis test; soil/rag/eval/data 227 pass.
+  `tests/app/test_config.py::test_default_strategy_is_phase8_winner` fails **before and after** this
+  change (it still expects B; the app default has been S since §6t) - stale test, left for Ankit.
+* Laptop smoke with the real v4 model through the app loader: Sirajganj dry photo -> moisture dry 95 %
+  (3 book lines), texture 45 % -> "not sure"; a Phantom-fs alluvial photo the model got wrong (Arid 40 %)
+  -> every reading "not sure", so the wrong guess is never shown.
+* **Not yet done:** the full app run (leaf + soil photo -> whole screen) needs the GPU (Llama).
 Part B (85 answers): pending.
 
 ---
