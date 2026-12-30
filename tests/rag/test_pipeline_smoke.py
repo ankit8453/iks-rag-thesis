@@ -153,3 +153,29 @@ def test_pipeline_requires_collection_or_retriever() -> None:
     import pytest
     with pytest.raises(ValueError, match="collection or a pre-built retriever"):
         RAGPipeline(collection=None, retriever=None, generator=_StubGenerator())
+
+
+def test_soil_passages_are_added_after_the_disease_passages() -> None:
+    """§6z option D: the k disease passages stay as they are; soil_k new soil passages follow."""
+    from types import SimpleNamespace
+
+    def chunk(cid):
+        return SimpleNamespace(chunk_id=cid, text="", metadata={})
+
+    class _ByQuery:
+        def retrieve(self, query, k=5):
+            pool = ["s1", "d1", "s2", "s3"] if "soil" in query else ["d1", "d2", "d3"]
+            return [chunk(c) for c in pool[:k]]
+
+    class _Echo:
+        def generate(self, query, chunks):
+            self.query, self.ids = query, [c.chunk_id for c in chunks]
+            return SimpleNamespace(answer="", citations=[], used_chunk_ids=[])
+
+    gen = _Echo()
+    p = RAGPipeline(retriever=_ByQuery(), generator=gen, default_k=3)
+    out = p.answer("leaf spots", soil_query="soil is dry", soil_observation="the soil is dry")
+    assert [c.chunk_id for c in out.retrieved] == ["d1", "d2", "d3", "s1", "s2"]   # d1 not repeated
+    assert gen.query == "leaf spots. The soil photo shows: the soil is dry."
+    p.answer("leaf spots")
+    assert gen.ids == ["d1", "d2", "d3"] and gen.query == "leaf spots"           # unchanged without soil

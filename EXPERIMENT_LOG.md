@@ -2025,6 +2025,47 @@ always brings soil in, but costs about 1.35 disease passages. Not yet decided: C
 disease passages and **add** the soil top 2 (k = 7). D leaves the disease evidence identical to §6v, so
 with-vs-without soil differs only by the 2 added passages; the cost is a longer prompt.
 
+**Decision (2026-12-30, Ankit): D.** `RAGPipeline.answer(query, soil_query=..., soil_observation=..., soil_k=2)`
+keeps the k disease passages and appends the top 2 NEW passages of a separate soil-clause search; the soil
+observation (e.g. "the soil is waterlogged") is added to the generator's question. Each table reading now
+carries an `observation`. **Note:** after this retrieval test the wet clause was reworded to start with "the
+soil is waterlogged" (same book phrases), so the wet row of the numbers above used the earlier wording.
+
+---
+
+## 6aa. Soil v4 + soil-in-advice: design, before the Colab run (2026-12-30)
+
+**Why a new model.** The old EfficientNet-B0 soil model has moisture/soil-type heads trained on small
+sets with copies and test leaks (§6y), and no stoniness or sieve-based texture head, while the books
+advise on wet, dry, sandy and stony land (§6z). One DINOv2-Base model (same family as the P2 leaf model)
+with 4 heads; each photo trains only the heads it has labels for (masked loss).
+
+| head | classes | data |
+|---|---|---|
+| soil_type | 7 Indian deposits | Phantom-fs, clean split 881/105/96 |
+| moisture | dry / moist / wet | FRDR (dry, moist) + Sirajganj (all three, clean split 914/112/112) |
+| texture | light / medium / heavy | FRDR fines < 12 / 12-35 / ≥ 35 % (93/130/88 soils) |
+| stoniness | low / medium / high | FRDR gravel < 5 / 5-30 / ≥ 30 % (74/130/107 soils) |
+
+FRDR is split **by soil sample** (all photos of one soil in one split), stratified by texture, seed 0:
+218 / 47 / 46 soils = 9,029 / 1,779 / 1,652 photos (checked on the laptop from labels.csv). Only the
+whole-tray photo and the centre crop are used (about 25k files instead of 49.8k: Hub rate limits).
+Training: 12 rounds x 6,000 photos, each data set an equal third; AdamW (backbone 2e-5, heads 1e-3, wd
+0.05), cosine + 5 % warm-up, bf16, batch 64; augmentation crop/flip/rot90 and only ±8 % brightness and
+contrast (colour carries soil type and moisture). Best round = mean of 5 val accuracies. Test with the
+same 5-view TTA as the old numbers, against the old model on the same clean photos (88.54 % / 86.61 %),
+FRDR on both views, a majority-class floor, and the old model's dry-vs-not-dry on FRDR. Class names are
+saved with the weights (`classes.json`) and the engine checks them, so the §6y name drift cannot recur.
+Saved to the NEW private repo `ankit-iiitdmj/iks-soil-v4-dinov2b`; the current soil model is untouched.
+
+**Soil in the advice (option D).** Same Colab run: 17 disease queries x (no soil + wet, dry, sandy,
+stony) = 85 answers with the deployed retrieval and Llama-3.1-8B, saved as they are made. Scoring on the
+laptop afterwards: is a soil passage cited, and does the disease answer change?
+
+Code: `src/soil/dinov2_soil.py`, `tests/soil/test_dinov2_soil.py` (6 pass, incl. the clean-split counts
+and a save/load round trip), `scripts/build_soil_v4_notebook.py` -> `notebooks/soil_v4_training.ipynb`.
+A CPU smoke run (2 train steps, TTA eval, gated scoring) passed. **Results: pending the Colab run.**
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)

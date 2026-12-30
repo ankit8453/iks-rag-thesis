@@ -120,16 +120,38 @@ class RAGPipeline:
             self.default_k,
         )
 
-    def answer(self, query: str, k: int | None = None) -> RAGAnswer:
+    def answer(
+        self,
+        query: str,
+        k: int | None = None,
+        *,
+        soil_query: str | None = None,
+        soil_observation: str | None = None,
+        soil_k: int = 2,
+    ) -> RAGAnswer:
         """Retrieve top-``k`` chunks and ground a generation on them.
 
         Returns the same ``answer / citations / used_chunk_ids /
         retrieved`` shape regardless of which generator is wired in.
+
+        With ``soil_query`` (a clause from data/soil_verse_table.json), the top ``soil_k``
+        passages of a SEPARATE soil search are added after the ``k`` disease passages
+        (EXPERIMENT_LOG §6z, option D): the disease evidence is unchanged, soil is added.
+        ``soil_observation`` (e.g. "the soil is dry") is appended to the question the
+        generator sees, so it knows why the soil passages are there.
         """
         if k is None:
             k = self.default_k
         retrieved = self.retriever.retrieve(query, k=k)
-        gen = self.generator.generate(query, retrieved)
+        gen_query = query
+        if soil_query:
+            have = {c.chunk_id for c in retrieved}
+            extra = [c for c in self.retriever.retrieve(soil_query, k=k + soil_k)
+                     if c.chunk_id not in have][:soil_k]
+            retrieved = list(retrieved) + extra
+            if soil_observation:
+                gen_query = f"{query}. The soil photo shows: {soil_observation}."
+        gen = self.generator.generate(gen_query, retrieved)
         return RAGAnswer(
             answer=getattr(gen, "answer", ""),
             citations=list(getattr(gen, "citations", []) or []),

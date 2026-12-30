@@ -33,6 +33,7 @@ def test_every_phrase_is_verbatim_in_its_passage() -> None:
 def test_clause_only_where_the_books_speak() -> None:
     for r in TABLE["readings"]:
         assert (r["clause"] is None) == (not r["book_phrases"]), r["value"]
+        assert (r["clause"] is None) == (not r.get("observation")), r["value"]
 
 
 def test_each_head_lists_every_class_once() -> None:

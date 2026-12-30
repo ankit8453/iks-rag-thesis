@@ -4,13 +4,15 @@
     "status": "Built 2026-12-30 by Ankit + Claude. No external expert review. Rule (same as the symptom table): a phrase is listed ONLY if it occurs verbatim in the cited corpus passage; tests/data/test_soil_verse_table.py checks this against corpus/chunks.",
     "interpretation": "A photo shows the soil's CURRENT state; the texts classify LAND by its water regime (arid / marshy / ordinary) and warn against excess watering. Mapping a very wet photo to the excess-watering and marshy-land passages, and a dry photo to the arid-land passages, is our reading, not the texts'. State it as such.",
     "not_addressed": "Clayey / heavy soil: no farming passage in the 7 books (clay appears only in Brihat Samhita ch.54 well-digging and in NITI recipes). Soil colour: almost every mention is a groundwater sign in the well-finding chapters (Vishvavallabha 1A-1E, Upavanavinoda 82-149, Vrikshayurveda 296-321), not farming advice, so colour drives no clause. Saline soil is discussed (Vishvavallabha 3.1-15, Vrikshayurveda 1.1c) but no image dataset exists: future work.",
-    "query_rule": "final query = disease query from data/disease_symptom_table.json + '; ' + soil clause(s), only for soil heads whose confidence passes the gate. Readings with clause = null add nothing."
+    "observation_rule": "observation = what the photo shows, in plain words; appended to the question the generator sees (RAGPipeline.answer soil_observation). The clause is used only for the separate soil search.",
+    "query_rule": "retrieval (EXPERIMENT_LOG 6z, option D) = the 5 passages of the disease query (data/disease_symptom_table.json) + the top 2 new passages of a separate search with the soil clause, only for a soil head whose confidence passes the gate. Readings with clause = null add nothing. Appending the clause to the disease query was tested and rejected (6z)."
   },
   "readings": [
     {
       "head": "moisture",
       "value": "wet",
-      "clause": "the soil is waterlogged from excessive watering; in marshy land watering should be restricted",
+      "observation": "the soil is waterlogged",
+      "clause": "the soil is waterlogged; excessive watering; in marshy land watering should be restricted",
       "book_phrases": [
         {"phrase": "In marshy land, watering should be restricted to only once in five days", "book_id": "vrikshayurveda", "chapter": "full", "verse": "110-125", "cite": "Vrikshayurveda 110-125"},
         {"phrase": "Tender plants suffering from excess watering", "book_id": "vrikshayurveda", "chapter": "full", "verse": "207-222", "cite": "Vrikshayurveda 207-222"},
@@ -22,6 +24,7 @@
     {
       "head": "moisture",
       "value": "dry",
+      "observation": "the soil is dry",
       "clause": "the soil is dry; newly planted trees in arid land should be watered every morning and evening",
       "book_phrases": [
         {"phrase": "Newly planted trees in arid land should be watered every morning and evening", "book_id": "vrikshayurveda", "chapter": "full", "verse": "93-109", "cite": "Vrikshayurveda 93-109"},
@@ -33,6 +36,7 @@
       "head": "texture",
       "value": "light",
       "definition": "FRDR fines (passing 0.08 mm) < 12%",
+      "observation": "the soil is sandy",
       "clause": "the soil is sandy; sandy land for planting trees",
       "book_phrases": [
         {"phrase": "that which is sandy is poisonous for planting trees", "book_id": "vishvavallabha", "chapter": "3", "verse": "1-15", "cite": "Vishvavallabha 3.1-15"},
@@ -47,6 +51,7 @@
       "head": "stoniness",
       "value": "high",
       "definition": "gravel >= 30%",
+      "observation": "the soil is full of stones and gravel",
       "clause": "the soil is full of stones and gravel; land with abundance of stones and gravel is unfit for growing trees",
       "book_phrases": [
         {"phrase": "abundance of stones, ant hills, holes, and gravel", "book_id": "vrikshayurveda", "chapter": "full", "verse": "18-37", "cite": "Vrikshayurveda 18-37"},
