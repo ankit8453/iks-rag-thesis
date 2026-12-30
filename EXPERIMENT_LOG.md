@@ -2072,6 +2072,25 @@ download failed. Fix: `download_frdr` (one plain `resolve` GET per file, paced a
 skips files already on disk). Pasted into the running session; the re-run resumed (830 files skipped)
 at about 16 min for the rest.
 
+**Result, Part A (Colab L4, 2026-12-30), test sets with 5-view TTA:**
+
+| test | old EfficientNet-B0 | **v4 DINOv2-B** | majority floor |
+|---|---|---|---|
+| Phantom-fs soil type (clean test, 96) | 88.54 % | **91.67 %** | — |
+| Sirajganj moisture (clean test, 112) | 86.61 % | **96.43 %** | — |
+| FRDR moisture, dry vs not-dry (46 unseen soils, 1,652 photos) | 49.88 % | **96.07 %** (crop 98.37 %) | 50.12 % |
+| FRDR texture light/medium/heavy | no head | **80.99 %** (crop 79.60 %) | 44.13 % |
+| FRDR stoniness low/medium/high | no head | **66.16 %** (crop 54.00 %) | 35.29 % |
+
+**Reading:** v4 beats the old model on both old clean tests (+3.1 pp soil type = 3 photos; +9.8 pp
+moisture = 11 photos). On unseen FRDR soils the old moisture head is useless: 49.88 % = 1 - majority, i.e.
+it gives every FRDR photo the same class. Texture and stoniness are well above the floor, but stoniness
+is the weakest head and drops on the centre crop (stones are spread over the tray, the crop sees fewer),
+so the app should show stoniness only above a confidence gate (gate/coverage table in
+`results/soil_v4_test.json` once the zip arrives). Caveat: FRDR test = 46 soils; photos of one soil are
+correlated, so the effective n is far below 1,652. Model: `ankit-iiitdmj/iks-soil-v4-dinov2b`.
+Part B (85 answers): pending.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
