@@ -1,0 +1,56 @@
+[
+ {
+  "label": "OURS disease: DINOv2-L @448 (1 model)",
+  "params_M": 304.4,
+  "gflops": 723.6,
+  "cpu_ms": 4149
+ },
+ {
+  "label": "DINOv2-L @518 (El Karch, Goz part)",
+  "params_M": 304.4,
+  "gflops": 1013.6,
+  "cpu_ms": 6045
+ },
+ {
+  "label": "DINOv2-L @224",
+  "params_M": 304.4,
+  "gflops": 162.0,
+  "cpu_ms": 994
+ },
+ {
+  "label": "ViT-L/16 @512 (~DINOv3-L @518, El Karch part)",
+  "params_M": 304.2,
+  "gflops": 724.0,
+  "cpu_ms": 4126
+ },
+ {
+  "label": "CLIP ViT-L/14 @224 (TGDA-CLIP; El Karch part)",
+  "params_M": 303.2,
+  "gflops": 162.0,
+  "cpu_ms": 1122
+ },
+ {
+  "label": "OURS soil: DINOv2-B @224 x 5 views",
+  "params_M": 86.6,
+  "gflops": 231.6,
+  "cpu_ms": 1884
+ },
+ {
+  "label": "DINOv2-B @224 (1 view)",
+  "params_M": 86.6,
+  "gflops": 46.3,
+  "cpu_ms": 387
+ },
+ {
+  "label": "EfficientNet-B3 @300 (Sapkota)",
+  "params_M": 12.2,
+  "gflops": 3.7,
+  "cpu_ms": 127
+ },
+ {
+  "label": "ConvNeXt-Tiny @224 (Sapkota)",
+  "params_M": 28.6,
+  "gflops": 8.9,
+  "cpu_ms": 127
+ }
+]

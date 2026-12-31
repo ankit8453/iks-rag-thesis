@@ -2226,6 +2226,37 @@ the MVPDR ViT-L/14 ablation came from page summaries, so check them in the PDFs 
 top-1 / 78.66 macro-F1 (one run; 5-run mean pending). With 236 test images the 95 % CI is about ±5 pp, so a
 1–2 pp edge is "on par / slightly above", not a proven win.
 
+**How they got their numbers (methods check 2026-12-31; some items from page summaries, check before citing).**
+Dr. Pandey's idea was that the others gain from heavy augmentation. For the three strongest papers **this is
+not true**: TGDA-CLIP (frozen CLIP-L + adapters, 224 px), Göz (10 frozen backbones + linear probe) and El
+Karch (3 frozen backbones) use **no augmentation**. Sapkota uses ordinary flips/rotation/jitter/blur
+(+RandAugment). **We use more** (crop/flip/jitter + leaf-crop/background swap) **and** full fine-tuning.
+So the honest fairness argument is not "they augmented more" but: (1) **same-protocol check, already done
+in Phase 1**: their frozen DINOv2-L + CLIP-L recipe on our split gave a 5-run mean of 76.86 vs their 76.97, so
+we reproduce them, and our fine-tune adds about +3; (2) only Göz and we check train/test near-duplicates
+(we report 82.21 without them); (3) none of them tests for a background shortcut (ours: all leaves hidden
+31.4 %, leaves only 80.1 %, Grad-CAM energy in leaf boxes 89 %); (4) TGDA-CLIP picks hyper-parameters on
+the test set for its main dataset (PlantDoc validation not stated); we carve validation from train.
+**Compute.** Training: ours is heavier (full FT, DINOv2-L at 448 px, ~2 h on L4) than frozen probes (5–20 min
+feature extraction per backbone). Inference: ours runs 1 backbone; El Karch 3 (289 ms/img on RTX 3070), Göz
+10 (1,518 GFLOPs/img), Sapkota 2 CNNs + 2 multimodal LLMs, TGDA-CLIP 1 (440 M params, 1.08 ms/img on RTX 4090).
+**Measured 2026-12-31** (laptop, random weights = architecture only; FLOPs = 2×MACs via torch
+FlopCounterMode, eager attention, batch 1; `results/compute_per_photo.json`):
+
+| Model / paper | Params | GFLOPs/photo | Laptop CPU ms/photo |
+|---|---|---|---|
+| **Ours, disease: DINOv2-L @448** | 304 M | **724** | 4,149 |
+| El Karch: DINOv2-L @518 + DINOv3-L (≈ViT-L/16 @512) + CLIP-L @224 | ~912 M | **~1,900** | ~11,300 |
+| Göz: 10 frozen backbones (their Table 2) | 1,867 M | **1,518** | not run |
+| TGDA-CLIP: CLIP-L @224 + adapters (their 440 M) | 440 M | **~162** | ~1,120 |
+| Sapkota: EffNet-B3 @300 + ConvNeXt-T @224 (+ 2 multimodal LLMs, not counted) | 41 M + LLMs | 12.6 + LLMs | 254 + LLMs |
+| DINOv2-L @224 (what a 224 px version of ours would cost) | 304 M | 162 | 994 |
+| Ours, soil: DINOv2-B @224 × 5 views (1 view 46 GFLOPs) | 87 M | 232 | 1,884 |
+
+Ours is ~2.1–2.6× cheaper per photo than the fusion papers but ~4.5× dearer than TGDA-CLIP. A 224 px
+version of our model would cost the same as TGDA-CLIP (and 9–12× less than the fusion papers); its accuracy is
+unknown (not trained). Retrieval and LLM time per answer: not measured yet.
+
 ## 6ad. Leaf guardrail: why it refused real leaves, and candidate fixes (2026-12-31)
 
 **Why.** The full app check (§6ab) stopped 2 of 3 real leaf photos at the guardrail (rembg foreground 6 % and
