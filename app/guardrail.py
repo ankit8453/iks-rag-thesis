@@ -6,20 +6,19 @@ Two implementations, picked by ``HAS_NO_LEAF_CLASS`` in ``app.config``:
   reject class; we trust its prediction. If the top-1 label is
   ``no_leaf``, reject.
 
-* **Fallback (OLD Phase 5, 27 classes)** — best-effort: run
-  ``src.disease.segment.segment(image, style="field")`` and reject when
-  the leaf foreground fraction is outside ``[LEAF_FOREGROUND_MIN,
-  LEAF_FOREGROUND_MAX]``. This catches the common failure modes
-  (uploads of soil, sky, full landscape, full close-up of a tomato)
-  without false-rejecting normal leaf photos.
+* **Fallback (OLD Phase 5, 27 classes)** — reject when less than
+  ``LEAF_GREEN_MIN`` of the photo is green (see :func:`green_fraction`).
+  Measured on 236 official PlantDoc test photos vs 208 soil photos
+  (``scripts/guardrail_eval.py``, EXPERIMENT_LOG §6ad): green >= 5 % passes
+  232/236 leaves and refuses 200/208 soil photos. The earlier rembg
+  foreground band (8-92 %) passed only 197/236 leaves (busy field photos
+  segment to ~0 % foreground) and refused 191/208 soil photos.
 
 Both paths return ``(is_leaf: bool, reason: str)``. ``reason`` is human-
 readable; the Streamlit handler shows it to the user when ``is_leaf`` is
 False.
 
-This module is import-safe: it touches no GPU, model weight, or HF Hub
-at import. The fallback path imports ``src.disease.segment`` lazily so
-test stubs can monkey-patch it without paying for ``rembg`` import.
+This module is import-safe: it touches no GPU, model weight, or HF Hub.
 """
 
 from __future__ import annotations
@@ -41,14 +40,25 @@ _LOGGER = get_logger(__name__)
 NO_LEAF_CLASS_NAME: str = "no_leaf"
 
 
+def green_fraction(image: Any) -> float:
+    """Share of pixels that are clearly green (G > R, G > B and G exceeds
+    max(R, B) by more than 8), on a 256x256 RGB resize."""
+    import numpy as np
+    from PIL import Image
+
+    if not isinstance(image, Image.Image):
+        image = Image.fromarray(np.asarray(image))
+    a = np.asarray(image.convert("RGB").resize((256, 256))).astype(np.int16)
+    r, g, b = a[..., 0], a[..., 1], a[..., 2]
+    return float(((g > r) & (g > b) & (g - np.maximum(r, b) > 8)).mean())
+
+
 def is_leaf(
     image: Any,
     *,
     has_no_leaf_class: bool,
     disease_engine: "DiseaseInferenceEngine | None" = None,
-    foreground_min: float = 0.08,
-    foreground_max: float = 0.92,
-    segment_style: str = "field",
+    green_min: float = 0.05,
 ) -> tuple[bool, str]:
     """Return ``(is_leaf, reason)`` for an uploaded image.
 
@@ -61,17 +71,13 @@ def is_leaf(
         ``True`` when ``disease_engine`` has a native ``no_leaf`` class
         (Phase 5-R). When ``True``, ``disease_engine`` MUST be supplied
         and is consulted directly. When ``False``, ``disease_engine`` is
-        ignored and the segmentation fallback runs.
+        ignored and the green-pixel fallback runs.
     disease_engine
         Required when ``has_no_leaf_class`` is True. Pass-through to its
         ``.predict(image)`` method; we read ``prediction.class_name``.
-    foreground_min, foreground_max
-        Accepted leaf-foreground band for the fallback path. Outside this
-        band the upload is rejected. Defaults match
-        ``app.config.LEAF_FOREGROUND_{MIN,MAX}``.
-    segment_style
-        ``"field"`` (rembg/U2Net — for cluttered uploads) or ``"lab"``.
-        Forwarded to ``src.disease.segment.segment``.
+    green_min
+        Fallback path: minimum green-pixel fraction to accept the upload.
+        Default matches ``app.config.LEAF_GREEN_MIN``.
 
     Returns
     -------
@@ -95,31 +101,16 @@ def is_leaf(
         return True, ""
 
     # ------------------------------------------------------------- #
-    # Fallback path — segmentation-based foreground check.
+    # Fallback path — green-pixel check.
     # ------------------------------------------------------------- #
-    from src.disease.segment import segment  # local import
-
-    seg = segment(image, style=segment_style)
-    frac = float(seg.foreground_fraction)
-    if frac < foreground_min:
-        _LOGGER.info(
-            "Guardrail (fallback): rejected, foreground=%.2f < %.2f",
-            frac, foreground_min,
-        )
+    frac = green_fraction(image)
+    if frac < green_min:
+        _LOGGER.info("Guardrail (fallback): rejected, green=%.3f < %.2f", frac, green_min)
         return False, (
-            f"No clear leaf foreground detected "
-            f"(foreground was {frac:.0%} of the image)."
-        )
-    if frac > foreground_max:
-        _LOGGER.info(
-            "Guardrail (fallback): rejected, foreground=%.2f > %.2f",
-            frac, foreground_max,
-        )
-        return False, (
-            f"The upload looks like a single solid surface, not a leaf "
-            f"on a background (foreground was {frac:.0%} of the image)."
+            f"This does not look like a leaf photo "
+            f"(only {frac:.0%} of the image is green)."
         )
     return True, ""
 
 
-__all__ = ["NO_LEAF_CLASS_NAME", "is_leaf"]
+__all__ = ["NO_LEAF_CLASS_NAME", "green_fraction", "is_leaf"]

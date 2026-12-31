@@ -184,17 +184,11 @@ DEFAULT_TEMPERATURE: float = 0.2
 # Guardrail tuning
 # --------------------------------------------------------------------- #
 
-#: Acceptable leaf-foreground range when ``HAS_NO_LEAF_CLASS`` is False.
-#: Outside [8%, 92%] the segmentation almost certainly failed and the
-#: upload is rejected as "doesn't look like a leaf photo". Wider than
-#: ``src.disease.segment``'s [5%, 95%] QC band to be USER-friendly: only
-#: REALLY obvious non-leaf uploads get blocked.
-LEAF_FOREGROUND_MIN: float = 0.08
-LEAF_FOREGROUND_MAX: float = 0.92
-
-#: Segmentation style for the fallback guardrail. PlantDoc-style cluttered
-#: uploads need rembg/U2Net, not the lab-classical pipeline.
-GUARDRAIL_SEGMENT_STYLE: str = "field"
+#: Minimum green-pixel fraction when ``HAS_NO_LEAF_CLASS`` is False
+#: (``app.guardrail.green_fraction``). 5 % passes 232/236 official PlantDoc
+#: test photos and refuses 200/208 soil photos (EXPERIMENT_LOG §6ad);
+#: results are flat for 2-10 %.
+LEAF_GREEN_MIN: float = 0.05
 
 
 # --------------------------------------------------------------------- #
@@ -311,11 +305,9 @@ __all__ = [
     "DEFAULT_TOP_K",
     "DISCLAIMER",
     "DISEASE_MODEL_REPO",
-    "GUARDRAIL_SEGMENT_STYLE",
     "HAS_NO_LEAF_CLASS",
     "HEALTHY_CLASSES",
-    "LEAF_FOREGROUND_MAX",
-    "LEAF_FOREGROUND_MIN",
+    "LEAF_GREEN_MIN",
     "LLM_MODEL_NAME",
     "MODEL_NOTE",
     "NOT_A_LEAF_MESSAGE",

@@ -99,8 +99,7 @@ def main() -> int:
         md.append(f"## {true_leaf} + {soil_truth}\n")
 
         ok, reason = is_leaf(leaf, has_no_leaf_class=C.HAS_NO_LEAF_CLASS, disease_engine=bundle.disease_engine,
-                             foreground_min=C.LEAF_FOREGROUND_MIN, foreground_max=C.LEAF_FOREGROUND_MAX,
-                             segment_style=C.GUARDRAIL_SEGMENT_STYLE)
+                             green_min=C.LEAF_GREEN_MIN)
         row["guardrail_ok"] = bool(ok)
         if not ok:
             row["stopped"] = f"guardrail: {reason}"

@@ -315,9 +315,7 @@ if analyze and leaf_file is not None and (quick or soil_file is not None):
         ok, reason = is_leaf(
             leaf_img, has_no_leaf_class=app_config.HAS_NO_LEAF_CLASS,
             disease_engine=bundle.disease_engine,
-            foreground_min=app_config.LEAF_FOREGROUND_MIN,
-            foreground_max=app_config.LEAF_FOREGROUND_MAX,
-            segment_style=app_config.GUARDRAIL_SEGMENT_STYLE,
+            green_min=app_config.LEAF_GREEN_MIN,
         )
     if not ok:
         st.markdown(f'<div class="glass glass-bad">🚫 {app_config.NOT_A_LEAF_MESSAGE}<br>'

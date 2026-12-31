@@ -4,11 +4,10 @@ Two paths in ``app.guardrail.is_leaf``:
 
 * Native: ``HAS_NO_LEAF_CLASS=True`` — the disease model's own
   ``no_leaf`` class drives the verdict.
-* Fallback: ``HAS_NO_LEAF_CLASS=False`` — segmentation foreground
-  fraction must sit in the accept band.
+* Fallback: ``HAS_NO_LEAF_CLASS=False`` — at least ``green_min`` of the
+  photo must be green (EXPERIMENT_LOG §6ad).
 
-Tests stub both surfaces (engine.predict / segment.segment) so no GPU /
-HF Hub / rembg dependency leaks into pytest.
+The engine is stubbed; the green check needs no model, GPU or HF Hub.
 """
 
 from __future__ import annotations
@@ -79,92 +78,68 @@ def test_native_requires_engine() -> None:
 
 
 # --------------------------------------------------------------------- #
-# Fallback path — segmentation-based
+# Fallback path — green-pixel check
 # --------------------------------------------------------------------- #
 
 
-@dataclass
-class _FakeSegResult:
-    foreground_fraction: float
-    mask: Any = None
-    flagged_as_failure: bool = False
-    method: str = "test"
+def _half_green(green_share: float) -> Image.Image:
+    """Brown soil-coloured image whose top ``green_share`` rows are leaf green."""
+    a = np.zeros((100, 100, 3), dtype=np.uint8)
+    a[...] = (120, 85, 55)                       # soil brown
+    a[: int(round(green_share * 100))] = (60, 140, 40)
+    return Image.fromarray(a)
 
 
-def _patch_segment(monkeypatch: pytest.MonkeyPatch, fraction: float) -> None:
-    """Stub ``src.disease.segment.segment`` to return a fixed fraction."""
+def test_green_fraction_counts_green_rows() -> None:
+    from app.guardrail import green_fraction
 
-    def _fake_segment(image: Any, style: str = "field") -> _FakeSegResult:
-        return _FakeSegResult(foreground_fraction=fraction)
-
-    monkeypatch.setattr(
-        "src.disease.segment.segment", _fake_segment, raising=True,
-    )
+    assert green_fraction(_half_green(0.0)) == 0.0
+    assert green_fraction(_half_green(0.30)) == pytest.approx(0.30, abs=0.02)
+    assert green_fraction(Image.new("RGB", (64, 64), (60, 140, 40))) == 1.0
 
 
-def test_fallback_rejects_when_foreground_too_small(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """Sky / soil / empty-frame uploads have <5% leaf foreground."""
+def test_green_fraction_ignores_grey_and_faint_green() -> None:
+    """Grey sky / grey-green dust (G only a little above R, B) is not leaf green."""
+    from app.guardrail import green_fraction
+
+    assert green_fraction(Image.new("RGB", (64, 64), (128, 128, 128))) == 0.0
+    assert green_fraction(Image.new("RGB", (64, 64), (100, 106, 100))) == 0.0
+
+
+def test_fallback_rejects_soil_photo() -> None:
     from app.guardrail import is_leaf
 
-    _patch_segment(monkeypatch, fraction=0.02)
-    img = Image.new("RGB", (64, 64), (200, 200, 220))
-    ok, reason = is_leaf(
-        img, has_no_leaf_class=False,
-        foreground_min=0.08, foreground_max=0.92,
-    )
+    ok, reason = is_leaf(_half_green(0.0), has_no_leaf_class=False, green_min=0.05)
     assert ok is False
-    assert "foreground" in reason.lower()
+    assert "green" in reason.lower()
 
 
-def test_fallback_rejects_when_foreground_too_large(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """A flat single-color upload segments as ~100% foreground — bad."""
+def test_fallback_accepts_leaf_in_busy_photo() -> None:
+    """The §6ad failure: a leaf filling only part of a cluttered frame must pass."""
     from app.guardrail import is_leaf
 
-    _patch_segment(monkeypatch, fraction=0.98)
-    img = Image.new("RGB", (64, 64), (50, 80, 30))
-    ok, reason = is_leaf(
-        img, has_no_leaf_class=False,
-        foreground_min=0.08, foreground_max=0.92,
-    )
-    assert ok is False
-    assert "single solid surface" in reason.lower() or "foreground" in reason.lower()
-
-
-def test_fallback_accepts_normal_leaf(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """40% leaf foreground sits squarely in the accept band."""
-    from app.guardrail import is_leaf
-
-    _patch_segment(monkeypatch, fraction=0.40)
-    img = Image.new("RGB", (64, 64), (50, 200, 80))
-    ok, reason = is_leaf(
-        img, has_no_leaf_class=False,
-        foreground_min=0.08, foreground_max=0.92,
-    )
+    ok, reason = is_leaf(_half_green(0.20), has_no_leaf_class=False, green_min=0.05)
     assert ok is True
     assert reason == ""
 
 
-def test_fallback_ignores_engine_argument(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
+def test_fallback_threshold_edge() -> None:
+    from app.guardrail import is_leaf
+
+    assert is_leaf(_half_green(0.03), has_no_leaf_class=False, green_min=0.05)[0] is False
+    assert is_leaf(_half_green(0.07), has_no_leaf_class=False, green_min=0.05)[0] is True
+
+
+def test_fallback_ignores_engine_argument() -> None:
     """When ``has_no_leaf_class`` is False the engine is never consulted —
     a passed-in engine that would crash on call must not block the path."""
     from app.guardrail import is_leaf
-
-    _patch_segment(monkeypatch, fraction=0.35)
 
     class _ExplodingEngine:
         def predict(self, *_a: Any, **_kw: Any) -> Any:  # pragma: no cover
             raise AssertionError("fallback path must not call engine.predict")
 
-    img = Image.new("RGB", (64, 64), (30, 180, 40))
     ok, _ = is_leaf(
-        img, has_no_leaf_class=False, disease_engine=_ExplodingEngine(),
+        _half_green(0.40), has_no_leaf_class=False, disease_engine=_ExplodingEngine(),
     )
     assert ok is True

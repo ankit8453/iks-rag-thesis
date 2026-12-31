@@ -2207,7 +2207,38 @@ healthy-vs-diseased, YOLO-crop top-1, all-leaves-hidden and leaves-only. Laptop 
 fake images: one seed trains, is scored, uploads `seed_1.json` + probs, a finished seed is skipped, and the
 summary cell reproduces run 1's numbers from HF. Expected cost: ~1.5 h per seed on L4, ~6 h total.
 **Result: pending.**
-Part B (85 answers): pending.
+
+## 6ad. Leaf guardrail: why it refused real leaves, and candidate fixes (2026-12-31)
+
+**Why.** The full app check (§6ab) stopped 2 of 3 real leaf photos at the guardrail (rembg foreground 6 % and
+0 %, below the 8 % floor). **Test** (`scripts/guardrail_eval.py`, laptop, free, 14 min): 236 official PlantDoc
+test photos (must pass) vs 208 soil photos (Phantom-fs 96 + Sirajganj 112 clean test; must be refused).
+Per photo: rembg foreground fraction, YOLO leaf-detector max confidence, and the green-pixel fraction
+(G > R, G > B, G − max(R,B) > 8, on a 256×256 resize). Per-photo numbers in `results/guardrail_eval.json`.
+
+| Rule | Leaves passed | Soil refused |
+|---|---|---|
+| current: rembg 8–92 % | 197/236 (83.5 %) | 191/208 (91.8 %) |
+| YOLO ≥ 0.10 (app's crop setting) | 236/236 | 33/208 (15.9 %) |
+| YOLO ≥ 0.55 | 170/236 (72.0 %) | 135/208 (64.9 %) |
+| rembg OR YOLO ≥ 0.85 | 206/236 | 176/208 |
+| green ≥ 5 % alone | 232/236 (98.3 %) | 200/208 (96.2 %) |
+| rembg OR green ≥ 5 % | 236/236 (100 %) | 187/208 (89.9 %) |
+
+**Findings.** All 39 refused leaves fail on the low side (rembg finds almost no foreground in busy field
+photos). YOLO cannot be the guardrail: it fires on soil as readily as on leaves (soil median 0.39, 90th
+percentile 0.84). The green-pixel cue separates the two far better; results are flat for thresholds
+2–10 %, so the 5 % choice is not knife-edge. **Caveat:** threshold picked on these same photos (no held-out
+set); negatives are soil only (no people, objects, etc.); very brown diseased leaves are the expected misses.
+**Decision (Ankit, 2026-12-31): green ≥ 5 % alone**, better than the old check on both counts and no rembg
+needed at the guardrail. Implemented: `app.guardrail.green_fraction` + `is_leaf(..., green_min=)`;
+`app/config.py` `LEAF_GREEN_MIN = 0.05` replaces `LEAF_FOREGROUND_MIN/MAX` and `GUARDRAIL_SEGMENT_STYLE`;
+the app and `scripts/app_full_check.py` updated; fallback tests rewritten on real pixel images (85 app/soil
+tests pass). The 3 full-app-check leaves now pass (green 69 %, 37 %, 81 %; the 2 that were refused had rembg
+6 % and 0 %). The 4 leaves still refused: an apple-scab photo (1.5 % green), a blueberry and a cherry stock
+photo (blue/red-tinted, ~0 %), a septoria close-up (1.1 %). Green values for all 444 photos were added to
+`results/guardrail_eval.json` from the same-formula scratch run (no 14-min re-run); the script now computes
+them too.
 
 ---
 

@@ -59,12 +59,12 @@ def test_dropdowns_non_empty() -> None:
     )
 
 
-def test_guardrail_band_sane() -> None:
-    """Fallback guardrail uses [MIN, MAX] as the accept band. Sanity:
-    MIN < MAX and both in (0, 1)."""
+def test_guardrail_green_min_sane() -> None:
+    """Fallback guardrail needs at least LEAF_GREEN_MIN of the photo green;
+    §6ad measured 2-10 % as the flat, safe range."""
     from app import config
 
-    assert 0.0 < config.LEAF_FOREGROUND_MIN < config.LEAF_FOREGROUND_MAX < 1.0
+    assert 0.02 <= config.LEAF_GREEN_MIN <= 0.10
 
 
 def test_default_strategy_is_symptom_table() -> None:
