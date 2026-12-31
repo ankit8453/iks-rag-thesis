@@ -2289,6 +2289,23 @@ photo (blue/red-tinted, ~0 %), a septoria close-up (1.1 %). Green values for all
 `results/guardrail_eval.json` from the same-formula scratch run (no 14-min re-run); the script now computes
 them too.
 
+## 6ae. Disease model at 224 px, one run, BEFORE the 5 runs (decided 2026-12-31)
+
+**Why.** §6ac: our accuracy lead over the latest papers is small (79.66 vs Göz 78.9 on the same 236 photos), and
+Dr. Pandey wants a clear margin. Compute is where a big margin is possible: at 224 px our model costs 162
+GFLOPs per photo (= TGDA-CLIP; 9-12× less than the fusion papers) instead of 724. Ankit: run the 224 px
+check first, then decide which size the 5 runs use (no Colab time spent on 5 runs of the wrong size).
+**Design.** `notebooks/vision_v2_224.ipynb` (builder `scripts/build_vision_224_notebook.py`, which reuses the
+5-run builder's cells so the recipe is identical). Only changes: FT_RES 448 → 224 (train crop and test resize),
+one seed = 42 (run 1's seed, so the same train/val split), NEW private repo `ankit-iiitdmj/iks-disease-v2-224`,
+and a last cell that compares with run 1 (448 px) on the same 236 photos: all P2 metrics side by side, paired
+McNemar test (run 1's saved test answers reproduce 79.66, checked on the laptop), and L4 GPU ms per photo
+for both sizes (batch 1, bf16). Expected ~15 min setup + 30-40 min training.
+**Decision rule (proposed):** if 224 px is within ~1 pp of 448 px and McNemar shows no real difference, the 5
+runs and the paper use 224 px (accuracy on par or better, at 9-12× less compute than the fusion papers);
+otherwise the 5 runs stay at 448 px.
+**Result: pending.**
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
