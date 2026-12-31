@@ -44,7 +44,8 @@ if r.returncode != 0:
 os.chdir(REPO_PATH); sys.path.insert(0, REPO_PATH)
 DEPS = ["transformers>=4.44,<4.50", "accelerate>=0.34", "bitsandbytes>=0.44", "sentence-transformers>=3.0",
         "chromadb>=0.5", "rank_bm25>=0.2.2", "datasets>=2.20", "huggingface_hub>=0.24", "pyyaml>=6.0",
-        "pydantic>=2.7", "timm", "ultralytics", "grad-cam", "streamlit"]
+        "pydantic>=2.7", "timm", "ultralytics", "grad-cam", "streamlit",
+        "rembg>=2.0", "onnxruntime>=1.18"]   # leaf guardrail, same as phase10_launch_ui
 r = subprocess.run([sys.executable, "-m", "pip", "install", "-q", *DEPS], capture_output=True, text=True)
 if r.returncode != 0:
     print("\\n".join(r.stdout.splitlines()[-30:])); raise RuntimeError("pip install failed")

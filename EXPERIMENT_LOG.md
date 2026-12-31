@@ -2171,6 +2171,8 @@ stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note
   Colab try 1 (2026-12-31): Cell 2 stopped with HTTP 401 on the private disease repo: the `!python`
   subprocess did not get the HF token from `login()`. Fix: Cell 2 checks the token (`whoami`) and passes it
   as `HF_TOKEN` to the script.
+  Try 2: all models loaded; stopped at the leaf guardrail (`rembg` not installed). Fix: install
+  `rembg>=2.0` + `onnxruntime>=1.18`, as the app's launch notebook does.
 Part B (85 answers): pending.
 
 ---
