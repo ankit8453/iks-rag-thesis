@@ -55,6 +55,12 @@ print("GPU:", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "n
 assert torch.cuda.is_available(), "Use a GPU runtime (T4 is enough)\""""),
     md("## Cell 2: run the check (progress is printed per pair)"),
     code("""\
+import os
+from huggingface_hub import HfApi, get_token
+tok = get_token()
+assert tok, "No HF token: re-run login() from Cell 1 and paste your token"
+print("HF user:", HfApi().whoami(token=tok)["name"])   # fails here if the token is wrong
+os.environ["HF_TOKEN"] = tok    # the script runs as a separate process; hand it the token (401 otherwise)
 !python -u scripts/app_full_check.py"""),
     md("## Cell 3: download the results"),
     code("""\

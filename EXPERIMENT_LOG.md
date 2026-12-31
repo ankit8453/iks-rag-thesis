@@ -2168,6 +2168,9 @@ stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note
   Soil half checked on the laptop: wet 96 % -> 4 book lines + cause line [Vishvavallabha 8.16-26]; dry 97 %;
   FRDR soil 6 -> dry 98 %, sandy 96 %, many stones 98 % (truth: dry, light, high); soil type "not sure"
   on the non-Indian photos except one Black 72 %. **Result: pending the Colab run.**
+  Colab try 1 (2026-12-31): Cell 2 stopped with HTTP 401 on the private disease repo: the `!python`
+  subprocess did not get the HF token from `login()`. Fix: Cell 2 checks the token (`whoami`) and passes it
+  as `HF_TOKEN` to the script.
 Part B (85 answers): pending.
 
 ---
