@@ -2208,6 +2208,24 @@ fake images: one seed trains, is scored, uploads `seed_1.json` + probs, a finish
 summary cell reproduces run 1's numbers from HF. Expected cost: ~1.5 h per seed on L4, ~6 h total.
 **Result: pending.**
 
+**Comparison set (Dr. Pandey 2026-12-31: compare with the 5 latest papers, then present the RAG + soil as the
+add-on).** Web check 2026-12-31; PlantDoc classification, (near-)official split only:
+
+| Paper | Venue | Test imgs | Top-1 | Macro-F1 | Runs | Beyond classifier |
+|---|---|---|---|---|---|---|
+| Zhang et al., TGDA-CLIP (WSDD11), arXiv 2612.05085 | arXiv Dec 2026 (preprint) | official, size not stated | 77.71 ± 0.99 | 76.46 ± 0.83 | 5 | none |
+| Göz, frozen-feature fusion, doi 10.3390/app162010427 | Applied Sciences Oct 2026 | **236 (same as ours)** | 78.9 (early fusion) | 77.3 | 30 subsamples | none |
+| El Karch et al., doi 10.3389/fpls.2026.1860665 | Frontiers Plant Sci Aug 2026 | 268 | 76.97 ± 1.48 (best seed 80.09) | 76.06 ± 1.28 | 5 | none |
+| Sapkota et al., CNN + MLLM, arXiv 2608.24934 | arXiv Sep 2026 (preprint) | 252 (Kaggle v7) | 68.5 | 68.43 | 1 | MLLM text report + treatment, no retrieval/citations/soil |
+| Ghrieb et al., ensemble, doi 10.31449/inf.v50i8.10277 | Informatica Feb 2026 | not stated | 76.19 | 75.03 | not stated | none |
+| (classic) Wei et al., MVPDR, ACM MM 2024 | ACM MM 2024 | official | 77.23 (ViT-L/14) | — | 1 | none |
+
+Not comparable (do not put in the table): AG-Vision 96.97 (own 70/15/15 split, 9 tomato classes); Xiang et al.
+2026 (PlantVillage→PlantDoc cross-domain, 21 classes); Li et al. Dec 2026 (detection mAP). The Göz numbers and
+the MVPDR ViT-L/14 ablation came from page summaries, so check them in the PDFs before citing. Ours: 79.66
+top-1 / 78.66 macro-F1 (one run; 5-run mean pending). With 236 test images the 95 % CI is about ±5 pp, so a
+1–2 pp edge is "on par / slightly above", not a proven win.
+
 ## 6ad. Leaf guardrail: why it refused real leaves, and candidate fixes (2026-12-31)
 
 **Why.** The full app check (§6ab) stopped 2 of 3 real leaf photos at the guardrail (rembg foreground 6 % and
