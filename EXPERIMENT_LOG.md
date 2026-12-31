@@ -2304,6 +2304,10 @@ for both sizes (batch 1, bf16). Expected ~15 min setup + 30-40 min training.
 **Decision rule (proposed):** if 224 px is within ~1 pp of 448 px and McNemar shows no real difference, the 5
 runs and the paper use 224 px (accuracy on par or better, at 9-12× less compute than the fusion papers);
 otherwise the 5 runs stay at 448 px.
+**Where-it-looks check.** This run includes the two leaf tests (all leaves hidden, leaves only; 448 px run 1:
+31.36 / 80.08). It does **not** save the model, so no Grad-CAM is possible from it (missed when the notebook
+was built from the 5-run builder, which skips Grad-CAM). If 224 px is chosen, the 5-run notebook will save one
+seed's model and compute Grad-CAM energy inside the leaf boxes (448 px run 1: 89.3 %).
 **Result: pending.**
 
 ---
