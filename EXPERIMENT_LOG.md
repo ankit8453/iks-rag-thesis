@@ -2185,6 +2185,28 @@ stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note
   from the C-PD era and was never measured on field photos: on a close-up where the leaf fills the frame, or a busy
   field scene, rembg finds no single object. **This is a real app bug: farmers' valid photos would be refused.**
   Not fixed yet (needs Ankit's decision); the wet-soil cause line was therefore not exercised end-to-end (unit-tested).
+
+---
+
+## 6ac. Disease model: 5-run check (decided 2026-12-31, before the run)
+
+**Why.** 79.66 % on the official PlantDoc test is one run; the closest published result (frozen DINOv2-L +
+CLIP-L, Frontiers 2026) is 76.97 ± 1.48 over **5** runs. Ankit chose 5 runs (same protocol as that paper)
+over 3. Caveat for the paper: their "official" test has 268 images, ours 236, so the wording is "higher than
+the best published result on the official split", not "beats it on the identical test".
+**Design.** Run 1 = the existing P2 run (seed 42, same code; results read from `iks-disease-v2-phase2`);
+runs 2-5 = seeds 1-4 in `notebooks/vision_v2_5runs.ipynb` (builder `scripts/build_vision_5runs_notebook.py`).
+The code is copied from `notebooks/vision_v2_phase2.ipynb` (now in the repo; previously only on the Desktop)
+with only these changes: the seed is a parameter (it sets torch/numpy/python RNGs **and** the 90/10 train/val
+split, as SEED did in P2; here the RNG is seeded before the model is built, in P2 just after); Parts A/C/D and
+Grad-CAM are left out; each seed's result + test probabilities go to the NEW private repo
+`ankit-iiitdmj/iks-disease-v2-5runs` at once, and finished seeds are skipped on a re-run. Setup checks stop the
+job if train/test/exact-duplicate counts differ from run 1 (2,340 / 236 / 11); near-duplicates (28, fp16
+features) only warn. Reported: mean ± std (ddof 1) of top-1, top-1 without near-copies, macro-F1,
+healthy-vs-diseased, YOLO-crop top-1, all-leaves-hidden and leaves-only. Laptop CPU test with dinov2-small on
+fake images: one seed trains, is scored, uploads `seed_1.json` + probs, a finished seed is skipped, and the
+summary cell reproduces run 1's numbers from HF. Expected cost: ~1.5 h per seed on L4, ~6 h total.
+**Result: pending.**
 Part B (85 answers): pending.
 
 ---
