@@ -2329,8 +2329,15 @@ difference in top-1**. Macro-F1 is 2.2 pp lower at 224 (single run, so it may be
 show). At 224 px the model leans on the leaf even more (all-leaves-hidden 25.0 vs 31.4). Batch-1 GPU latency
 gains only 1.3× (the GPU is under-used at batch 1); GFLOPs (4.5× fewer) is the hardware-independent number.
 Against the papers: 78.81 = Göz 78.9 (same 236 photos) at ~9× fewer GFLOPs; +1.1 over TGDA-CLIP at the same
-GFLOPs. **Verdict:** by the decision rule (within ~1 pp, McNemar no difference) 224 px qualifies. Which size the
-5 runs use: Ankit's decision, pending.
+GFLOPs. **Verdict:** by the decision rule (within ~1 pp, McNemar no difference) 224 px qualifies.
+**Decision (Ankit, 2026-12-31): 5 runs at 224 px** (option A: for a journal, a clear compute margin at equal
+accuracy beats a 0.8 pp accuracy edge that is noise on 236 photos; 448 px is reported as a one-run comparison;
+fall back to 448 px if the 224 px 5-run macro-F1 comes out clearly below the papers'). Notebook
+`notebooks/vision_v2_5runs_224.ipynb` (builder `scripts/build_vision_5runs_224_notebook.py`, same cells as the
+448 px 5-run notebook, which stays unchanged as the fallback): FT_RES 224, seeds 42 (done, skipped) + 1-4, repo
+`iks-disease-v2-224`; seed 1 saves its model to HF and gets the Grad-CAM leaf check (gradcam_dino + leaf_mask
+copied unchanged from the P2 notebook; laptop CPU test with dinov2-small: 16×16 map, box area 25 % as
+expected). Expected ~2.5 h on L4. **5-run result: pending.**
 
 ---
 
