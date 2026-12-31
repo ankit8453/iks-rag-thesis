@@ -1,0 +1,94 @@
+[
+ {
+  "true_leaf": "Tomato Early blight leaf",
+  "soil_truth": "Sirajganj test photo, true moisture wet (first wet test photo read confidently; 1 earlier wet photo(s) skipped)",
+  "guardrail_ok": false,
+  "stopped": "guardrail: No clear leaf foreground detected (foreground was 6% of the image)."
+ },
+ {
+  "true_leaf": "Corn rust leaf",
+  "soil_truth": "FRDR unseen soil 6: dry, gravel 81 % (high), fines 3 % (light)",
+  "guardrail_ok": true,
+  "leaf_found": true,
+  "pred": "Corn rust leaf",
+  "confidence": 0.98,
+  "correct": true,
+  "query": "rust coloured powdery spots on the leaves, the leaves turn yellow and dry; fungal rust disease of crops and its treatment",
+  "answer": "The retrieved classical-text passages do not contain enough information to answer this question. Please consult a qualified agricultural expert.",
+  "citations": [],
+  "gradcam_png": "app_full_check_gradcam_Corn_rust_leaf.png",
+  "soil_readings": {
+   "soil_type": [
+    "Laterite",
+    0.439
+   ],
+   "moisture": [
+    "dry",
+    0.984
+   ],
+   "texture": [
+    "light",
+    0.962
+   ],
+   "stoniness": [
+    "high",
+    0.979
+   ]
+  },
+  "soil_note": [
+   {
+    "head": "soil_type",
+    "shown": "not sure",
+    "confidence": 0.439,
+    "cites": []
+   },
+   {
+    "head": "moisture",
+    "shown": "dry",
+    "confidence": 0.984,
+    "cites": [
+     "Vrikshayurveda 93-109",
+     "Vrikshayurveda 38-58",
+     "Vishvavallabha 3.1-15"
+    ]
+   },
+   {
+    "head": "texture",
+    "shown": "sandy (light)",
+    "confidence": 0.962,
+    "cites": [
+     "Vishvavallabha 3.1-15",
+     "Kashyapiya Krishisukti sec. 4"
+    ]
+   },
+   {
+    "head": "stoniness",
+    "shown": "many stones / gravel",
+    "confidence": 0.979,
+    "cites": [
+     "Vrikshayurveda 18-37",
+     "Vrikshayurveda 18-37",
+     "Upavanavinoda 31-45",
+     "Upavanavinoda 31-45",
+     "Vishvavallabha 4.1-12",
+     "Kashyapiya Krishisukti sec. 7"
+    ]
+   }
+  ],
+  "cause_link": null,
+  "suitability": {
+   "crop": "Maize (Corn)",
+   "ok": false,
+   "messages": [
+    "Detected moisture **dry** differs from this crop's usual need (moderate).",
+    "Detected texture **coarse** differs from this crop's usual texture (mixed)."
+   ]
+  }
+ },
+ {
+  "true_leaf": "Squash Powdery mildew leaf",
+  "soil_truth": "Sirajganj test photo, true moisture dry",
+  "guardrail_ok": false,
+  "stopped": "guardrail: No clear leaf foreground detected (foreground was 0% of the image)."
+ }
+]

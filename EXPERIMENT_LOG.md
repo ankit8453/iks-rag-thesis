@@ -2173,6 +2173,18 @@ stays exactly as evaluated (Strategy S ignores soil); the soil gets its own note
   as `HF_TOKEN` to the script.
   Try 2: all models loaded; stopped at the leaf guardrail (`rembg` not installed). Fix: install
   `rembg>=2.0` + `onnxruntime>=1.18`, as the app's launch notebook does.
+
+**Result, full app check (Colab T4, 2026-12-31; `results/app_full_check.{md,json}`):**
+* **Corn rust + FRDR unseen stony soil 6:** whole path works. Disease Corn rust 98 % (correct); RAG gives the locked
+  refusal (correct: rust is no_coverage, as in §6v); soil dry 98 % / sandy 96 % / many stones 98 % (all three match
+  the sieve truth), soil type "not sure" 44 %; the note quotes 11 verbatim book lines with citations; crop-soil
+  check flags dry + coarse vs maize's moderate + mixed. Disease Grad-CAM PNG written.
+* **Tomato early blight and Squash powdery mildew: STOPPED at the leaf guardrail** ("No clear leaf foreground",
+  foreground 6 % and 0 %). These are official PlantDoc test photos that P2 classifies correctly (§6v app check, which
+  skipped the guardrail). The guardrail (`app/guardrail.py`, rembg/U2Net salient-object fraction must be 8-92 %) is
+  from the C-PD era and was never measured on field photos: on a close-up where the leaf fills the frame, or a busy
+  field scene, rembg finds no single object. **This is a real app bug: farmers' valid photos would be refused.**
+  Not fixed yet (needs Ankit's decision); the wet-soil cause line was therefore not exercised end-to-end (unit-tested).
 Part B (85 answers): pending.
 
 ---
