@@ -2308,7 +2308,29 @@ otherwise the 5 runs stay at 448 px.
 31.36 / 80.08). It does **not** save the model, so no Grad-CAM is possible from it (missed when the notebook
 was built from the 5-run builder, which skips Grad-CAM). If 224 px is chosen, the 5-run notebook will save one
 seed's model and compute Grad-CAM energy inside the leaf boxes (448 px run 1: 89.3 %).
-**Result: pending.**
+**Result (Colab L4, 2026-12-31; `vision_224.zip` → v224_summary.json, also on HF `iks-disease-v2-224`):**
+
+| Metric (official test, 236) | 448 px (run 1) | 224 px |
+|---|---|---|
+| Top-1 | 79.66 | **78.81** (CI 73.7–83.9) |
+| Top-1 without near-copies (208) | 82.21 | 81.25 |
+| Macro-F1 | 78.66 | 76.45 |
+| Healthy vs diseased | 95.76 | 95.34 |
+| YOLO crop (app pipeline) | 77.12 | 76.27 |
+| All leaves hidden (lower = better) | 31.36 | **25.00** |
+| Only leaves kept | 80.08 | 79.66 |
+| Best val | 79.91 | 82.48 |
+| GFLOPs / photo | 723.6 | **162.0** |
+| L4 ms / photo (batch 1, bf16) | 29.24 | 22.78 |
+| Training time | ~120 min | 30.6 min |
+
+Paired McNemar on the same photos: right only at 448 = 16, right only at 224 = 14, p = 0.86 → **no real
+difference in top-1**. Macro-F1 is 2.2 pp lower at 224 (single run, so it may be seed noise; the 5 runs will
+show). At 224 px the model leans on the leaf even more (all-leaves-hidden 25.0 vs 31.4). Batch-1 GPU latency
+gains only 1.3× (the GPU is under-used at batch 1); GFLOPs (4.5× fewer) is the hardware-independent number.
+Against the papers: 78.81 = Göz 78.9 (same 236 photos) at ~9× fewer GFLOPs; +1.1 over TGDA-CLIP at the same
+GFLOPs. **Verdict:** by the decision rule (within ~1 pp, McNemar no difference) 224 px qualifies. Which size the
+5 runs use: Ankit's decision, pending.
 
 ---
 
