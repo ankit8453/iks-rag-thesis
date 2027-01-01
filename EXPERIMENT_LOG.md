@@ -2445,6 +2445,11 @@ Karch's favourable seed it is a TIE (0.01 apart, different test sets); vs Ghrieb
 Göz's 30 repeats: each trains on a random 80 % of the training photos (whole duplicate groups), validation
 and the 236 test fixed; 78.9 is (by their text) the 30-repeat mean; 74.3-83.5 is a test-resampling 95 % CI,
 not the run spread. No re-run planned for Göz (mean vs mean is already comparable).
+Deeper check (appendix / supplementary / code): TGDA-CLIP links code at github.com/zhangyuli-li/TGDA-CLIP
+-> 404; no appendix or per-seed PlantDoc values (Table 9 = mean only; PlantDoc is their secondary benchmark,
+WSDD11 is their main one). Göz: no supplementary files; Data Availability says "per-repetition results are
+available on request from the corresponding author" (also code + frozen splits on request). So single-run
+numbers for these two exist only by emailing the authors.
 
 ---
 
