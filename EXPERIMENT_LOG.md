@@ -2403,6 +2403,26 @@ best prior 78.9), with ~1/10 the compute of the two closest (Göz, El Karch), pl
 checks none of them run. Margin over Göz is +0.5 top-1 and tied macro-F1 — so claim "best and cheapest",
 never "much better".
 
+
+---
+
+## 6ag. Dr. Pandey's review of the comparison doc (2027-01-01)
+
+Shown `progress_reports/PlantDoc_comparison_Dr_Pandey_1Jan2027.docx`; he said it is good, with these changes:
+1. **Equal runs for every row.** Ghrieb (#4) and FAF-Net (#5) report 1 run while we, TGDA and El Karch report 5.
+   We must re-run their methods 5 times ourselves (same official 236 test) and show 5-run means for all.
+   Also show the single-run view (our best single run 80.08 beats every single-run number).
+2. Paper order: fair comparison first -> Grad-CAM (where the model looks; none of the 5 papers report it) ->
+   RAG + soil as the main novelty (no prior work does this) while the plant phase alone is also highest.
+3. He sent 2 reference papers (Elsevier PII S1574954122001753 and S0168169921005603) for how/what to write.
+4. Then draft the paper following those references and send it to him for review.
+
+Code check (2027-01-01): neither Ghrieb nor FAF-Net has public code. Ghrieb = standard timm models
+(Swin-B, ViT-B, EfficientNetV2-B3) + soft voting -> rebuildable from the paper text. FAF-Net = custom
+EfficientNet-B3 + FFT branch + healthy/diseased auxiliary head -> must be rebuilt from the paper text and
+labelled "our re-implementation". El Karch's 268-photo test: our Phase 1 same-protocol run (frozen DINOv2-L +
+CLIP-L, 5 runs, official 236) = 76.86, usable as their row on the exact 236.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
