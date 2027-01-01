@@ -2337,7 +2337,31 @@ fall back to 448 px if the 224 px 5-run macro-F1 comes out clearly below the pap
 448 px 5-run notebook, which stays unchanged as the fallback): FT_RES 224, seeds 42 (done, skipped) + 1-4, repo
 `iks-disease-v2-224`; seed 1 saves its model to HF and gets the Grad-CAM leaf check (gradcam_dino + leaf_mask
 copied unchanged from the P2 notebook; laptop CPU test with dinov2-small: 16×16 map, box area 25 % as
-expected). Expected ~2.5 h on L4. **5-run result: pending.**
+expected). Expected ~2.5 h on L4.
+
+**5-run result (2027-01-01, L4, official 236 test, mean ± std over seeds 42/1/2/3/4):**
+
+| metric | 224 px 5-run | 448 px run 1 | per seed (42/1/2/3/4) |
+|---|---|---|---|
+| top-1 | **79.41 ± 0.48** (78.81–80.08) | 79.66 | 78.81 / 79.24 / 79.24 / 79.66 / 80.08 |
+| top-1 dedup (208) | 82.02 ± 0.73 | 82.21 | 81.25 / 81.73 / 82.21 / 83.17 / 81.73 |
+| macro-F1 | **77.29 ± 0.67** (76.45–78.02) | 78.66 | 76.45 / 77.33 / 76.78 / 77.85 / 78.02 |
+| healthy vs diseased | 95.09 ± 0.83 | 95.76 | |
+| crop (YOLO leaf) | 77.88 ± 1.42 | 77.12 | |
+| hide_all (lower = better) | 25.68 ± 0.98 | 31.36 | |
+| bg_only | 79.24 ± 1.04 | 80.08 | |
+| best val | 82.05 ± 2.56 | 79.91 | |
+| Grad-CAM energy in leaf boxes (seed 1) | **88.9 %** (box area 69.6 %) | 89.3 % (69.3 %) | |
+| train time / seed | ~30 min | ~120 min | 30.6 / 30.9 / 29.8 / 29.8 / 30.7 |
+
+Reading: very stable (top-1 std 0.48, every seed ≥ 78.81). Against the same-test papers: top-1 79.41 vs
+TGDA-CLIP 77.71 ± 0.99 (+1.7), El Karch 76.97 ± 1.48 (+2.4, their 268-photo test), Göz 78.9 (+0.5, single
+number, must verify in PDF); macro-F1 77.29 vs 76.46 / 76.06 / 77.3 — above two, equal to Göz. Our worst seed
+(78.81) is above the TGDA and El Karch means. Gap is real across seeds but small vs the ±5 pp per-run 95 % CI on
+236 photos, so the paper claim must be "consistently higher at ~1/5–1/10 the compute", not "much higher".
+Where-it-looks: 224 px looks at the leaf as much as 448 px (88.9 vs 89.3 %) and relies less on leaves-hidden
+cues (hide_all 25.7 vs 31.4). Fallback rule (macro-F1 clearly below the papers') NOT triggered → 224 px 5-run
+stays as the headline. Real-photo check of model_seed_1.pt: still to do (memory rule).
 
 ---
 
