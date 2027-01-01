@@ -2365,6 +2365,46 @@ stays as the headline. Real-photo check of model_seed_1.pt: still to do (memory 
 
 ---
 
+## 6af. Deep literature check of PlantDoc classification results (2027-01-01)
+
+**Why:** after the 224 px 5-run (79.41 ± 0.48) Ankit asked whether "we beat the latest papers" is defendable and
+whether the papers were checked deeply. They had not been: the §6ac set came from page summaries, with Göz and
+MVPDR unverified and no systematic search for higher claims. A research agent searched 2023 to Jan 2027
+(arXiv, MDPI, Frontiers, IEEE, Springer, ACM MM, Papers with Code) and read the paper text/PDFs.
+
+**Result: no paper reports > 79.5 % top-1 on the official 236-photo PlantDoc test.** Verified (from paper text):
+
+| paper | top-1 | macro-F1 | test set | runs | model | aug |
+|---|---|---|---|---|---|---|
+| Göz, Appl. Sci. 16(20):10427 (Oct 2026) | 78.9 | 77.3 | official 236 (quoted) | 30 subsamples of 80 % train | 10 frozen FMs 1,867M + LR | none |
+| Zhang TGDA-CLIP, arXiv 2612.05085 | 77.71 ± 0.99 | 76.46 ± 0.83 | "official" (count not given) | 5 | frozen CLIP-L/14 + adapters | none |
+| MVPDR, Wei, ACM MM'24 | **69.90 headline** (77.23 is only an ablation row) | 68.87 | "given standard" | n/s | frozen CLIP | n/s |
+| MVPDR re-run by TGDA paper | 75.25 ± 0.38 | 72.48 | as TGDA | 5 | ViT-L/14 | — |
+| El Karch, Front. Plant Sci. 2026 | 76.97 ± 1.48 | 76.06 | "official" but 2,330/**268** | 5 (best seed 80.09) | frozen DINOv2-L + CLIP-L | n/s |
+| Ghrieb, Informatica 50 (2026) | 76.19 (ensemble, seed 42 only) | 75.03 | "official" but **252** files | 1 (Swin-B alone 73.81 ± 0.69, 3) | Swin-B + ViT-B + EffNetV2 | TrivialAug, Mixup, TTA |
+| Zhao & Sun FAF-Net, Appl. Sci. 16(13):6380 | 74.58 | 72.91 | "official" (size n/s) | 1 | EffNet-B3 + FFT, 10.9M | jitter, CutMix |
+| Sapkota, arXiv 2608.24934 | 68.5 | — | Kaggle 252, 26 cls | 1 | ConvNeXt-T + MLLM | RandAugment |
+
+**Claims above 79.5 % — all not comparable:** Vision Mamba 92.67 (own 7:1:2), ConvGeM-next 92.19 ± 2.58 (own
+70/15/15), AG-Vision 96.97 (9 tomato classes), HVT-XL 87.1 (split never stated), Swin-HViT 81.81 (own split,
+not peer reviewed), PLTransformer 83.47 (validation number, own split, 4× expanded train), DFF-Net 84.3 (13
+classes, excerpt only), STE-CNN 98.87 (no split described), MamSwinNet (F1 79.47, own split), El Karch 80.09 /
+Göz oracle (picked on test). Not locatable: PhytoFormer 81.15, LeafDoc++, AgriVision, DeepLeaf.
+
+**Corrections to §6ac:** (1) MVPDR must be cited as 69.90 (headline) or 75.25 ± 0.38 (TGDA's ViT-L re-run),
+NOT 77.23. (2) Ghrieb is a 252-photo test, El Karch 268 — only Göz confirms exactly 236. (3) Göz trains on 80 %
+subsamples (their Table 1 says 1,859 train + 466 val) — weaker use of training data than ours. (4) A label
+audit (GitHub Sarfarazk2/plant-disease-fm, under review) says ≥ 10 of the 236 test photos contradict their
+filenames → a natural ceiling well below 100 %, worth one sentence in the paper. Ankit still has to read the
+papers he cites (only-cite-read-papers rule).
+
+**Defendable claim:** highest reported multi-run accuracy on the official PlantDoc test (79.41 ± 0.48 vs the
+best prior 78.9), with ~1/10 the compute of the two closest (Göz, El Karch), plus shortcut / dedup / Grad-CAM
+checks none of them run. Margin over Göz is +0.5 top-1 and tied macro-F1 — so claim "best and cheapest",
+never "much better".
+
+---
+
 ## 7. Negative Results (paper ammunition — keep these honest)
 
 A thesis is stronger for documenting what *didn't* work and why.
