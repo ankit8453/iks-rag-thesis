@@ -2423,6 +2423,29 @@ EfficientNet-B3 + FFT branch + healthy/diseased auxiliary head -> must be rebuil
 labelled "our re-implementation". El Karch's 268-photo test: our Phase 1 same-protocol run (frozen DINOv2-L +
 CLIP-L, 5 runs, official 236) = 76.86, usable as their row on the exact 236.
 
+**Re-run notebooks built (2027-01-01):** `notebooks/baseline_ghrieb_5runs.ipynb` and
+`notebooks/baseline_fafnet_5runs.ipynb` (builder `scripts/build_baselines_5runs_notebook.py`). Same official
+split / checks / near-duplicate list / scoring code as our model (cells copied), seeds 42/1/2/3/4, results to
+NEW private repo `iks-baselines-5runs`, resume-safe, paired McNemar vs our per-seed predictions.
+- Ghrieb: every setting quoted from the paper (timm Swin-B/ViT-B/EffNetV2-B3 in21k, 85/15 stratified val,
+  RRC224 + TrivialAugmentWide, Mixup 0.5, Focal 0.25/2, AdamW 5e-5 wd 0.05, warm-up 5 + cosine, max 60 ep,
+  early stop 10 on val loss, DropPath 0.2, batch 16, flip TTA, soft voting). Paper weakness found: the
+  3-model subset was chosen by ablation ON THE TEST SET (their §3.5).
+- FAF-Net: stated settings used as quoted (300 px, jitter 0.2/0.1, RRC 0.75-1, CutMix alpha 1 on RGB only,
+  grey->FFT->|.|->fftshift->log1p->min-max, 3 Conv-BN-ReLU + GAP -> 64 -> linear, f = f_s + alpha*f_f with
+  alpha init 0.1, aux healthy/diseased FC, L = L_cls + 0.2 L_aux, Adam 6e-4, batch 96, 100 ep, best val
+  macro-F1). Unstated -> our choice: conv 1->16->32->64, 3x3, strides 1/2/2 (laptop check: 10.864 M params vs
+  paper 10.866 M; +0.22 G MACs vs paper +0.23 G), CutMix every batch, CE losses, val 10 % stratified, no TTA.
+  74.58 = 176/236, so FAF-Net used exactly the 236 test photos.
+
+**Single-run numbers in the papers (asked by Dr. Pandey; agent re-read the texts):** TGDA-CLIP and Göz give
+no per-run values (means only). El Karch gives one "favourable seed" = 80.09 (their own words: "suggestive
+rather than robust"). Ghrieb 76.19 and FAF-Net 74.58 are single runs. Our best single run = 80.08 -> vs El
+Karch's favourable seed it is a TIE (0.01 apart, different test sets); vs Ghrieb +3.9, FAF-Net +5.5.
+Göz's 30 repeats: each trains on a random 80 % of the training photos (whole duplicate groups), validation
+and the 236 test fixed; 78.9 is (by their text) the 30-repeat mean; 74.3-83.5 is a test-resampling 95 % CI,
+not the run spread. No re-run planned for Göz (mean vs mean is already comparable).
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
