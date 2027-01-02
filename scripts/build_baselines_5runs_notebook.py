@@ -75,13 +75,39 @@ one run, official test (74.58 % = 176 / 236, so the same 236 photos). Here: thei
 """,
 }
 
+HEADER["effb3"] = """\
+# Check: plain EfficientNet-B3 with the FAF-Net paper's recipe (1 run, T4)
+
+Why: our 5-run re-run of FAF-Net gave **66.86 ± 3.58**, far below the paper's single run (**74.58**). The paper
+also reports its plain **EfficientNet-B3 baseline: 69.49 % / macro-F1 68.18** (their Table 2, "Baseline":
+no CutMix, no FFT, no auxiliary head). If this notebook gets about 69.5 with the same recipe, our data
+pipeline and training code are right, and the FAF-Net gap comes from their run, not from our code.
+
+| Setting | Paper (quoted) | Here |
+|---|---|---|
+| Model | EfficientNet-B3, ImageNet-pretrained, 10.739 M params | torchvision `efficientnet_b3` IMAGENET1K_V1, head -> 27 classes (10.738 M, checked) |
+| Input / aug | resize 300x300; colour jitter 0.2/0.2/0.2, hue 0.1; horizontal flip; random resized crop 0.75-1.0 | same (identical code to the FAF-Net re-run) |
+| CutMix / FFT / aux | not used in the baseline row | not used |
+| Optimiser | Adam, lr 6e-4, batch 96, 100 epochs | same; if batch 96 does not fit on the T4, 2 x 48 with gradient accumulation (recorded in the result) |
+| Checkpoint | highest validation macro-F1, tie -> higher val accuracy | same |
+| Validation | not stated | 10 % of the official train set, stratified, seed 42 (same as the FAF-Net re-run) |
+| Precision | not stated | fp16 autocast + gradient scaler on T4 |
+"""
+
 RUNTIME = {
     "ghrieb": "About **25-35 min per seed** (3 models) on an L4, **~2.5-3 h** in total.",
-    "fafnet": "About **12-18 min per seed** on an L4, **~1-1.5 h** in total.",
+    "fafnet": "About **30-35 min per seed** on an L4, **~3 h** in total.",
+    "effb3": "About **1.5 h** on a T4 (one run; ~15 min setup, then 100 epochs).",
 }
 
 
 def settings(method: str) -> str:
+    t4 = method == "effb3"
+    gpu_assert = ('assert GPU_GB >= 15, "Needs a T4 or better: Runtime > Change runtime type"' if t4 else
+                  'assert GPU_GB >= 22 and BF16, "Needs an L4 (or A100): Runtime > Change runtime type"')
+    seeds = "[42]                # one run, seed 42 (the FAF-Net re-run's seed 42 gave 69.07)" if t4 else \
+            "[42, 1, 2, 3, 4]     # the same 5 seeds as our 224 px model"
+    cache = 512 if t4 else 1024
     return f'''\
 !pip -q install timm
 import torch, os, json, time, gc, random, math
@@ -92,14 +118,15 @@ assert HF_TOKEN, "No HF token: run login() again and paste a WRITE token"
 GPU_GB = torch.cuda.get_device_properties(0).total_memory / 1e9 if torch.cuda.is_available() else 0
 BF16 = torch.cuda.is_available() and torch.cuda.is_bf16_supported()
 print("GPU:", torch.cuda.get_device_name(0) if GPU_GB else "none", f"{{GPU_GB:.0f}} GB | bf16:", BF16)
-assert GPU_GB >= 22 and BF16, "Needs an L4 (or A100): Runtime > Change runtime type"
+{gpu_assert}
+AMP_DTYPE = torch.bfloat16 if BF16 else torch.float16   # T4 has no bf16 -> fp16 + gradient scaler
 
 METHOD      = "{method}"
-SEEDS       = [42, 1, 2, 3, 4]     # the same 5 seeds as our 224 px model
+SEEDS       = {seeds}
 SEED        = 42                   # only for the bootstrap CI (same as our model)
 DEDUP_COS   = 0.95                 # same as our model
 NEARDUP_ID  = "facebook/dinov2-large"
-CACHE_SIDE  = 1024                 # images kept in RAM, longest side <= 1024 (same cap as our training)
+CACHE_SIDE  = {cache}                 # images kept in RAM, longest side capped (saves RAM; all models resize smaller)
 NUM_WORKERS = min(8, os.cpu_count() or 2)
 P1_REPO     = "ankit-iiitdmj/iks-disease-v2-dinov2l"     # read only (class list check)
 P2_REPO     = "ankit-iiitdmj/iks-disease-v2-phase2"      # read only (split counts check)
@@ -135,7 +162,7 @@ from sklearn.metrics import accuracy_score, f1_score
 from sklearn.model_selection import train_test_split
 from concurrent.futures import ThreadPoolExecutor
 dev = "cuda"
-def AC(): return torch.autocast("cuda", dtype=torch.bfloat16)
+def AC(): return torch.autocast("cuda", dtype=AMP_DTYPE)
 IMNET = ([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])
 BIC = T.InterpolationMode.BICUBIC
 def eval_tf(res, norm):            # used only by the near-duplicate check (same as our model)
@@ -365,6 +392,89 @@ for seed in SEEDS:
           f"| {r['minutes']} min ***", flush=True)'''
 
 
+EFFB3 = """\
+import torchvision
+EB_EPOCHS, EB_BS, EB_LR, EB_RES = 100, 96, 6e-4, 300
+MEAN = torch.tensor(IMNET[0], device=dev).view(1, 3, 1, 1); STD = torch.tensor(IMNET[1], device=dev).view(1, 3, 1, 1)
+tf_eb_train = T.Compose([T.Resize((EB_RES, EB_RES)), T.RandomResizedCrop(EB_RES, scale=(0.75, 1.0)),
+                         T.RandomHorizontalFlip(), T.ColorJitter(0.2, 0.2, 0.2, 0.1), T.ToTensor()])
+tf_eb_eval  = T.Compose([T.Resize((EB_RES, EB_RES)), T.ToTensor()])
+
+def make_net():
+    m = torchvision.models.efficientnet_b3(weights="IMAGENET1K_V1")
+    m.classifier[1] = nn.Linear(1536, C); return m
+_n = sum(p.numel() for p in make_net().parameters()) / 1e6
+print(f"EfficientNet-B3 params: {_n:.3f} M (paper: 10.739 M)"); assert abs(_n - 10.739) < 0.01
+
+def train_effb3(seed, micro):
+    torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
+    idx_tr, idx_va = train_test_split(np.arange(len(y_tr)), test_size=0.1, stratify=y_tr, random_state=seed)
+    net = make_net().to(dev); accum = EB_BS // micro
+    dl = torch.utils.data.DataLoader(ImgDS(TR_IMG, y_tr, idx_tr, tf_eb_train), batch_size=micro, shuffle=True,
+                                     num_workers=NUM_WORKERS, drop_last=True, persistent_workers=True)
+    ds_va = ImgDS(TR_IMG, y_tr, idx_va, tf_eb_eval)
+    opt = torch.optim.Adam(net.parameters(), lr=EB_LR)
+    scaler = torch.cuda.amp.GradScaler(enabled=(AMP_DTYPE == torch.float16))
+    def fwd(x01):
+        with AC(): return net((x01 - MEAN) / STD)
+    best, best_ep, best_state, hist = (-1, -1), 0, None, []
+    for ep in range(EB_EPOCHS):
+        net.train(); t = time.time(); opt.zero_grad()
+        for i, (x01, y) in enumerate(dl):
+            x01, y = x01.to(dev), y.to(dev)
+            with AC(): out = net((x01 - MEAN) / STD)
+            scaler.scale(F.cross_entropy(out.float(), y) / accum).backward()
+            if (i + 1) % accum == 0: scaler.step(opt); scaler.update(); opt.zero_grad()
+        net.eval()
+        pv = predict_probs(fwd, ds_va, tta=False).argmax(1); yv = y_tr[idx_va]
+        vf1 = f1_score(yv, pv, average="macro") * 100; va = accuracy_score(yv, pv) * 100
+        hist.append([round(vf1, 2), round(va, 2)])
+        print(f"  effb3 seed {seed} epoch {ep + 1}/{EB_EPOCHS} val_macroF1 {vf1:.1f} val_acc {va:.1f}% "
+              f"({time.time() - t:.0f}s)", flush=True)
+        if (vf1, va) > best:
+            best, best_ep = (vf1, va), ep + 1
+            best_state = {k: v.detach().cpu().clone() for k, v in net.state_dict().items()}
+    net.load_state_dict(best_state); net.eval()
+    prob = predict_probs(fwd, ImgDS(TE_IMG, y_te, ALL_TE, tf_eb_eval), tta=False)
+    info = {"model": "effb3_baseline", "seed": seed, "micro_batch": micro, "accum": accum, "best_epoch": best_ep,
+            "best_val_macro_f1": round(best[0], 2), "best_val_acc": round(best[1], 2), "val_curve": hist}
+    del net, opt, best_state, dl; gc.collect(); torch.cuda.empty_cache()
+    return prob, info
+
+for seed in SEEDS:
+    key = f"effb3/seed_{seed}"
+    if f"{key}.json" in DONE:
+        print(f"seed {seed}: already on HF, skipped"); continue
+    t0 = time.time(); print(f"=== seed {seed} ===", flush=True)
+    try:
+        prob, info = train_effb3(seed, 96)
+    except torch.cuda.OutOfMemoryError:
+        gc.collect(); torch.cuda.empty_cache()
+        print("batch 96 does not fit on this GPU -> 2 x 48 with gradient accumulation", flush=True)
+        prob, info = train_effb3(seed, 48)
+    r = score(prob, {**info, "minutes": round((time.time() - t0) / 60, 1)})
+    np.savez_compressed(f"{WORK}/seed_{seed}.npz", prob=prob)
+    with open(f"{WORK}/seed_{seed}.json", "w") as f: json.dump(r, f, indent=1)
+    push(f"{WORK}/seed_{seed}.npz", f"{key}.npz"); push(f"{WORK}/seed_{seed}.json", f"{key}.json")
+    print(f"*** seed {seed}: top-1 {r['top1_full']} | macro-F1 {r['macro_f1_full']} | best epoch {r['best_epoch']} "
+          f"| {r['minutes']} min ***", flush=True)
+"""
+
+EFFB3_SUMMARY = """\
+import zipfile
+r = json.load(open(hf_hub_download(OUT_REPO, "effb3/seed_42.json", token=HF_TOKEN)))
+print(f"plain EfficientNet-B3, FAF-Net recipe, seed 42: top-1 {r['top1_full']} | macro-F1 {r['macro_f1_full']} "
+      f"| best epoch {r['best_epoch']} | micro-batch {r['micro_batch']} x {r['accum']}")
+print("paper's EfficientNet-B3 baseline (Table 2): 69.49 / macro-F1 68.18")
+print("our FAF-Net re-run, seed 42: 69.07 / 69.00 (5-run mean 66.86 ± 3.58)")
+with zipfile.ZipFile("/content/baseline_effb3_check.zip", "w") as z:
+    z.write(f"{WORK}/seed_42.json" if os.path.exists(f"{WORK}/seed_42.json")
+            else hf_hub_download(OUT_REPO, "effb3/seed_42.json", token=HF_TOKEN), "effb3_seed_42.json")
+from google.colab import files
+files.download("/content/baseline_effb3_check.zip")
+print(f"total {(time.time() - T_START) / 60:.0f} min")"""
+
+
 def summary(method: str) -> str:
     rows = ('[("ensemble", "ensemble")] + [(n, n) for n in ("swin", "vit", "effv2")]' if method == "ghrieb"
             else '[("fafnet", None)]')
@@ -412,12 +522,14 @@ print(f"total {{(time.time() - T_START) / 60:.0f}} min")'''
 
 
 def cells(method: str) -> list[dict]:
+    zipname = "baseline_effb3_check.zip" if method == "effb3" else f"baseline_{method}_5runs.zip"
+    gpu = "T4 GPU (or better)" if method == "effb3" else "L4 GPU"
     return [
         md(HEADER[method] + f"""
-**Runtime: L4 GPU.** Run Cell 0 (paste a WRITE token), then Cells 1-7 in order. {RUNTIME[method]}
+**Runtime: {gpu}.** Run Cell 0 (paste a WRITE token), then Cells 1-7 in order. {RUNTIME[method]}
 Keep the tab open. Each finished seed goes to the private repo `ankit-iiitdmj/iks-baselines-5runs` at once;
 **if Colab disconnects**, reconnect and run all cells again: finished seeds are skipped. No existing model or
-repo is changed. Cell 7 downloads `baseline_{method}_5runs.zip`: put it in the repo root.
+repo is changed. Cell 7 downloads `{zipname}`: put it in the repo root.
 """),
         md("## Cell 0: HF login (paste a WRITE token in the box, then run Cell 1)"),
         LOGIN,
@@ -432,15 +544,17 @@ repo is changed. Cell 7 downloads `baseline_{method}_5runs.zip`: put it in the r
         md("## Cell 5: load all images into RAM once (faster epochs; longest side capped at 1024 px)"),
         code(CACHE),
         md("## Cell 6: train + test each seed (the paper's recipe; one line per epoch)"),
-        code(GHRIEB if method == "ghrieb" else FAFNET),
+        code({"ghrieb": GHRIEB, "fafnet": FAFNET, "effb3": EFFB3}[method]),
         md("## Cell 7: 5-run summary vs the paper and vs our model + download"),
-        code(summary(method)),
+        code(EFFB3_SUMMARY if method == "effb3" else summary(method)),
     ]
 
 
 def main() -> None:
-    for method, name in (("ghrieb", "baseline_ghrieb_5runs.ipynb"), ("fafnet", "baseline_fafnet_5runs.ipynb")):
-        nb = {"cells": cells(method), "metadata": {"accelerator": "GPU", "colab": {"gpuType": "L4"},
+    for method, name in (("ghrieb", "baseline_ghrieb_5runs.ipynb"), ("fafnet", "baseline_fafnet_5runs.ipynb"),
+                         ("effb3", "baseline_effb3_check.ipynb")):
+        nb = {"cells": cells(method), "metadata": {"accelerator": "GPU",
+                                                  "colab": {"gpuType": "T4" if method == "effb3" else "L4"},
                                                   "kernelspec": {"display_name": "Python 3", "name": "python3"}},
               "nbformat": 4, "nbformat_minor": 5}
         out = ROOT / "notebooks" / name
