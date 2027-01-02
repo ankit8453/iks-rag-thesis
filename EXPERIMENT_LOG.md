@@ -2478,6 +2478,36 @@ the zip came from the per-seed files; summary + McNemar computed on the laptop i
 from `iks-disease-v2-224`; test-label order rebuilt from the GitHub tree and checked: it reproduces our
 logged per-seed accuracies exactly). Builder fixed; the Ghrieb summary path was not affected.
 
+**Ghrieb 5-run RESULT (2027-01-02, L4; zip = summary JSON only, per-seed files on HF
+`iks-baselines-5runs/ghrieb/`).** Their final 3-model ensemble (Swin-B + ViT-B + EffNetV2-B3, soft vote,
+flip TTA), same 236 official test photos, same seeds and val carving as ours:
+
+| seed | ensemble top-1 | macro-F1 | dedup | healthy/diseased | ours same seed | only ours right / only ens right | McNemar p |
+|---|---|---|---|---|---|---|---|
+| 42 | 78.81 | 77.52 | 81.25 | 96.61 | 78.81 | 14 / 14 | 1.00 |
+| 1 | 79.24 | 77.64 | 81.73 | 96.19 | 79.24 | 15 / 15 | 1.00 |
+| 2 | 79.24 | 77.45 | 82.21 | 95.76 | 79.24 | 15 / 15 | 1.00 |
+| 3 | 77.97 | 75.54 | 80.77 | 97.88 | 79.66 | 21 / 17 | 0.63 |
+| 4 | 79.24 | 78.23 | 82.21 | 96.19 | 80.08 | 15 / 13 | 0.85 |
+| **mean** | **78.90 ± 0.55** | **77.28 ± 1.02** | 81.63 ± 0.63 | 96.53 ± 0.81 | 79.41 ± 0.48 | pooled 80 / 74 | pooled 0.69 |
+
+Single members (5 runs each): Swin-B 77.71 ± 2.46 (75.42-81.78), ViT-B 75.68 ± 1.10, EffNetV2-B3
+69.24 ± 2.37. Paper's own numbers (252-photo test, 3 seeds): Swin-B 73.81 ± 0.69, ViT-B 70.24, ensemble
+76.19 (1 run) -> our re-run is ABOVE the paper for every model (+2.7 pp on the ensemble), i.e. the
+re-implementation is not weak. Time: ~21-32 min/seed for all 3 models (ours ~30 min).
+
+Reading (HONEST, changes the story): **on the official split our single DINOv2-L is statistically TIED
+with Ghrieb's 3-model ensemble** (+0.51 pp mean, McNemar p >= 0.63 on every seed, pooled p 0.69). We beat
+their *published* 76.19 by +3.2, but we cannot claim to beat their *recipe*. What still holds: (a) one model
+vs three (one forward pass vs three; single-model comparison: ours 79.41 ± 0.48 vs best single member
+Swin-B 77.71 ± 2.46, 5x lower spread); (b) their 3-model subset was picked on the TEST set (their §3.5),
+our pipeline never touches test; (c) the macro-F1 and dedup numbers are also tied (77.29 vs 77.28; 82.02
+vs 81.63); healthy/diseased theirs is higher (96.53 vs 95.09). Not claimable: parameters/FLOPs (3 x
+~base models ~188 M params vs our 304 M; ours is heavier per image). Consequence: the paper's vision
+claim becomes "state-of-the-art-level accuracy, matching the strongest recipe on the official split with
+a single model, plus verified where-it-looks (Grad-CAM) and the IKS RAG + soil pipeline"; not "we beat
+all". Ankit + Dr. Pandey to decide the framing; no new run started.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
