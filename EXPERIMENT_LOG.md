@@ -2508,6 +2508,24 @@ claim becomes "state-of-the-art-level accuracy, matching the strongest recipe on
 a single model, plus verified where-it-looks (Grad-CAM) and the IKS RAG + soil pipeline"; not "we beat
 all". Ankit + Dr. Pandey to decide the framing; no new run started.
 
+**Plain EfficientNet-B3 check RESULT (2027-01-02, T4, 1 run, seed 42, 30 min; batch 96 fitted, no accum).**
+Same FAF-Net recipe minus the FFT branch, aux head and CutMix (torchvision IMAGENET1K_V1, Adam 6e-4,
+300 px, 100 epochs, best val macro-F1):
+
+| | top-1 | macro-F1 | dedup | healthy/diseased | best epoch |
+|---|---|---|---|---|---|
+| plain EffB3, our run | 64.83 | 64.69 | 67.31 | 93.22 | 12 (val F1 71.77) |
+| plain EffB3, FAF-Net paper | 69.49 | 68.18 | – | – | – |
+| FAF-Net, our run seed 42 | 69.07 | 69.00 | 72.12 | 94.07 | 54 |
+| FAF-Net, paper | 74.58 | 72.91 | – | – | – |
+
+Reading: our plain baseline is 4.7 pp below their plain baseline, which is most of the 5.5 pp gap on the
+same seed for FAF-Net (69.07 vs 74.58). Their FFT + aux + CutMix gain is REPRODUCED (ours +4.2 pp, paper
++5.1 pp). So the gap is in the shared base (backbone weights / training setup / how they picked the
+checkpoint, none of which the paper states), not a bug in our FAF-Net module. One seed only, so +/- a few
+points (FAF-Net seed spread was 3.6). Paper rule unchanged: report both (74.58 reported, 1 run;
+66.86 ± 3.58 our re-implementation) and add this check in one line to defend the re-implementation.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)
