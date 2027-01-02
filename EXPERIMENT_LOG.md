@@ -2451,6 +2451,33 @@ WSDD11 is their main one). Göz: no supplementary files; Data Availability says 
 available on request from the corresponding author" (also code + frozen splits on request). So single-run
 numbers for these two exist only by emailing the authors.
 
+**FAF-Net 5-run RESULT (2027-01-02, L4, ~34 min/seed):**
+
+| seed | top-1 | macro-F1 | dedup | healthy/diseased | best epoch | best val F1 | ours same seed | only ours right / only FAF right | McNemar p |
+|---|---|---|---|---|---|---|---|---|---|
+| 42 | 69.07 | 69.00 | 72.12 | 94.07 | 54 | 77.52 | 78.81 | 41 / 18 | 3.8e-3 |
+| 1 | 65.25 | 64.19 | 67.31 | 92.37 | 28 | 78.30 | 79.24 | 39 / 6 | 5.4e-7 |
+| 2 | 61.86 | 60.39 | 63.94 | 93.64 | 87 | 80.01 | 79.24 | 52 / 11 | 1.7e-7 |
+| 3 | 66.95 | 64.88 | 69.71 | 95.34 | 50 | 81.73 | 79.66 | 38 / 8 | 9.3e-6 |
+| 4 | 71.19 | 69.78 | 74.52 | 94.07 | 26 | 74.50 | 80.08 | 32 / 11 | 1.9e-3 |
+| **mean** | **66.86 ± 3.58** | **65.65 ± 3.83** | 69.52 ± 4.12 | 93.90 ± 1.07 | | | 79.41 ± 0.48 | | all < 0.004 |
+
+Reading: our re-run is **7.7 pp below the paper's single run (74.58)** and even below the paper's own plain
+EfficientNet-B3 (69.49); the best of our 5 seeds (71.19) is still below 74.58. Seed spread is large (61.9 to
+71.2, std 3.6; the constant lr 6e-4 Adam recipe is unstable), so one run can land far from the mean. Val F1
+(74-82) is far above test (62-71). Possible reasons for the gap, not resolvable without their code: (a) a
+lucky single run; (b) their validation set is not described; if the test set was used to pick the checkpoint
+the number is inflated; (c) our choices for unstated details (conv sizes matched to their params/MACs,
+CutMix every batch, CE losses). **Paper rule: report both** (reported 74.58, 1 run; our re-implementation
+66.86 ± 3.58, 5 runs). Our model beats FAF-Net on every seed with p < 0.004 and beats the paper's own
+number by +4.8, so the conclusion does not depend on the gap. Optional diagnostic if a reviewer may push:
+plain EfficientNet-B3 with their recipe, to see if we reproduce their 69.49 baseline (not run; Ankit to decide).
+
+Bug found: Cell 7 (summary) of the FAF-Net notebook looked for `fafnet/seed_seed_42.json` and crashed, so
+the zip came from the per-seed files; summary + McNemar computed on the laptop instead (our per-seed probs
+from `iks-disease-v2-224`; test-label order rebuilt from the GitHub tree and checked: it reproduces our
+logged per-seed accuracies exactly). Builder fixed; the Ghrieb summary path was not affected.
+
 ---
 
 ## 7. Negative Results (paper ammunition — keep these honest)

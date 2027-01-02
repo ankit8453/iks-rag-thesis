@@ -367,14 +367,14 @@ for seed in SEEDS:
 
 def summary(method: str) -> str:
     rows = ('[("ensemble", "ensemble")] + [(n, n) for n in ("swin", "vit", "effv2")]' if method == "ghrieb"
-            else '[("fafnet", "seed")]')
+            else '[("fafnet", None)]')
     paper = ('"Ghrieb et al. 2026 (paper): 76.19 / macro-F1 75.03, one ensemble, 252-file test"' if method == "ghrieb"
              else '"Zhao & Sun FAF-Net 2026 (paper): 74.58 / macro-F1 72.91, one run, 236 test"')
     return f'''\
 import pandas as pd, zipfile
 from scipy.stats import binomtest
 KEYS = ["top1_full", "top1_full_dedup", "macro_f1_full", "healthy_vs_diseased_full"]
-def fname(prefix, s): return f"{{METHOD}}/{{prefix}}_seed_{{s}}"
+def fname(prefix, s): return f"{{METHOD}}/seed_{{s}}" if prefix is None else f"{{METHOD}}/{{prefix}}_seed_{{s}}"
 def get(path): return hf_hub_download(OUT_REPO, path, token=HF_TOKEN)
 out = {{"method": METHOD, "seeds": SEEDS, "rows": {{}}}}
 for label, prefix in {rows}:
@@ -397,7 +397,7 @@ out["mcnemar"] = {{}}
 for s in SEEDS:
     try: po = np.load(hf_hub_download(OURS_REPO, f"probs_seed_{{s}}.npz", token=HF_TOKEN))["full"].argmax(1)
     except Exception as e: print(f"seed {{s}}: our probs not found ({{type(e).__name__}}), paired test skipped"); continue
-    pb = np.load(get(fname("ensemble" if METHOD == "ghrieb" else "seed", s) + ".npz"))["prob"].argmax(1)
+    pb = np.load(get(fname("ensemble" if METHOD == "ghrieb" else None, s) + ".npz"))["prob"].argmax(1)
     a, b = int(((po == y_te) & (pb != y_te)).sum()), int(((po != y_te) & (pb == y_te)).sum())
     pv = binomtest(a, a + b, 0.5).pvalue if a + b else 1.0
     out["mcnemar"][s] = {{"only_ours_right": a, "only_baseline_right": b, "p": round(float(pv), 4)}}
